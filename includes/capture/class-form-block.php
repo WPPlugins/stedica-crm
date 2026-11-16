@@ -44,7 +44,12 @@ final class Form_Block {
 			$asset = require STEDICA_CRM_DIR . 'build/blocks.asset.php';
 			wp_register_script( 'stedica-crm-blocks', STEDICA_CRM_URL . 'build/blocks.js', $asset['dependencies'], $asset['version'], array( 'in_footer' => true ) );
 			wp_set_script_translations( 'stedica-crm-blocks', 'stedica-crm', \Stedica\CRM\Core\I18n::dir() );
-			wp_add_inline_script( 'stedica-crm-blocks', 'window.stedicaCRMBlocks = ' . wp_json_encode( array( 'formsUrl' => admin_url( 'admin.php?page=' . \Stedica\CRM\Admin\Admin_Menu::SLUG . '#/forms' ) ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+			$blocks = array( 'formsUrl' => admin_url( 'admin.php?page=' . \Stedica\CRM\Admin\Admin_Menu::SLUG . '#/forms' ) );
+			// With Stedica Surveys & Forms active, the block points to it for longer forms.
+			if ( defined( 'STEDICA_SURVEYS_VERSION' ) && current_user_can( 'stedica_edit_surveys' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- registered by Stedica Surveys & Forms.
+				$blocks['surveysUrl'] = admin_url( 'admin.php?page=stedica-surveys-add' );
+			}
+			wp_add_inline_script( 'stedica-crm-blocks', 'window.stedicaCRMBlocks = ' . wp_json_encode( $blocks, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 		}
 		register_block_type( STEDICA_CRM_DIR . 'blocks/form', array( 'render_callback' => array( self::class, 'render_block' ) ) );
 		register_block_type( STEDICA_CRM_DIR . 'blocks/restricted', array( 'render_callback' => array( Restriction::class, 'render_block' ) ) );

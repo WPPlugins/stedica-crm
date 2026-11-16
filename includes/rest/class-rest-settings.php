@@ -71,7 +71,6 @@ final class Rest_Settings extends Rest_Controller {
 						'registry_sirene'          => array( 'type' => 'boolean' ),
 						'quality_mx'               => array( 'type' => 'boolean' ),
 						'tracking_enabled'         => array( 'type' => 'boolean' ),
-						'tracking_uk_exemption'    => array( 'type' => 'boolean' ),
 						'tracking_anonymous_days'  => array(
 							'type'    => 'integer',
 							'minimum' => 7,

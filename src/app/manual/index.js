@@ -735,7 +735,7 @@ const MANUALS = {
 				title: __( 'What is on this page', 'stedica-crm' ),
 				items: [
 					__( 'Your Stedica CRM forms, each <b>On</b> or <b>Off</b>, and <b>New form</b>.', 'stedica-crm' ),
-					__( '<b>Forms from other plugins</b>: forms in WPForms, Gravity Forms, Fluent Forms, Contact Form 7, Formidable Forms, Ninja Forms and Elementor Forms, and the lead forms of Stedica Surveys, each with <b>Connect</b>.', 'stedica-crm' ),
+					__( '<b>Forms from other plugins</b>: forms in WPForms, Gravity Forms, Fluent Forms, Contact Form 7, Formidable Forms, Ninja Forms and Elementor Forms, forms built in Stedica Surveys, and the lead forms of Stedica Surveys, each with <b>Connect</b>.', 'stedica-crm' ),
 				],
 			},
 			{
@@ -753,6 +753,8 @@ const MANUALS = {
 					__( 'A new email address creates a contact. For someone already in the CRM, only empty fields are filled in.', 'stedica-crm' ),
 					__( 'Spam is filtered without a captcha.', 'stedica-crm' ),
 					__( 'Forms from other plugins appear once they exist, or after their first submission.', 'stedica-crm' ),
+					__( 'A form built in Stedica Surveys can also be connected from its Entries screen there. Its answers appear on the contact’s timeline, with a link to the entry.', 'stedica-crm' ),
+					__( 'The Stedica CRM form block is for short lead forms. For longer forms, with steps, file uploads, calculations or payments, build the form in Stedica Surveys & Forms and connect it here. With that plugin active, the block links to it.', 'stedica-crm' ),
 				],
 			},
 		],
@@ -1037,7 +1039,7 @@ const MANUALS = {
 				items: [
 					__( 'Removing a stage that holds contacts or deals asks where to move them.', 'stedica-crm' ),
 					__( 'A custom field’s type cannot change once it holds values. Sensitive fields stay out of exports and lead scoring.', 'stedica-crm' ),
-					__( 'Tracking visitors may need consent where they live. Check with your adviser before you turn it on.', 'stedica-crm' ),
+					__( 'Nobody is tracked until they allow statistics in a cookie banner that supports the WP Consent API, so install one before you turn this on.', 'stedica-crm' ),
 					__( 'Integrations add people they do not know as contacts, matched by WordPress account or email address. They never subscribe anyone to a list or record consent.', 'stedica-crm' ),
 					__( 'Abilities act as the WordPress user the AI assistant signed in as, and can do only what that user’s CRM role allows.', 'stedica-crm' ),
 					__( 'AI assist sends a record to the AI service connected to WordPress only when someone clicks <b>Summarise</b> or <b>Draft with AI</b>. Email addresses, phone numbers and custom fields are never sent.', 'stedica-crm' ),

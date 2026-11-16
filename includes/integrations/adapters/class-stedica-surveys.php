@@ -7,6 +7,7 @@
 
 namespace Stedica\CRM\Integrations\Adapters;
 
+use Stedica\CRM\DB\Repo_Forms;
 use Stedica\CRM\Integrations\Integration;
 
 defined( 'ABSPATH' ) || exit;
@@ -112,6 +113,11 @@ class Stedica_Surveys extends Integration {
 		global $wpdb;
 		$session = $wpdb->get_row( $wpdb->prepare( 'SELECT session_id, template_id, version_id, user_id, status FROM %i WHERE session_id = %d', $wpdb->prefix . 'stedica_sessions', $session_id ), ARRAY_A );
 		if ( ! is_array( $session ) || 'submitted' !== $session['status'] ) {
+			return 0;
+		}
+		$connected = Repo_Forms::find_connected( 'stedica_surveys_forms', (string) (int) $session['template_id'] );
+		if ( null !== $connected && $connected['enabled'] && 'active' === $connected['status'] ) {
+			// A form sent to the CRM records its own timeline entry, with the answers.
 			return 0;
 		}
 		$email   = (string) $wpdb->get_var(

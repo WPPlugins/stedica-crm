@@ -141,6 +141,18 @@ abstract class Provider {
 	}
 
 	/**
+	 * Settings for a form when it is first connected, such as its consent box's purpose.
+	 *
+	 * @since 1.13.0
+	 * @param string $form_id The plugin's form id.
+	 * @return array<string, mixed>
+	 */
+	public static function suggest_settings( string $form_id ): array {
+		unset( $form_id );
+		return array();
+	}
+
+	/**
 	 * Sends a submission through the pipeline if the form is connected and on; otherwise
 	 * remembers the form's shape for connecting later.
 	 *
@@ -184,7 +196,7 @@ abstract class Provider {
 	 * @param string                                                $form_name The form's name.
 	 * @param list<array{key: string, label: string, type: string}> $fields    Fields.
 	 */
-	private static function remember( string $form_id, string $form_name, array $fields ): void {
+	protected static function remember( string $form_id, string $form_name, array $fields ): void {
 		$detected = (array) get_option( self::DETECTED_OPTION, array() );
 		if ( isset( $detected[ static::key() ][ $form_id ] ) || count( (array) ( $detected[ static::key() ] ?? array() ) ) >= 200 ) {
 			return;

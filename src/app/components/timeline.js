@@ -571,6 +571,11 @@ function Entry( { activity, stage, owner, onChanged } ) {
 						{ activity.meta.doc_type === 'invoice' ? __( 'Open the invoice', 'stedica-crm' ) : __( 'Open the quote', 'stedica-crm' ) }
 					</a>
 				) }
+				{ activity.type === 'form_submitted' && activity.meta?.entry_url && (
+					<a className="scrm-entry__link" href={ activity.meta.entry_url }>
+						{ __( 'Open the entry', 'stedica-crm' ) }
+					</a>
+				) }
 				{ editing ? (
 					<>
 						<TextareaControl label={ __( 'Details', 'stedica-crm' ) } hideLabelFromVision value={ body } onChange={ setBody } rows={ 3 } __nextHasNoMarginBottom />

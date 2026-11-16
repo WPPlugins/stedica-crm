@@ -396,7 +396,7 @@ final class Rest_Forms extends Rest_Records {
 				'provider_form' => $form_id,
 				'enabled'       => false,
 				'fields'        => $class_name::suggest( $class_name::known_fields( $form_id ) ),
-				'settings'      => array(),
+				'settings'      => $class_name::suggest_settings( $form_id ),
 			),
 			Scope::everything()
 		);

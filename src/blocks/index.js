@@ -52,6 +52,23 @@ function FormPicker( { options, value, onChange, label, allowNone = false } ) {
 	);
 }
 
+/**
+ * Points to Stedica Surveys & Forms for longer forms, when it is active.
+ *
+ * @return {Element|null} The note, or null without Surveys & Forms.
+ */
+function SurveysNote() {
+	if ( ! config.surveysUrl ) {
+		return null;
+	}
+	return (
+		<p className="stedica-crm-form__surveys">
+			{ __( 'For longer forms with steps, file uploads, calculations or payments, use Stedica Surveys & Forms. It can send its entries to this CRM.', 'stedica-crm' ) }{ ' ' }
+			<ExternalLink href={ config.surveysUrl }>{ __( 'Create a form in Stedica Surveys & Forms', 'stedica-crm' ) }</ExternalLink>
+		</p>
+	);
+}
+
 const DISPLAY = () => [
 	{ value: 'inline', label: __( 'In the page', 'stedica-crm' ) },
 	{ value: 'modal', label: __( 'In a pop-up, opened by a button', 'stedica-crm' ) },
@@ -89,6 +106,7 @@ registerBlockType( 'stedica-crm/form', {
 					{ display === 'slide-in' && (
 						<RangeControl label={ __( 'Seconds before it slides in', 'stedica-crm' ) } value={ delay } min={ 0 } max={ 120 } onChange={ ( value ) => setAttributes( { delay: value ?? 10 } ) } __next40pxDefaultSize __nextHasNoMarginBottom />
 					) }
+					<SurveysNote />
 				</PanelBody>
 			</InspectorControls>
 		);
@@ -100,6 +118,7 @@ registerBlockType( 'stedica-crm/form', {
 					<Placeholder icon="feedback" label={ __( 'Stedica CRM form', 'stedica-crm' ) } instructions={ options.forms.length ? __( 'Choose the form to show.', 'stedica-crm' ) : __( 'There are no forms yet. Create one in the CRM first.', 'stedica-crm' ) }>
 						{ options.forms.length > 0 && <FormPicker options={ options } value={ formId } onChange={ ( id ) => setAttributes( { formId: id } ) } label={ __( 'Form', 'stedica-crm' ) } /> }
 						{ config.formsUrl && <ExternalLink href={ config.formsUrl }>{ __( 'Manage forms', 'stedica-crm' ) }</ExternalLink> }
+						<SurveysNote />
 					</Placeholder>
 				</div>
 			);

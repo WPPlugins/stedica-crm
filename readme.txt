@@ -4,7 +4,7 @@ Tags: crm, contacts, sales pipeline, lead scoring, customer management
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.12.1
+Stable tag: 1.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,7 +68,7 @@ Stedica CRM keeps your contacts and companies inside your own WordPress site, in
 = WooCommerce and Easy Digital Downloads =
 
 * Every order adds or updates the buyer's contact with their orders, lifetime value (less refunds) and RFM segment. Past orders import in the background, and paid orders can become won deals.
-* Abandoned carts are saved once a shopper types their email at checkout, with consent rules like website activity's. Up to three optional recovery emails link back to the filled cart.
+* Abandoned carts are saved once a shopper types their email at checkout; shoppers in the EU, the UK and unknown countries tick a box first. Up to three optional recovery emails link back to the filled cart.
 * Block and classic checkouts, either order storage, and Easy Digital Downloads orders.
 
 = The plugins you already use =
@@ -124,7 +124,7 @@ Only if you choose to. By default email goes through WordPress's own mail functi
 
 = Does the plugin track anyone or send data to Stedica? =
 
-No data goes to Stedica, and there is no usage tracking or "phone home". Every way of following what people do is off until an administrator turns it on, and what it records stays in your own database: website activity (which also follows the visitor's cookie-banner choice and Global Privacy Control, as described below), click tracking in emails and open tracking in emails. The optional Freemius SDK, for Stedica CRM Premium, sends nothing unless an administrator opts in, starts the trial or activates a licence (see "External services").
+No data goes to Stedica, and there is no usage tracking or "phone home". Every way of following what people do is off until an administrator turns it on, and what it records stays in your own database: website activity (which also waits for each visitor's consent in your cookie banner, as described below), click tracking in emails and open tracking in emails. The optional Freemius SDK, for Stedica CRM Premium, sends nothing unless an administrator opts in, starts the trial or activates a licence (see "External services").
 
 = Which cookies does it set? =
 
@@ -132,7 +132,7 @@ None until something below applies. `scrm_vid` (13 months) recognises a returnin
 
 = How does website activity respect consent? =
 
-It is off until you turn it on. With a cookie banner that supports the WP Consent API, the banner's "statistics" choice decides. Without one, visitors from the EU, the EEA, Switzerland, the UK and unknown countries are not tracked, and visitors elsewhere can opt out. Global Privacy Control is always respected. No IP addresses are stored with visits, which are kept 90 days for unknown visitors and 13 months for contacts (both adjustable).
+It is off until you turn it on, and even then nobody is tracked until they consent: with a cookie banner that supports the WP Consent API, the banner's "statistics" choice decides, for every visitor wherever they are. Without such a banner, nobody is tracked. Global Privacy Control is always respected. No IP addresses are stored with visits, which are kept 90 days for unknown visitors and 13 months for contacts (both adjustable).
 
 Consent records cover email marketing, text messages, profiling and scoring, data enrichment, and sharing with ad platforms, with the purpose, time, source, exact wording and the address each came from. An objection stops all of them.
 
@@ -236,6 +236,19 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 14. The manual for the Deals page, opened from the Manual button beside the title.
 
 == Changelog ==
+
+= 1.14.0 =
+* With Stedica Surveys & Forms active, the Stedica CRM form block links to it for longer forms with steps, file uploads, calculations or payments.
+
+= 1.13.0 =
+* Forms built in Stedica Surveys (5.47.0 or later) connect like any other form plugin, and from Stedica Surveys itself. Fields are matched to contact fields from what they hold (email, first and last name, phone, company, job title), and the email consent box sets the form's consent.
+* A form sent from Stedica Surveys puts its answers on the contact's timeline, with a link to the entry.
+* Survey answers from a connected Stedica Surveys form are not recorded twice.
+* Developers can add form plugins through the `stedica_crm_capture_providers` filter, and `stedica_crm_form_submitted` now passes what came with the submission.
+
+= 1.12.2 =
+* Website activity now waits for every visitor's consent, wherever they are. With a cookie banner that supports the WP Consent API, its "statistics" choice decides; without one, nobody is tracked. The setting to track UK visitors without asking is gone.
+* Developers can connect other consent tools through the `stedica_crm_tracking_consent` filter.
 
 = 1.12.1 =
 * Click tracking in emails is now off until you turn it on, like open tracking and website activity.

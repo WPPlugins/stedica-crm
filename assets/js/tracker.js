@@ -1,7 +1,8 @@
 /**
- * Stedica CRM tracker. Counts page views and site searches, only once tracking is allowed:
+ * Stedica CRM tracker. Counts page views and site searches, only once the visitor consents:
  * by the WP Consent API's "statistics" consent when a compliant banner is present, otherwise
- * by the visitor's jurisdiction as the site decides it. Global Privacy Control and an opt-out
+ * by the server's answer, which is yes only when a consent tool says so through the
+ * stedica_crm_tracking_consent filter. Global Privacy Control and an opt-out
  * are always honoured. Nothing is stored in the browser by this script; the visitor cookie is
  * set by the server, and only after tracking is allowed.
  */

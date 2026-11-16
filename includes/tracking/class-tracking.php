@@ -25,12 +25,13 @@ defined( 'ABSPATH' ) || exit;
  * The tracker is a small script served from the plugin. It does nothing until tracking is
  * allowed for the visitor:
  *
- * - With the WP Consent API (a compliant cookie banner), its "statistics" consent decides.
- * - Without it, the visitor's jurisdiction does, from the country the host already knows
- *   (CDN headers, WooCommerce's local geolocation database). The IP address is never sent to
- *   another service. An unknown country gets EU rules: nothing until consent. The UK can use
- *   the analytics exemption (notice and opt-out) if the site owner turns it on. Elsewhere it
- *   is opt-out.
+ * - Every visitor, wherever they are, must consent first. With the WP Consent API (a
+ *   compliant cookie banner), its "statistics" consent decides. Another consent tool can
+ *   answer through the `stedica_crm_tracking_consent` filter. Without either, nobody is
+ *   tracked.
+ * - The country the host already knows (CDN headers, WooCommerce's local geolocation
+ *   database) is kept only as a hint on visitors outside the EU; the IP address is never sent
+ *   to another service.
  * - Global Privacy Control, a do-not-track opt-out cookie, CRM staff and bots are never
  *   tracked.
  *
@@ -228,7 +229,7 @@ final class Tracking {
 
 	/**
 	 * Whether this request may be tracked: tracking on, not staff, not a bot, no opt-out,
-	 * no GPC, and consent (WP Consent API) or a jurisdiction that allows it.
+	 * no GPC, and the visitor's consent, for every visitor wherever they are.
 	 *
 	 * @param bool $gpc Whether the browser sent Global Privacy Control.
 	 * @return array{allowed: bool, jurisdiction: string, reason: string}
@@ -249,19 +250,22 @@ final class Tracking {
 		if ( isset( $_COOKIE[ self::OPT_OUT_COOKIE ] ) || self::is_bot() ) {
 			return $deny( isset( $_COOKIE[ self::OPT_OUT_COOKIE ] ) ? 'opted_out' : 'bot' );
 		}
-		if ( function_exists( 'wp_has_consent' ) ) {
-			return wp_has_consent( 'statistics' ) ? array(
+		$consent = function_exists( 'wp_has_consent' ) ? (bool) wp_has_consent( 'statistics' ) : null;
+		/**
+		 * Filters whether this visitor consented to statistics tracking, for consent tools that
+		 * do not support the WP Consent API. Return true only when the visitor said yes.
+		 *
+		 * @param bool|null $consent The WP Consent API's answer, or null when it is not present.
+		 */
+		$consent = apply_filters( 'stedica_crm_tracking_consent', $consent );
+		if ( true === $consent ) {
+			return array(
 				'allowed'      => true,
 				'jurisdiction' => $jurisdiction,
 				'reason'       => 'consent',
-			) : $deny( 'no_consent' );
+			);
 		}
-		$allowed = 'us' === $jurisdiction || 'other' === $jurisdiction || ( 'uk' === $jurisdiction && Settings::get( 'tracking_uk_exemption' ) );
-		return $allowed ? array(
-			'allowed'      => true,
-			'jurisdiction' => $jurisdiction,
-			'reason'       => 'jurisdiction',
-		) : $deny( 'needs_consent' );
+		return $deny( null === $consent ? 'needs_consent' : 'no_consent' );
 	}
 
 	/**

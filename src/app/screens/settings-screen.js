@@ -237,20 +237,13 @@ function CompanyData() {
 }
 
 function TrackingStatus( { status } ) {
-	const country = {
-		host: __( 'Visitor countries come from your host’s or CDN’s headers.', 'stedica-crm' ),
-		woocommerce: __( 'Visitor countries come from WooCommerce’s geolocation database on your server.', 'stedica-crm' ),
-		filter: __( 'Visitor countries come from a custom filter on your site.', 'stedica-crm' ),
-		none: __( 'Visitor countries are unknown on this site, so every visitor gets the strictest rules: no tracking until they consent.', 'stedica-crm' ),
-	}[ status.country_source ];
 	return (
 		<div className="scrm-tracking-status">
 			<Notice status={ status.consent_api ? 'success' : 'warning' } isDismissible={ false }>
 				{ status.consent_api
 					? __( 'A cookie banner that supports the WP Consent API is active. Its “statistics” choice decides when tracking starts, everywhere.', 'stedica-crm' )
-					: __( 'No cookie banner with WP Consent API support was found. Without one, visitors from the EU, the EEA, Switzerland, unknown countries and (unless you allow it below) the UK cannot opt in, so they are never tracked.', 'stedica-crm' ) }
+					: __( 'No cookie banner with WP Consent API support was found, so no visits are recorded. Install one, and each visitor is tracked once they allow statistics in it.', 'stedica-crm' ) }
 			</Notice>
-			<p className="scrm-hint">{ country }</p>
 		</div>
 	);
 }
@@ -366,12 +359,6 @@ function Tracking() {
 				type: 'boolean',
 				description: __( 'Off by default. Visits are linked to a contact when they send a form. No IP addresses are stored with visits, and nothing is sent to another service.', 'stedica-crm' ),
 			},
-			{
-				id: 'tracking_uk_exemption',
-				label: __( 'Track UK visitors without asking first', 'stedica-crm' ),
-				type: 'boolean',
-				description: __( 'UK law allows first-party analytics with a clear notice and an easy opt-out. Turn this on only if your privacy notice explains the tracking and links to the opt-out.', 'stedica-crm' ),
-			},
 			{ id: 'tracking_anonymous_days', label: __( 'Keep visits of unknown visitors for (days)', 'stedica-crm' ), type: 'integer', isValid: { min: 7, max: 730 } },
 			{ id: 'tracking_identified_days', label: __( 'Keep visits of contacts for (days)', 'stedica-crm' ), type: 'integer', isValid: { min: 30, max: 1095 } },
 		],
@@ -383,7 +370,7 @@ function Tracking() {
 			before={ ( saved ) => <TrackingStatus status={ saved.tracking_status } /> }
 			after={ () => (
 				<div className="scrm-hint">
-					<p>{ __( 'Visitors in the US and most other countries are tracked unless they opt out. Global Privacy Control is always respected, and CRM users and bots are never tracked.', 'stedica-crm' ) }</p>
+					<p>{ __( 'Nobody is tracked until they allow statistics in your cookie banner. Global Privacy Control is always respected, and CRM users and bots are never tracked.', 'stedica-crm' ) }</p>
 					<p>
 						{ __( 'Put this shortcode on your privacy or cookie page so visitors can stop being tracked:', 'stedica-crm' ) } <code>[stedica_crm_tracking_opt_out]</code>
 					</p>

@@ -112,10 +112,16 @@
 
 /* Editor only: what the block will do on the page. */
 .stedica-crm-restricted__label,
+.stedica-crm-form__surveys,
 .stedica-crm-form__editor-note {
 	margin: 0 0 0.75em;
 	font-size: 0.8125em;
 	opacity: 0.8;
+}
+
+.stedica-crm-form__surveys {
+	flex-basis: 100%;
+	margin: 0.75em 0 0;
 }
 
 /* For themes without their own screen-reader-text rule. */

@@ -44,7 +44,9 @@ final class Capture {
 	 *
 	 * @param array<string, mixed> $form    Form from Repo_Forms.
 	 * @param array<string, mixed> $values  Field key => submitted value.
-	 * @param array<string, mixed> $context page_url, gpc, attribution, validate (built-in forms).
+	 * @param array<string, mixed> $context page_url, gpc, attribution, validate (built-in forms),
+	 *                                      answers (list of [label, answer] for the timeline) and
+	 *                                      entry (id, url, plugin: the entry in the form plugin).
 	 * @return array{contact_id: int|null, created: bool, confirmation: string}|WP_Error
 	 */
 	public static function submit( array $form, array $values, array $context = array() ) {
@@ -236,16 +238,34 @@ final class Capture {
 			}
 		}
 
+		$meta  = array(
+			'form_id'  => (int) $form['id'],
+			'provider' => (string) $form['provider'],
+		);
+		$entry = is_array( $context['entry'] ?? null ) ? $context['entry'] : array();
+		if ( ! empty( $entry['id'] ) ) {
+			$meta['entry_id'] = (int) $entry['id'];
+			$entry_url        = esc_url_raw( (string) ( $entry['url'] ?? '' ), array( 'http', 'https' ) );
+			// Only a link into this site's own admin.
+			if ( '' !== $entry_url && str_starts_with( $entry_url, admin_url() ) ) {
+				$meta['entry_url'] = $entry_url;
+			}
+		}
+		$lines = array();
+		foreach ( is_array( $context['answers'] ?? null ) ? array_slice( $context['answers'], 0, 50 ) : array() as $answer ) {
+			if ( is_array( $answer ) && isset( $answer[0], $answer[1] ) && '' !== trim( (string) $answer[1] ) ) {
+				/* translators: 1: question or field label, 2: the answer. */
+				$lines[] = sprintf( __( '%1$s: %2$s', 'stedica-crm' ), sanitize_text_field( (string) $answer[0] ), sanitize_textarea_field( (string) $answer[1] ) );
+			}
+		}
 		Repo_Activities::add(
 			'contact',
 			$contact_id,
 			'form_submitted',
 			array(
 				'subject' => (string) $form['name'],
-				'meta'    => array(
-					'form_id'  => (int) $form['id'],
-					'provider' => (string) $form['provider'],
-				),
+				'body'    => $lines ? implode( "\n", $lines ) : null,
+				'meta'    => $meta,
 				'user_id' => null,
 			)
 		);
@@ -262,8 +282,11 @@ final class Capture {
 		 * @param int                  $contact_id Contact.
 		 * @param array<string, mixed> $form       Form.
 		 * @param bool                 $created    Whether the contact is new.
+		 * @param array<string, mixed> $context    Since 1.13.0: what came with the submission, such as
+		 *                                         entry (id, url, plugin) for an entry stored by the
+		 *                                         form plugin.
 		 */
-		do_action( 'stedica_crm_form_submitted', $contact_id, $form, $created );
+		do_action( 'stedica_crm_form_submitted', $contact_id, $form, $created, $context );
 
 		return array(
 			'contact_id'   => $contact_id,

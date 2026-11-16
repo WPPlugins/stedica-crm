@@ -161,7 +161,8 @@ final class Rest_Tracking extends Rest_Controller {
 	}
 
 	/**
-	 * Whether this visitor may be tracked without asking: the jurisdiction decides.
+	 * Whether this visitor may be tracked: only with their consent, from a consent tool that
+	 * answers through the stedica_crm_tracking_consent filter when the WP Consent API is absent.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response

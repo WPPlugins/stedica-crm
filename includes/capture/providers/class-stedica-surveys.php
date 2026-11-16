@@ -30,7 +30,7 @@ final class Stedica_Surveys extends Provider {
 	 * Display name.
 	 */
 	public static function label(): string {
-		return 'Stedica Surveys';
+		return __( 'Stedica Surveys lead forms', 'stedica-crm' );
 	}
 
 	/**
