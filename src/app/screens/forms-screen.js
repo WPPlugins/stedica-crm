@@ -6,16 +6,18 @@ import { Button, CheckboxControl, Notice, SelectControl, Spinner, TabPanel, Text
 import { dateI18n, getSettings } from '@wordpress/date';
 import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { arrowDown, arrowUp, chevronLeft, close, plus } from '@wordpress/icons';
+import { arrowDown, arrowUp, chevronLeft, close, inbox, plus, postComments, scheduled } from '@wordpress/icons';
 
 import { create, get, list, normalizeError, post, remove, request, update } from '../api';
 import { TagPicker } from '../components/pickers';
+import Kpis from '../components/kpi';
 import { consentPurposes } from '../consent';
 import { can } from '../data';
 import { notify } from '../notices';
 import { listsResource, useOwnerOptions, useStages } from '../resources';
 import { navigate } from '../router';
 import { listSeparator, timeAgo } from '../i18n';
+import { formatNumber } from '../money';
 
 const FIELD_TYPES = () => [
 	{ value: 'text', label: __( 'Text', 'stedica-crm' ) },
@@ -83,8 +85,8 @@ function FormRow( { form, onToggle } ) {
 					{ [
 						/* translators: %d: number of form submissions. */
 						sprintf( _n( '%d entry', '%d entries', form.submissions, 'stedica-crm' ), form.submissions ),
-						/* translators: %s: time since the last submission, e.g. "2 hours ago". */
-						form.last_submission_at ? sprintf( __( 'last %s', 'stedica-crm' ), timeAgo( form.last_submission_at ) ) : '',
+						/* translators: %s: time since the latest submission, e.g. "2 hours ago" or "last week". */
+						form.last_submission_at ? sprintf( __( 'latest: %s', 'stedica-crm' ), timeAgo( form.last_submission_at ) ) : '',
 					]
 						.filter( Boolean )
 						.join( ' · ' ) }
@@ -110,6 +112,7 @@ function FormsOverview() {
 	const [ providers, setProviders ] = useState( [] );
 	const [ error, setError ] = useState( null );
 	const [ connecting, setConnecting ] = useState( '' );
+	const [ find, setFind ] = useState( '' );
 
 	const load = useCallback(
 		() =>
@@ -153,12 +156,27 @@ function FormsOverview() {
 		return <Spinner />;
 	}
 	const builtin = forms.filter( ( form ) => form.provider === 'builtin' );
+	const needle = find.trim().toLocaleLowerCase();
+	const shown = needle ? builtin.filter( ( form ) => form.name.toLocaleLowerCase().includes( needle ) ) : builtin;
+	const entries = forms.reduce( ( sum, form ) => sum + ( Number( form.submissions ) || 0 ), 0 );
+	const latest = forms.map( ( form ) => form.last_submission_at ).filter( Boolean ).sort().pop();
+	const on = forms.filter( ( form ) => form.enabled ).length;
 	const byId = Object.fromEntries( forms.map( ( form ) => [ form.id, form ] ) );
 	const active = providers.filter( ( provider ) => provider.active || provider.forms.length );
 	const missing = providers.filter( ( provider ) => ! provider.active && ! provider.forms.length );
 
 	return (
 		<div className="scrm-forms">
+			{ forms.length > 0 && (
+				<Kpis
+					label={ __( 'Form figures', 'stedica-crm' ) }
+					tiles={ [
+						{ key: 'on', label: __( 'Forms on', 'stedica-crm' ), value: formatNumber( on ), note: /* translators: %d: number of forms. */ sprintf( _n( 'Of %d form', 'Of %d forms', forms.length, 'stedica-crm' ), forms.length ), icon: inbox, tone: 'blue' },
+						{ key: 'entries', label: __( 'Entries', 'stedica-crm' ), value: formatNumber( entries ), note: __( 'Across all forms', 'stedica-crm' ), icon: postComments, tone: 'green' },
+						{ key: 'latest', label: __( 'Latest entry', 'stedica-crm' ), value: latest ? timeAgo( latest ) : '—', note: latest ? when( latest ) : __( 'No entries yet.', 'stedica-crm' ), icon: scheduled, tone: 'purple' },
+					] }
+				/>
+			) }
 			<section className="scrm-card">
 				<div className="scrm-card__head">
 					<h2 className="scrm-card__title">{ __( 'Your forms', 'stedica-crm' ) }</h2>
@@ -166,11 +184,24 @@ function FormsOverview() {
 						{ __( 'New form', 'stedica-crm' ) }
 					</Button>
 				</div>
-				{ builtin.length === 0 ? (
-					<p className="scrm-empty">{ __( 'No forms yet. Create a sign-up or contact form and add it to any page with the Stedica CRM form block.', 'stedica-crm' ) }</p>
-				) : (
+				{ builtin.length > 8 && (
+					<TextControl
+						className="scrm-forms__find"
+						label={ __( 'Find a form', 'stedica-crm' ) }
+						hideLabelFromVision
+						placeholder={ __( 'Find a form', 'stedica-crm' ) }
+						type="search"
+						value={ find }
+						onChange={ setFind }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+				) }
+				{ builtin.length === 0 && <p className="scrm-empty">{ __( 'No forms yet. Create a sign-up or contact form and add it to any page with the Stedica CRM form block.', 'stedica-crm' ) }</p> }
+				{ builtin.length > 0 && shown.length === 0 && <p className="scrm-empty">{ __( 'No forms match.', 'stedica-crm' ) }</p> }
+				{ shown.length > 0 && (
 					<ul className="scrm-rows">
-						{ builtin.map( ( form ) => (
+						{ shown.map( ( form ) => (
 							<FormRow key={ form.id } form={ form } onToggle={ toggle } />
 						) ) }
 					</ul>

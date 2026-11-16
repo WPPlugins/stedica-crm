@@ -7,11 +7,14 @@ import { DataForm } from '@wordpress/dataviews/wp';
 import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
+import { cart, chartBar, check, payment, people, receipt, scheduled, trendingUp } from '@wordpress/icons';
+
 import { normalizeError, post, request, update } from '../api';
 import { cartStatuses, cartStatusLabel, cartSummary, rfmSegments, segmentLabel, segmentOf } from '../commerce';
+import Kpis from '../components/kpi';
 import { can } from '../data';
 import { editorUrl, share } from '../email';
-import { formatMoney, formatPercent } from '../money';
+import { formatMoney, formatNumber, formatPercent } from '../money';
 import { notify } from '../notices';
 import { pipelinesResource } from '../resources';
 import { navigate } from '../router';
@@ -167,24 +170,15 @@ function Customers( { data } ) {
 					) }
 				</section>
 			) }
-			<div className="scrm-stats scrm-stats--report">
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ totals.customers }</span>
-					<span className="scrm-stat__label">{ __( 'Customers', 'stedica-crm' ) }</span>
-				</div>
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ totals.orders }</span>
-					<span className="scrm-stat__label">{ __( 'Paid orders', 'stedica-crm' ) }</span>
-				</div>
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ formatMoney( totals.revenue, data.currency ) }</span>
-					<span className="scrm-stat__label">{ __( 'Revenue, less refunds', 'stedica-crm' ) }</span>
-				</div>
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ formatMoney( totals.orders > 0 ? totals.revenue / totals.orders : 0, data.currency ) }</span>
-					<span className="scrm-stat__label">{ __( 'Average order', 'stedica-crm' ) }</span>
-				</div>
-			</div>
+			<Kpis
+				label={ __( 'Store figures', 'stedica-crm' ) }
+				tiles={ [
+					{ key: 'customers', label: __( 'Customers', 'stedica-crm' ), value: formatNumber( totals.customers ), icon: people, tone: 'blue' },
+					{ key: 'orders', label: __( 'Paid orders', 'stedica-crm' ), value: formatNumber( totals.orders ), icon: receipt, tone: 'purple' },
+					{ key: 'revenue', label: __( 'Revenue, less refunds', 'stedica-crm' ), value: formatMoney( totals.revenue, data.currency ), icon: payment, tone: 'green' },
+					{ key: 'average', label: __( 'Average order', 'stedica-crm' ), value: formatMoney( totals.orders > 0 ? totals.revenue / totals.orders : 0, data.currency ), icon: chartBar, tone: 'amber' },
+				] }
+			/>
 			<section className="scrm-card">
 				<div className="scrm-card__head">
 					<h2 className="scrm-card__title">{ __( 'Customers by recency and frequency', 'stedica-crm' ) }</h2>
@@ -358,27 +352,15 @@ function Carts( { data } ) {
 					__nextHasNoMarginBottom
 				/>
 			</div>
-			<div className="scrm-stats scrm-stats--report">
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ stats.abandoned.count }</span>
-					<span className="scrm-stat__label">{ __( 'Abandoned', 'stedica-crm' ) }</span>
-					<span className="scrm-stat__detail">{ formatMoney( stats.abandoned.value, data.currency ) }</span>
-				</div>
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ stats.recovered.count }</span>
-					<span className="scrm-stat__label">{ __( 'Recovered', 'stedica-crm' ) }</span>
-					<span className="scrm-stat__detail">{ formatMoney( stats.recovered.value, data.currency ) }</span>
-				</div>
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ formatPercent( stats.rate ) }</span>
-					<span className="scrm-stat__label">{ __( 'Recovery rate', 'stedica-crm' ) }</span>
-				</div>
-				<div className="scrm-stat">
-					<span className="scrm-stat__value">{ stats.recoverable.count }</span>
-					<span className="scrm-stat__label">{ __( 'Waiting to be recovered', 'stedica-crm' ) }</span>
-					<span className="scrm-stat__detail">{ formatMoney( stats.recoverable.value, data.currency ) }</span>
-				</div>
-			</div>
+			<Kpis
+				label={ __( 'Abandoned cart figures', 'stedica-crm' ) }
+				tiles={ [
+					{ key: 'abandoned', label: __( 'Abandoned', 'stedica-crm' ), value: formatNumber( stats.abandoned.count ), note: formatMoney( stats.abandoned.value, data.currency ), icon: cart, tone: 'amber' },
+					{ key: 'recovered', label: __( 'Recovered', 'stedica-crm' ), value: formatNumber( stats.recovered.count ), note: formatMoney( stats.recovered.value, data.currency ), icon: check, tone: 'green' },
+					{ key: 'rate', label: __( 'Recovery rate', 'stedica-crm' ), value: formatPercent( stats.rate ), icon: trendingUp, tone: 'blue' },
+					{ key: 'waiting', label: __( 'Waiting to be recovered', 'stedica-crm' ), value: formatNumber( stats.recoverable.count ), note: formatMoney( stats.recoverable.value, data.currency ), icon: scheduled, tone: 'purple' },
+				] }
+			/>
 			<section className="scrm-card">
 				<div className="scrm-card__head">
 					<h2 className="scrm-card__title">{ __( 'Saved carts', 'stedica-crm' ) }</h2>

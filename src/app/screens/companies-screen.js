@@ -25,6 +25,7 @@ import { notify } from '../notices';
 import { companyFieldsResource, useOwnerOptions } from '../resources';
 import { navigate } from '../router';
 import { timeAgo } from '../i18n';
+import { formatNumber } from '../money';
 
 const FORM_FIELDS = [ 'name', 'domain', 'phone', 'industry', 'country', 'owner_id' ];
 
@@ -46,7 +47,21 @@ function useCompanyFields() {
 					</span>
 				),
 			},
-			{ id: 'domain', label: __( 'Website', 'stedica-crm' ), type: 'text', filterBy: false, description: __( 'For example example.com.', 'stedica-crm' ) },
+			{
+				id: 'domain',
+				label: __( 'Website', 'stedica-crm' ),
+				type: 'text',
+				filterBy: false,
+				description: __( 'For example example.com.', 'stedica-crm' ),
+				render: ( { item } ) =>
+					item.domain ? (
+						<a href={ `https://${ item.domain }` } target="_blank" rel="noopener noreferrer" onClick={ ( event ) => event.stopPropagation() }>
+							{ item.domain }
+						</a>
+					) : (
+						''
+					),
+			},
 			{ id: 'phone', label: __( 'Phone', 'stedica-crm' ), type: 'telephone', enableSorting: false, filterBy: false },
 			{ id: 'industry', label: __( 'Industry', 'stedica-crm' ), type: 'text', filterBy: false },
 			{ id: 'country', label: __( 'Country', 'stedica-crm' ), type: 'text', filterBy: false, description: __( 'Two-letter code, such as MX or US.', 'stedica-crm' ) },
@@ -59,6 +74,31 @@ function useCompanyFields() {
 				filterBy: { operators: [ 'isAny' ] },
 				getValue: ( { item } ) => item.owner_id ?? 0,
 				render: ( { item } ) => owners.find( ( o ) => o.value === ( item.owner_id ?? 0 ) )?.label ?? '—',
+			},
+			{
+				id: 'contacts_count',
+				label: __( 'Contacts', 'stedica-crm' ),
+				type: 'integer',
+				readOnly: true,
+				enableSorting: false,
+				filterBy: false,
+				render: ( { item } ) =>
+					item.contacts_count > 0 ? (
+						<a href={ `#/contacts?company=${ item.id }` } onClick={ ( event ) => event.stopPropagation() }>
+							{ formatNumber( item.contacts_count ) }
+						</a>
+					) : (
+						<span className="scrm-muted">0</span>
+					),
+			},
+			{
+				id: 'open_deals',
+				label: __( 'Open deals', 'stedica-crm' ),
+				type: 'integer',
+				readOnly: true,
+				enableSorting: false,
+				filterBy: false,
+				render: ( { item } ) => ( item.open_deals > 0 ? <span className="scrm-count-pill">{ formatNumber( item.open_deals ) }</span> : <span className="scrm-muted">0</span> ),
 			},
 			{
 				id: 'updated_at',
@@ -122,9 +162,9 @@ function CompaniesList( { query } ) {
 					perPage: 25,
 					sort: { field: 'name', direction: 'asc' },
 					titleField: 'name',
-					fields: [ 'domain', 'industry', 'country', 'owner_id', ...shown, 'updated_at' ],
+					fields: [ 'domain', 'industry', 'country', 'contacts_count', 'open_deals', 'owner_id', ...shown, 'updated_at' ],
 				} }
-				empty={ <p className="scrm-empty">{ __( 'No companies yet.', 'stedica-crm' ) }</p> }
+				empty={ <p className="scrm-empty">{ __( 'No companies match. Add one, or change the search or filters.', 'stedica-crm' ) }</p> }
 			/>
 			{ creating && (
 				<RecordForm

@@ -4,7 +4,7 @@ Tags: crm, contacts, sales pipeline, lead scoring, customer management
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.15.1
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -237,6 +237,21 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 
 == Changelog ==
 
+= 1.16.0 =
+* Contacts: buttons above the list filter by lifecycle stage and show how many contacts are in each.
+* Deals: open pipeline, weighted forecast, open deals and average deal as figures above the board.
+* Companies: each company shows its number of contacts, linked to them, and its open deals.
+* Tasks: each tab shows how many tasks it holds, and Today switches to Overdue when only overdue tasks are left.
+* Reports: icons on the figures and a short introduction on each tab.
+* Quotes and invoices: figures for the last 90 days (quoted, accepted, still owed, overdue) and state filters with counts.
+* Email: sending figures for the last 90 days and campaign status filters with counts.
+* Automations: status filters with counts, and ready-made recipes to start from.
+* Store: customer and abandoned cart figures with icons.
+* Forms: figures for forms on, entries and the latest entry, and a find box for long lists.
+* Activity log: filter by kind of record, with counts.
+* Settings: a side menu grouped by topic, with a short description of each section.
+* Long amounts in figures stay on one line.
+
 = 1.15.1 =
 * Fix: the mobile app no longer shows "This screen ran into a problem" on sites where an optimisation plugin, such as SiteGround Optimizer, serves a minified copy of its script.
 * If a screen cannot load after an update, the page reloads once, then explains what happened with buttons to reload or go back to Today.
@@ -435,6 +450,9 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 * First release: contacts, companies, roles, activity log, settings, the wp-admin app and the installable mobile app, in English and Spanish (Mexico).
 
 == Upgrade Notice ==
+
+= 1.16.0 =
+Clearer admin screens: figures and filters with counts on Contacts, Deals, Quotes and invoices, Email, Automations, Forms and the Activity log, and grouped Settings.
 
 = 1.15.1 =
 Fixes the mobile app on sites that use an optimisation plugin such as SiteGround Optimizer.

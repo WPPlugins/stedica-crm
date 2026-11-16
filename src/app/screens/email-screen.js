@@ -5,10 +5,13 @@
 import { Button, Modal, Notice, SelectControl, Spinner, TabPanel, TextControl } from '@wordpress/components';
 import { useCallback, useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { plus } from '@wordpress/icons';
+import { cancelCircleFilled, plus, seen, send, link as linkIcon } from '@wordpress/icons';
 
 import { create, list, normalizeError, post, remove, request } from '../api';
+import Facets, { useCounts } from '../components/facets';
+import Kpis from '../components/kpi';
 import { can } from '../data';
+import { formatNumber } from '../money';
 import { campaignStatuses, editorUrl, formatWhen, sendKinds, sendStatuses, share } from '../email';
 import { suppressionLabel, suppressionReasons } from '../filters';
 import { timeAgo } from '../i18n';
@@ -152,6 +155,43 @@ export function NewEmail( { kind, onClose } ) {
 	);
 }
 
+/**
+ * Email at a glance: the last 90 days of sending, from the email report.
+ *
+ * @return {Element|null} Figures.
+ */
+function EmailFigures() {
+	const [ report, setReport ] = useState( null );
+	useEffect( () => {
+		request( '/reports/email' )
+			.then( setReport )
+			.catch( () => setReport( null ) );
+	}, [] );
+	const totals = report?.totals;
+	if ( ! totals?.sent ) {
+		return null;
+	}
+	return (
+		<Kpis
+			label={ __( 'Email figures', 'stedica-crm' ) }
+			tiles={ [
+				{ key: 'sent', label: __( 'Emails sent', 'stedica-crm' ), value: formatNumber( totals.sent ), note: __( 'In the last 90 days', 'stedica-crm' ), icon: send, tone: 'blue', href: '#/reports/email' },
+				{ key: 'opened', label: __( 'Opened', 'stedica-crm' ), value: share( totals.opened, totals.delivered ), note: __( 'Of the emails delivered', 'stedica-crm' ), icon: seen, tone: 'purple', href: '#/reports/email' },
+				{ key: 'clicked', label: __( 'Clicked', 'stedica-crm' ), value: share( totals.clicked, totals.delivered ), note: __( 'Of the emails delivered', 'stedica-crm' ), icon: linkIcon, tone: 'green', href: '#/reports/email' },
+				{
+					key: 'lost',
+					label: __( 'Unsubscribed or bounced', 'stedica-crm' ),
+					value: formatNumber( totals.unsubscribed + totals.bounced + totals.complained ),
+					note: /* translators: 1: unsubscribes, 2: bounces, 3: spam complaints. */ sprintf( __( '%1$s unsubscribed · %2$s bounced · %3$s spam reports', 'stedica-crm' ), formatNumber( totals.unsubscribed ), formatNumber( totals.bounced ), formatNumber( totals.complained ) ),
+					icon: cancelCircleFilled,
+					tone: totals.unsubscribed + totals.bounced + totals.complained > 0 ? 'red' : 'green',
+					href: '#/email/suppressions',
+				},
+			] }
+		/>
+	);
+}
+
 function Campaigns() {
 	const [ status, setStatus ] = useState( '' );
 	const [ page, setPage ] = useState( 1 );
@@ -171,25 +211,25 @@ function Campaigns() {
 	}, [ status, page ] );
 
 	const statuses = campaignStatuses();
+	const counts = useCounts( 'campaigns', [ { value: '', query: { type: 'campaign' } }, ...Object.keys( statuses ).map( ( value ) => ( { value, query: { type: 'campaign', status: value } } ) ) ], 'campaign' );
 	return (
+		<>
+		{ can( 'reports' ) && <EmailFigures /> }
 		<section className="scrm-card">
 			<div className="scrm-card__head">
 				<h2 className="scrm-card__title">{ __( 'Campaigns', 'stedica-crm' ) }</h2>
 				<div className="scrm-toolbar">
-					<SelectControl
-						label={ __( 'Status', 'stedica-crm' ) }
-						hideLabelFromVision
-						value={ status }
-						options={ [ { value: '', label: __( 'All statuses', 'stedica-crm' ) }, ...Object.entries( statuses ).map( ( [ value, label ] ) => ( { value, label } ) ) ] }
-						onChange={ ( value ) => ( setStatus( value ), setPage( 1 ) ) }
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
 					<Button variant="primary" icon={ plus } onClick={ () => setAdding( true ) } __next40pxDefaultSize>
 						{ __( 'New campaign', 'stedica-crm' ) }
 					</Button>
 				</div>
 			</div>
+			<Facets
+				label={ __( 'Filter by status', 'stedica-crm' ) }
+				value={ status }
+				onChange={ ( value ) => ( setStatus( value ), setPage( 1 ) ) }
+				items={ [ { value: '', label: __( 'All campaigns', 'stedica-crm' ), count: counts?.[ '' ] ?? undefined }, ...Object.entries( statuses ).map( ( [ value, label ] ) => ( { value, label, count: counts?.[ value ] ?? undefined } ) ) ] }
+			/>
 			{ error && <p role="alert">{ error }</p> }
 			{ ! error && ! result && <Spinner /> }
 			{ result && result.items.length === 0 && (
@@ -235,6 +275,7 @@ function Campaigns() {
 			{ result && <Pager page={ page } pages={ result.totalPages } onPage={ setPage } /> }
 			{ adding && <NewEmail kind="campaign" onClose={ () => setAdding( false ) } /> }
 		</section>
+		</>
 	);
 }
 

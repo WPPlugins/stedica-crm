@@ -2,13 +2,14 @@
  * Automations: the list, and a new one from a recipe, from scratch or from a file.
  * /automations/12 opens one in the builder.
  */
-import { Button, FormFileUpload, Modal, Notice, SelectControl, Spinner, TabPanel, TextControl } from '@wordpress/components';
+import { Button, FormFileUpload, Modal, Notice, Spinner, TabPanel, TextControl } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { plus } from '@wordpress/icons';
 
 import { create, list, normalizeError, post } from '../api';
 import { automationStatuses, useAutomationMeta } from '../automation';
+import Facets, { useCounts } from '../components/facets';
 import { timeAgo } from '../i18n';
 import { automationsResource } from '../resources';
 import { navigate } from '../router';
@@ -150,6 +151,57 @@ function NewAutomation( { onClose } ) {
 	);
 }
 
+/**
+ * Ready-made automations on the list itself, while there are only a few, so the first one is
+ * a click away.
+ *
+ * @return {Element|null} Recipes.
+ */
+function RecipeStarter() {
+	const meta = useAutomationMeta();
+	const [ busy, setBusy ] = useState( false );
+	const [ error, setError ] = useState( null );
+	const recipes = ( meta?.recipes || [] ).filter( ( r ) => r.available ).slice( 0, 6 );
+	if ( ! recipes.length ) {
+		return null;
+	}
+	async function use( recipe ) {
+		setBusy( true );
+		setError( null );
+		try {
+			const record = await post( `/automations/recipes/${ recipe.key }` );
+			automationsResource.refresh();
+			navigate( `/automations/${ record.id }` );
+		} catch ( rejection ) {
+			setError( ( await normalizeError( rejection ) ).message );
+			setBusy( false );
+		}
+	}
+	return (
+		<section className="scrm-card scrm-auto-starter">
+			<div className="scrm-card__head">
+				<h2 className="scrm-card__title">{ __( 'Start from a recipe', 'stedica-crm' ) }</h2>
+			</div>
+			<p className="scrm-muted">{ __( 'Each recipe is a ready-made automation with its emails written. It starts as a draft, so you can check it before turning it on.', 'stedica-crm' ) }</p>
+			{ error && <Notice status="error" isDismissible={ false }>{ error }</Notice> }
+			<div className="scrm-auto-choices">
+				<ul>
+					{ recipes.map( ( recipe ) => (
+						<li key={ recipe.key }>
+							<Button variant="secondary" className="scrm-auto-choice" onClick={ () => use( recipe ) } disabled={ busy } __next40pxDefaultSize>
+								<span>
+									<strong>{ recipe.label }</strong>
+									<span className="scrm-muted">{ recipe.description }</span>
+								</span>
+							</Button>
+						</li>
+					) ) }
+				</ul>
+			</div>
+		</section>
+	);
+}
+
 function AutomationList() {
 	const meta = useAutomationMeta();
 	const [ status, setStatus ] = useState( '' );
@@ -169,26 +221,24 @@ function AutomationList() {
 	}, [ status, page ] );
 
 	const statuses = automationStatuses();
+	const counts = useCounts( 'automations', [ { value: '', query: {} }, ...Object.keys( statuses ).map( ( value ) => ( { value, query: { status: value } } ) ) ], 'all' );
 	const triggerLabel = ( key ) => meta?.triggers?.find( ( t ) => t.key === key )?.label || '';
 	return (
 		<section className="scrm-card">
 			<div className="scrm-card__head">
 				<h2 className="scrm-card__title">{ __( 'Automations', 'stedica-crm' ) }</h2>
 				<div className="scrm-toolbar">
-					<SelectControl
-						label={ __( 'Status', 'stedica-crm' ) }
-						hideLabelFromVision
-						value={ status }
-						options={ [ { value: '', label: __( 'All statuses', 'stedica-crm' ) }, ...Object.entries( statuses ).map( ( [ value, label ] ) => ( { value, label } ) ) ] }
-						onChange={ ( value ) => ( setStatus( value ), setPage( 1 ) ) }
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
 					<Button variant="primary" icon={ plus } onClick={ () => setAdding( true ) } __next40pxDefaultSize>
 						{ __( 'New automation', 'stedica-crm' ) }
 					</Button>
 				</div>
 			</div>
+			<Facets
+				label={ __( 'Filter by status', 'stedica-crm' ) }
+				value={ status }
+				onChange={ ( value ) => ( setStatus( value ), setPage( 1 ) ) }
+				items={ [ { value: '', label: __( 'All automations', 'stedica-crm' ), count: counts?.[ '' ] ?? undefined }, ...Object.entries( statuses ).map( ( [ value, label ] ) => ( { value, label, count: counts?.[ value ] ?? undefined } ) ) ] }
+			/>
 			{ error && <p role="alert">{ error }</p> }
 			{ ! error && ! result && <Spinner /> }
 			{ result && result.items.length === 0 && (
@@ -242,6 +292,16 @@ function AutomationList() {
 	);
 }
 
+/**
+ * The recipes, while the site has fewer than four automations.
+ *
+ * @return {Element|null} Recipes.
+ */
+function RecipeStarterWhenFew() {
+	const counts = useCounts( 'automations', [ { value: 'all', query: {} } ], 'few' );
+	return counts && counts.all !== null && counts.all < 4 ? <RecipeStarter /> : null;
+}
+
 export default function AutomationsScreen( { rest = [] } ) {
 	const id = Number( rest[ 0 ] );
 	if ( id > 0 ) {
@@ -250,6 +310,7 @@ export default function AutomationsScreen( { rest = [] } ) {
 	return (
 		<div className="scrm-automations-page">
 			<AutomationList />
+			<RecipeStarterWhenFew />
 		</div>
 	);
 }

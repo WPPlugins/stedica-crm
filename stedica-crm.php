@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Stedica CRM
  * Description:       A complete CRM inside WordPress: contacts, companies, pipelines, lead scoring and WooCommerce customers, with an app that installs on your phone.
- * Version:           1.15.1
+ * Version:           1.16.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Stedica LLC
@@ -24,7 +24,7 @@ if ( defined( 'STEDICA_CRM_VERSION' ) ) {
 	return;
 }
 
-define( 'STEDICA_CRM_VERSION', '1.15.1' );
+define( 'STEDICA_CRM_VERSION', '1.16.0' );
 define( 'STEDICA_CRM_FILE', __FILE__ );
 define( 'STEDICA_CRM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STEDICA_CRM_URL', plugin_dir_url( __FILE__ ) );

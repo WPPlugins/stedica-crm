@@ -17,7 +17,7 @@ const MANUALS = {
 			{
 				title: __( 'What is on this page', 'stedica-crm' ),
 				items: [
-					__( 'While setup is under way and you manage settings, a card with how far along you are and <b>Continue setup</b>. <b>Hide</b> puts it away; the checklist stays under <b>Settings</b>, on the <b>General</b> tab.', 'stedica-crm' ),
+					__( 'While setup is under way and you manage settings, a card with how far along you are and <b>Continue setup</b>. <b>Hide</b> puts it away; the checklist stays under <b>Settings</b>, in the <b>General</b> section.', 'stedica-crm' ),
 					__( 'At the top, the day and a greeting, pills for what is due (overdue tasks, tasks due today, deals that need you) and buttons to add a contact, deal, task or company, or to import contacts. Click a pill to open its list.', 'stedica-crm' ),
 					__( '<b>Key figures</b>: your open pipeline, what was won in the last 30 days with the win rate, your contacts and companies, your open tasks and newly qualified leads. Click a figure to open its page. The deal and lead figures need access to reports.', 'stedica-crm' ),
 					__( '<b>Your tasks</b>, with how many are due: the ones assigned to you that are overdue or due today. Tick a task to mark it done.', 'stedica-crm' ),
@@ -966,7 +966,7 @@ const MANUALS = {
 				title: __( 'Good to know', 'stedica-crm' ),
 				items: [
 					__( 'Only people who manage settings see this page and the card on <b>Today</b>.', 'stedica-crm' ),
-					__( '<b>Hide from Today</b> puts the card away. To come back here, open <b>Settings</b>, stay on the <b>General</b> tab and click <b>Open the setup checklist</b>.', 'stedica-crm' ),
+					__( '<b>Hide from Today</b> puts the card away. To come back here, open <b>Settings</b>, stay in the <b>General</b> section and click <b>Open the setup checklist</b>.', 'stedica-crm' ),
 					__( 'A site that already had contacts when this list arrived starts with the card hidden.', 'stedica-crm' ),
 				],
 			},
@@ -982,7 +982,7 @@ const MANUALS = {
 		intro: __( 'Shape the CRM to your business: how it works for your team, the information you keep, and how deals and tracking behave. Only CRM Admins can change settings.', 'stedica-crm' ),
 		sections: [
 			{
-				title: __( 'The tabs', 'stedica-crm' ),
+				title: __( 'The sections', 'stedica-crm' ),
 				items: [
 					__( '<b>General</b>: the phone app’s address, whether sales users see only their own and unassigned records, how long the activity log is kept, task reminders on phones and computers, and whether deleting the plugin deletes all CRM data.', 'stedica-crm' ),
 					__( '<b>Custom fields</b>: the extra information you keep on contacts, companies and deals, such as plan, budget or birthday. Tick <b>Sensitive information</b> for health, beliefs, finances and similar details.', 'stedica-crm' ),

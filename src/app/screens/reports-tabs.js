@@ -8,7 +8,7 @@ import { Button, SelectControl, Spinner, TextControl } from '@wordpress/componen
 import { dateI18n, getSettings } from '@wordpress/date';
 import { useEffect, useState } from '@wordpress/element';
 import { __, _n, _x, sprintf } from '@wordpress/i18n';
-import { download } from '@wordpress/icons';
+import { download, Icon } from '@wordpress/icons';
 
 import { normalizeError, request } from '../api';
 import { segmentLabel } from '../commerce';
@@ -53,9 +53,25 @@ export function PeriodPicker( { label, range, onChange } ) {
 	);
 }
 
-export function Tile( { label, value, detail } ) {
+/**
+ * One figure of a report.
+ *
+ * @param {Object} props          Props.
+ * @param {string} props.label    What it counts.
+ * @param {string} props.value    The figure.
+ * @param {string} [props.detail] A line under it.
+ * @param {Object} [props.icon]   Icon.
+ * @param {string} [props.tone]   Colour of the icon: blue, green, amber, red or purple.
+ * @return {Element} Tile.
+ */
+export function Tile( { label, value, detail, icon, tone } ) {
 	return (
-		<div className="scrm-stat">
+		<div className={ `scrm-stat${ tone ? ` scrm-stat--${ tone }` : '' }` }>
+			{ icon && (
+				<span className="scrm-stat__icon" aria-hidden="true">
+					<Icon icon={ icon } size={ 20 } />
+				</span>
+			) }
 			<span className="scrm-stat__label">{ label }</span>
 			<span className="scrm-stat__value">{ value }</span>
 			{ detail && <span className="scrm-stat__detail">{ detail }</span> }

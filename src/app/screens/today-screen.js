@@ -11,6 +11,7 @@ import { Icon, check, funnel, mobile, people, plus, scheduled, starFilled, trend
 
 import { list, normalizeError, request } from '../api';
 import Avatar from '../components/avatar';
+import { KpiTile } from '../components/kpi';
 import { DealRows } from '../components/deals';
 import { GradeBadge } from '../components/score-card';
 import SetupCards from '../components/setup-card';
@@ -159,30 +160,6 @@ function Hero( { summary, onTask } ) {
 }
 
 /**
- * One key figure: an icon, a label, the value and a note. The whole tile is a link.
- *
- * @param {Object} props       Props.
- * @param {Object} props.tile  Tile.
- * @return {Element} Tile.
- */
-function Tile( { tile } ) {
-	return (
-		<a className={ `scrm-kpi scrm-kpi--${ tile.tone }` } href={ tile.href }>
-			<span className="scrm-kpi__icon" aria-hidden="true">
-				<Icon icon={ tile.icon } size={ 22 } />
-			</span>
-			<span className="scrm-kpi__body">
-				<span className="scrm-kpi__label">{ tile.label }</span>
-				<span className="scrm-kpi__value" title={ tile.title }>
-					{ tile.value }
-				</span>
-				{ tile.note && <span className="scrm-kpi__note">{ tile.note }</span> }
-			</span>
-		</a>
-	);
-}
-
-/**
  * The key figures. Deal figures need the Reports capability; the rest everyone sees.
  *
  * @param {Object} props         Props.
@@ -255,7 +232,7 @@ function Tiles( { summary } ) {
 	return (
 		<section className="scrm-kpis" aria-label={ __( 'Key figures', 'stedica-crm' ) }>
 			{ tiles.map( ( tile ) => (
-				<Tile key={ tile.key } tile={ tile } />
+				<KpiTile key={ tile.key } tile={ tile } />
 			) ) }
 		</section>
 	);

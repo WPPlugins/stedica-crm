@@ -2,9 +2,13 @@
  * Quotes and invoices: one list per type, filtered by state. /documents/7 is the editor.
  */
 import { Button, Spinner } from '@wordpress/components';
-import { lazy, Suspense, useCallback, useMemo, useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
-import { plus } from '@wordpress/icons';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from '@wordpress/element';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import { caution, check, page, payment, plus } from '@wordpress/icons';
+
+import { request } from '../api';
+import Facets, { useCounts } from '../components/facets';
+import Kpis from '../components/kpi';
 
 import { clientName, DOCUMENT_STATES, documentName, NewDocument, StateChip, stateLabel } from '../components/documents';
 import { formatDate } from '../components/deals';
@@ -17,7 +21,68 @@ import { timeAgo } from '../i18n';
 
 const DocumentDetail = lazy( () => import( /* webpackChunkName: "document" */ './document-detail' ) );
 
-function DocumentsList( { type } ) {
+/**
+ * Quotes and invoices at a glance: what was quoted and accepted lately, and what is still owed.
+ *
+ * @return {Element|null} Figures.
+ */
+function DocumentFigures() {
+	const [ report, setReport ] = useState( null );
+	useEffect( () => {
+		request( '/reports/documents' )
+			.then( setReport )
+			.catch( () => setReport( null ) );
+	}, [] );
+	if ( ! report?.has_documents ) {
+		return null;
+	}
+	const { totals, currency } = report;
+	return (
+		<Kpis
+			label={ __( 'Quotes and invoices figures', 'stedica-crm' ) }
+			tiles={ [
+				{
+					key: 'quoted',
+					label: __( 'Quoted', 'stedica-crm' ),
+					value: formatMoney( totals.quoted, currency ),
+					note: /* translators: %d: number of quotes. */ sprintf( _n( '%d quote in the last 90 days', '%d quotes in the last 90 days', totals.quotes, 'stedica-crm' ), totals.quotes ),
+					icon: page,
+					tone: 'blue',
+				},
+				{
+					key: 'accepted',
+					label: __( 'Accepted', 'stedica-crm' ),
+					value: formatMoney( totals.accepted_value, currency ),
+					note: /* translators: %d: number of quotes. */ sprintf( _n( '%d quote accepted in the last 90 days', '%d quotes accepted in the last 90 days', totals.accepted, 'stedica-crm' ), totals.accepted ),
+					icon: check,
+					tone: 'green',
+				},
+				{
+					key: 'outstanding',
+					label: __( 'Still owed', 'stedica-crm' ),
+					value: formatMoney( totals.outstanding, currency ),
+					note: /* translators: %d: number of invoices. */ sprintf( _n( '%d open invoice', '%d open invoices', totals.open_invoices, 'stedica-crm' ), totals.open_invoices ),
+					icon: payment,
+					tone: 'amber',
+					href: '#/documents?type=invoice',
+				},
+				{
+					key: 'overdue',
+					label: __( 'Overdue', 'stedica-crm' ),
+					value: formatMoney( totals.overdue, currency ),
+					note: /* translators: %d: number of invoices. */ sprintf( _n( '%d invoice past its due date', '%d invoices past their due date', totals.overdue_invoices, 'stedica-crm' ), totals.overdue_invoices ),
+					icon: caution,
+					tone: totals.overdue_invoices > 0 ? 'red' : 'green',
+					href: '#/documents?type=invoice&state=overdue',
+				},
+			] }
+		/>
+	);
+}
+
+function DocumentsList( { type, initialState = '' } ) {
+	const [ state, setState ] = useState( DOCUMENT_STATES[ type ].includes( initialState ) ? initialState : '' );
+	const counts = useCounts( 'documents', [ { value: '', query: { type } }, ...DOCUMENT_STATES[ type ].map( ( value ) => ( { value, query: { type, state: value } } ) ) ], type );
 	const owners = useOwnerOptions( __( 'Unassigned', 'stedica-crm' ) );
 	const fields = useMemo(
 		() => [
@@ -36,7 +101,8 @@ function DocumentsList( { type } ) {
 				type: 'text',
 				elements: DOCUMENT_STATES[ type ].map( ( value ) => ( { value, label: stateLabel( value ) } ) ),
 				enableSorting: false,
-				filterBy: { operators: [ 'is' ] },
+				// The state buttons above the list filter by state.
+				filterBy: false,
 				render: ( { item } ) => <StateChip state={ item.state } />,
 			},
 			{
@@ -123,33 +189,45 @@ function DocumentsList( { type } ) {
 				}
 				query[ filter.field === 'owner_id' ? 'owner' : filter.field ] = String( filter.value );
 			}
+			if ( state ) {
+				query.state = state;
+			}
 			return query;
 		},
-		[ type ]
+		[ type, state ]
 	);
 	return (
-		<RecordList
-			key={ type }
-			resource="documents"
-			fields={ fields }
-			toQuery={ toQuery }
-			onOpen={ ( item ) => navigate( `/documents/${ item.id }` ) }
-			initialView={ {
-				type: 'table',
-				search: '',
-				filters: [],
-				page: 1,
-				perPage: 25,
-				sort: { field: 'updated_at', direction: 'desc' },
-				titleField: 'number',
-				fields: type === 'invoice' ? [ 'state', 'client', 'total', 'balance', 'due_date' ] : [ 'state', 'client', 'title', 'total', 'due_date' ],
-			} }
-			empty={
-				<p className="scrm-empty">
-					{ type === 'invoice' ? __( 'No invoices match.', 'stedica-crm' ) : __( 'No quotes match.', 'stedica-crm' ) }
-				</p>
-			}
-		/>
+		<>
+			<Facets
+				label={ __( 'Filter by state', 'stedica-crm' ) }
+				value={ state }
+				onChange={ setState }
+				items={ [ { value: '', label: type === 'invoice' ? __( 'All invoices', 'stedica-crm' ) : __( 'All quotes', 'stedica-crm' ), count: counts?.[ '' ] ?? undefined }, ...DOCUMENT_STATES[ type ].map( ( value ) => ( { value, label: stateLabel( value ), count: counts?.[ value ] ?? undefined } ) ) ] }
+			/>
+			<RecordList
+				key={ type }
+				resetPageKey={ state }
+				resource="documents"
+				fields={ fields }
+				toQuery={ toQuery }
+				onOpen={ ( item ) => navigate( `/documents/${ item.id }` ) }
+				initialView={ {
+					type: 'table',
+					search: '',
+					filters: [],
+					page: 1,
+					perPage: 25,
+					sort: { field: 'updated_at', direction: 'desc' },
+					titleField: 'number',
+					fields: type === 'invoice' ? [ 'state', 'client', 'total', 'balance', 'due_date' ] : [ 'state', 'client', 'title', 'total', 'due_date' ],
+				} }
+				empty={
+					<p className="scrm-empty">
+						{ type === 'invoice' ? __( 'No invoices match.', 'stedica-crm' ) : __( 'No quotes match.', 'stedica-crm' ) }
+					</p>
+				}
+			/>
+		</>
 	);
 }
 
@@ -181,7 +259,8 @@ function DocumentsHome( { query } ) {
 					) ) }
 				</div>
 			</div>
-			<DocumentsList type={ type } />
+			{ can( 'reports' ) && <DocumentFigures /> }
+			<DocumentsList key={ type } type={ type } initialState={ query.get( 'state' ) || '' } />
 			{ adding && <NewDocument type={ type } onClose={ () => setAdding( false ) } /> }
 		</div>
 	);

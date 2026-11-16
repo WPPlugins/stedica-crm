@@ -164,9 +164,11 @@ export const timelineTypes = registry( 'timeline type', ( type ) => {
 /**
  * Tabs on the Settings screen, after the built-in ones.
  *
- * Shape: { id, title, component, order?, cap? }. `id` is the tab's address
- * (#/settings/<id>): lowercase letters, digits and hyphens. The Settings screen itself needs
- * the `settings` capability; `cap` can narrow a tab further.
+ * Shape: { id, title, component, order?, cap?, group?, description? }. `id` is the tab's
+ * address (#/settings/<id>): lowercase letters, digits and hyphens. The Settings screen itself
+ * needs the `settings` capability; `cap` can narrow a tab further. `group` places it in the
+ * menu: workspace, contacts, sales, email or connect (anything else goes under More).
+ * `description` is one line shown under the section's title.
  */
 const BUILT_IN_TABS = [ 'general', 'fields', 'stages', 'pipelines', 'products', 'documents', 'labels', 'email', 'mailboxes', 'integrations', 'companydata', 'tracking' ];
 export const settingsTabs = registry( 'settings tab', ( tab ) => {

@@ -2,9 +2,10 @@
  * Activity log: who changed what, read-only. Entries name records by type and number only.
  */
 import { dateI18n, getSettings } from '@wordpress/date';
-import { useMemo } from '@wordpress/element';
+import { useCallback, useMemo, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
+import Facets, { useCounts } from '../components/facets';
 import RecordList from '../components/record-list';
 import { useIsPhone } from '../hooks';
 import { listSeparator, timeAgo } from '../i18n';
@@ -153,7 +154,13 @@ function typeLabel( type ) {
 	);
 }
 
+// The record types people look for most, as filters above the log.
+const TYPE_FILTERS = [ 'contact', 'company', 'deal', 'document', 'campaign', 'automation', 'form', 'settings' ];
+
 export default function AuditScreen() {
+	const [ type, setType ] = useState( '' );
+	const counts = useCounts( 'audit', [ { value: '', query: {} }, ...TYPE_FILTERS.map( ( value ) => ( { value, query: { object_type: value } } ) ) ], 'audit' );
+	const toQuery = useCallback( ( view ) => ( { page: view.page || 1, per_page: view.perPage || 50, ...( type ? { object_type: type } : {} ) } ), [ type ] );
 	const contactFields = contactFieldsResource.use();
 	const companyFields = companyFieldsResource.use();
 	const dealFields = dealFieldsResource.use();
@@ -233,8 +240,17 @@ export default function AuditScreen() {
 	);
 
 	return (
+		<>
+		<Facets
+			label={ __( 'Filter by record', 'stedica-crm' ) }
+			value={ type }
+			onChange={ setType }
+			items={ [ { value: '', label: __( 'Everything', 'stedica-crm' ), count: counts?.[ '' ] ?? undefined }, ...TYPE_FILTERS.map( ( value ) => ( { value, label: typeLabel( value ), count: counts?.[ value ] ?? undefined } ) ) ] }
+		/>
 		<RecordList
 			resource="audit"
+			resetPageKey={ type }
+			toQuery={ toQuery }
 			fields={ fields }
 			search={ false }
 			initialView={ {
@@ -245,7 +261,8 @@ export default function AuditScreen() {
 				titleField: 'occurred_at',
 				fields: [ 'user_name', 'action', 'object', 'fields' ],
 			} }
-			empty={ <p className="scrm-empty">{ __( 'Nothing has happened yet.', 'stedica-crm' ) }</p> }
+			empty={ <p className="scrm-empty">{ type ? __( 'Nothing recorded for this kind of record yet.', 'stedica-crm' ) : __( 'Nothing has happened yet.', 'stedica-crm' ) }</p> }
 		/>
+		</>
 	);
 }

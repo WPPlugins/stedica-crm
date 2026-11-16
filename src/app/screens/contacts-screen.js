@@ -3,12 +3,15 @@
  * export) and, at /contacts/12, the contact page.
  */
 import { Button, SelectControl, VisuallyHidden } from '@wordpress/components';
-import { useCallback, useMemo, useState } from '@wordpress/element';
+import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { download, funnel, plus, upload } from '@wordpress/icons';
 import { addQueryArgs } from '@wordpress/url';
 
+import { list } from '../api';
+
 import Avatar from '../components/avatar';
+import Facets from '../components/facets';
 import { GradeBadge } from '../components/score-card';
 import { bulkActions } from '../components/bulk';
 import RecordForm from '../components/record-form';
@@ -30,6 +33,56 @@ import { useListFields } from '../extensions';
 import { listSeparator, timeAgo } from '../i18n';
 
 const PARAMS = { name: 'last_name' };
+
+/**
+ * The filter definition for one lifecycle stage.
+ *
+ * @param {string} stage Stage key.
+ * @return {Object} Definition.
+ */
+const stageDefinition = ( stage ) => ( { match: 'all', conditions: [ { field: 'lifecycle_stage', op: 'in', value: [ stage ] } ] } );
+
+/**
+ * How many contacts each stage holds within the other filters, as one-click filters.
+ *
+ * @param {Object}   props          Props.
+ * @param {Object[]} props.stages   Stages: { value, label }.
+ * @param {string}   props.stage    The chosen stage, or ''.
+ * @param {Function} props.onChange Called with a stage key, or ''.
+ * @param {Object}   props.base     Query of the other filters.
+ * @param {number}   props.reload   Reload key.
+ * @return {Element} Stage filters.
+ */
+function StageFacets( { stages, stage, onChange, base, reload } ) {
+	const [ counts, setCounts ] = useState( null );
+	const key = JSON.stringify( base );
+
+	useEffect( () => {
+		let live = true;
+		const query = JSON.parse( key );
+		const other = query.filter ? JSON.parse( query.filter ) : [];
+		const count = ( extra ) => {
+			const filters = extra ? [ ...other, extra ] : other;
+			return list( 'contacts', { ...query, filter: filters.length ? JSON.stringify( filters ) : undefined, per_page: 1, _fields: 'id' } )
+				.then( ( result ) => result.totalItems )
+				.catch( () => null );
+		};
+		Promise.all( [ count( null ), ...stages.map( ( s ) => count( stageDefinition( s.value ) ) ) ] ).then( ( [ all, ...each ] ) => {
+			if ( live ) {
+				setCounts( { all, ...Object.fromEntries( stages.map( ( s, i ) => [ s.value, each[ i ] ] ) ) } );
+			}
+		} );
+		return () => {
+			live = false;
+		};
+	}, [ key, reload, stages ] );
+
+	if ( stages.length < 2 ) {
+		return null;
+	}
+	const items = [ { value: '', label: __( 'All contacts', 'stedica-crm' ), count: counts?.all }, ...stages.map( ( s ) => ( { ...s, count: counts?.[ s.value ] } ) ) ];
+	return <Facets items={ items } value={ stage } onChange={ onChange } label={ __( 'Filter by stage', 'stedica-crm' ) } />;
+}
 const TAGS_SHOWN = 2;
 
 /**
@@ -71,6 +124,7 @@ function ContactsList( { query } ) {
 	const [ reloadKey, setReloadKey ] = useState( 0 );
 	const companies = useCompanyOptions( reloadKey );
 	const [ segment, setSegment ] = useState( Number( query.get( 'segment' ) ) || 0 );
+	const [ stage, setStage ] = useState( query.get( 'stage' ) || '' );
 	// Links from the grade matrix (?grade=A1) and the Store screen (?rf=52, ?rfm=champions)
 	// open the list filtered.
 	const [ advanced, setAdvanced ] = useState( () => {
@@ -218,7 +272,7 @@ function ContactsList( { query } ) {
 	const toQuery = useCallback(
 		( view, params ) => {
 			const base = viewToQuery( { ...view, filters: [] }, params );
-			const definitions = [ quickFiltersToDefinition( view.filters ), advanced ? builderToDefinition( advanced ) : null ].filter( Boolean );
+			const definitions = [ quickFiltersToDefinition( view.filters ), advanced ? builderToDefinition( advanced ) : null, stage ? stageDefinition( stage ) : null ].filter( Boolean );
 			if ( segment ) {
 				base.segment = segment;
 			}
@@ -230,8 +284,19 @@ function ContactsList( { query } ) {
 			}
 			return base;
 		},
-		[ segment, advanced, companyFilter ]
+		[ segment, advanced, companyFilter, stage ]
 	);
+
+	// The stage tiles count within every other filter, so they leave their own one out.
+	const facetBase = useMemo( () => {
+		const own = stage ? JSON.stringify( stageDefinition( stage ) ) : null;
+		const other = ( currentQuery.filter ? JSON.parse( currentQuery.filter ) : [] ).filter( ( d ) => JSON.stringify( d ) !== own );
+		const base = { segment: currentQuery.segment, company_id: currentQuery.company_id, search: currentQuery.search };
+		if ( other.length ) {
+			base.filter = JSON.stringify( other );
+		}
+		return Object.fromEntries( Object.entries( base ).filter( ( [ , v ] ) => v !== undefined && v !== '' ) );
+	}, [ currentQuery, stage ] );
 
 	const reload = () => setReloadKey( ( key ) => key + 1 );
 	const actions = useMemo(
@@ -308,12 +373,13 @@ function ContactsList( { query } ) {
 					<a href="#/contacts">{ __( 'Show all', 'stedica-crm' ) }</a>
 				</p>
 			) }
+			<StageFacets stages={ stages } stage={ stage } onChange={ setStage } base={ facetBase } reload={ reloadKey } />
 			<RecordList
 				resource="contacts"
 				fields={ fields }
 				params={ PARAMS }
 				reloadKey={ reloadKey }
-				resetPageKey={ `${ segment }:${ JSON.stringify( advanced ) }` }
+				resetPageKey={ `${ segment }:${ stage }:${ JSON.stringify( advanced ) }` }
 				actions={ actions }
 				toQuery={ toQuery }
 				onQueryChange={ setCurrentQuery }

@@ -5,14 +5,15 @@
 import { Button, SearchControl, SelectControl, Spinner } from '@wordpress/components';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { plus } from '@wordpress/icons';
+import { chartBar, funnel, payment, plus, trendingUp } from '@wordpress/icons';
 
 import { list, normalizeError, request } from '../api';
 import { formatDate, isLate, MoveDeal, outcomeLabel, QuickDealForm } from '../components/deals';
+import Kpis from '../components/kpi';
 import RecordList from '../components/record-list';
 import { can } from '../data';
 import { useIsPhone } from '../hooks';
-import { formatMoney, formatMoneyShort } from '../money';
+import { formatMoney, formatMoneyShort, formatNumber, formatPercent } from '../money';
 import { notify } from '../notices';
 import { pipelinesResource, useOwnerOptions } from '../resources';
 import { navigate } from '../router';
@@ -271,17 +272,49 @@ function Board( { pipeline, owner, search, reloadKey, onChanged } ) {
 	}
 	return (
 		<>
-			<div className="scrm-forecast" role="status">
-				<span>
-					<strong>{ formatMoney( board.totals.value ) }</strong> { __( 'open', 'stedica-crm' ) }
-				</span>
-				<span>
-					<strong>{ formatMoney( board.totals.weighted ) }</strong> { __( 'weighted forecast', 'stedica-crm' ) }
-				</span>
-				<span>
-					{ sprintf( /* translators: %d: number of deals. */ _n( '%d open deal', '%d open deals', board.totals.count, 'stedica-crm' ), board.totals.count ) }
-				</span>
-			</div>
+			<Kpis
+				label={ __( 'Pipeline figures', 'stedica-crm' ) }
+				tiles={ [
+					{
+						key: 'open',
+						label: __( 'Open pipeline', 'stedica-crm' ),
+						value: formatMoneyShort( board.totals.value ),
+						title: formatMoney( board.totals.value ),
+						note: __( 'Total value of the open deals', 'stedica-crm' ),
+						icon: payment,
+						tone: 'blue',
+					},
+					{
+						key: 'weighted',
+						label: __( 'Weighted forecast', 'stedica-crm' ),
+						value: formatMoneyShort( board.totals.weighted ),
+						title: formatMoney( board.totals.weighted ),
+						note:
+							board.totals.value > 0
+								? /* translators: %s: a percentage, such as 45%. */ sprintf( __( '%s of the open value, by stage probability', 'stedica-crm' ), formatPercent( board.totals.weighted / board.totals.value ) )
+								: __( 'Open value by stage probability', 'stedica-crm' ),
+						icon: trendingUp,
+						tone: 'green',
+					},
+					{
+						key: 'count',
+						label: __( 'Open deals', 'stedica-crm' ),
+						value: formatNumber( board.totals.count ),
+						note: /* translators: %d: number of stages. */ sprintf( _n( 'Across %d stage', 'Across %d stages', board.stages.length, 'stedica-crm' ), board.stages.length ),
+						icon: funnel,
+						tone: 'purple',
+					},
+					{
+						key: 'average',
+						label: __( 'Average deal', 'stedica-crm' ),
+						value: formatMoneyShort( board.totals.count > 0 ? board.totals.value / board.totals.count : 0 ),
+						title: formatMoney( board.totals.count > 0 ? board.totals.value / board.totals.count : 0 ),
+						note: __( 'Open value per open deal', 'stedica-crm' ),
+						icon: chartBar,
+						tone: 'amber',
+					},
+				] }
+			/>
 			{ /* Cards give the keyboard a way in; an empty board that scrolls needs its own. */ }
 			<div
 				className={ isPhone ? 'scrm-stage-list' : 'scrm-board' }

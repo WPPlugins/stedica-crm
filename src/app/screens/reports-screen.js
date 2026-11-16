@@ -9,7 +9,7 @@ import { Button, SelectControl, Spinner, TabPanel } from '@wordpress/components'
 import { dateI18n } from '@wordpress/date';
 import { useEffect, useMemo, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { download } from '@wordpress/icons';
+import { chartBar, check, download, payment, percent, plus, scheduled, trendingDown } from '@wordpress/icons';
 
 import { normalizeError, request } from '../api';
 import data from '../data';
@@ -143,12 +143,14 @@ function PipelineReport( { range, onRange } ) {
 			{ report && (
 				<>
 					<div className="scrm-stats scrm-stats--report">
-						<Tile label={ __( 'Open pipeline', 'stedica-crm' ) } value={ formatMoney( report.open.value, report.currency ) } detail={ sprintf( /* translators: 1: number of deals, 2: weighted value. */ __( '%1$s · %2$s weighted', 'stedica-crm' ), deals( report.open.count ), formatMoney( report.open.weighted, report.currency ) ) } />
-						<Tile label={ __( 'Won', 'stedica-crm' ) } value={ formatMoney( report.won.value, report.currency ) } detail={ deals( report.won.count ) } />
-						<Tile label={ __( 'Lost', 'stedica-crm' ) } value={ formatMoney( report.lost.value, report.currency ) } detail={ deals( report.lost.count ) } />
-						<Tile label={ __( 'Win rate', 'stedica-crm' ) } value={ report.win_rate === null ? '—' : formatPercent( report.win_rate ) } detail={ __( 'of deals closed in the period', 'stedica-crm' ) } />
-						<Tile label={ __( 'Average won deal', 'stedica-crm' ) } value={ report.average_won === null ? '—' : formatMoney( report.average_won, report.currency ) } />
+						<Tile icon={ payment } tone="blue" label={ __( 'Open pipeline', 'stedica-crm' ) } value={ formatMoney( report.open.value, report.currency ) } detail={ sprintf( /* translators: 1: number of deals, 2: weighted value. */ __( '%1$s · %2$s weighted', 'stedica-crm' ), deals( report.open.count ), formatMoney( report.open.weighted, report.currency ) ) } />
+						<Tile icon={ check } tone="green" label={ __( 'Won', 'stedica-crm' ) } value={ formatMoney( report.won.value, report.currency ) } detail={ deals( report.won.count ) } />
+						<Tile icon={ trendingDown } tone="red" label={ __( 'Lost', 'stedica-crm' ) } value={ formatMoney( report.lost.value, report.currency ) } detail={ deals( report.lost.count ) } />
+						<Tile icon={ percent } tone="purple" label={ __( 'Win rate', 'stedica-crm' ) } value={ report.win_rate === null ? '—' : formatPercent( report.win_rate ) } detail={ __( 'of deals closed in the period', 'stedica-crm' ) } />
+						<Tile icon={ chartBar } tone="blue" label={ __( 'Average won deal', 'stedica-crm' ) } value={ report.average_won === null ? '—' : formatMoney( report.average_won, report.currency ) } />
 						<Tile
+							icon={ scheduled }
+							tone="amber"
 							label={ __( 'Time to win', 'stedica-crm' ) }
 							value={
 								report.average_days_to_win === null
@@ -157,7 +159,7 @@ function PipelineReport( { range, onRange } ) {
 							}
 							detail={ __( 'average, from created to won', 'stedica-crm' ) }
 						/>
-						<Tile label={ __( 'New deals', 'stedica-crm' ) } value={ String( report.created.count ) } detail={ formatMoney( report.created.value, report.currency ) } />
+						<Tile icon={ plus } tone="green" label={ __( 'New deals', 'stedica-crm' ) } value={ String( report.created.count ) } detail={ formatMoney( report.created.value, report.currency ) } />
 					</div>
 
 					<section className="scrm-card">
@@ -237,14 +239,14 @@ export default function ReportsScreen( { rest = [] } ) {
 	const [ range, setRange ] = useState( () => ( { period: '90', from: daysAgo( 89 ), to: today() } ) );
 	const tabs = useMemo(
 		() => [
-			{ name: 'pipeline', title: __( 'Pipeline', 'stedica-crm' ) },
-			{ name: 'activity', title: __( 'Activity', 'stedica-crm' ) },
-			{ name: 'sources', title: __( 'Sources', 'stedica-crm' ) },
-			{ name: 'email', title: __( 'Email', 'stedica-crm' ) },
-			{ name: 'automations', title: __( 'Automations', 'stedica-crm' ) },
-			...( data.woocommerce || data.edd ? [ { name: 'store', title: __( 'Store', 'stedica-crm' ) } ] : [] ),
-			{ name: 'documents', title: __( 'Quotes and invoices', 'stedica-crm' ) },
-			{ name: 'quality', title: __( 'Data quality', 'stedica-crm' ) },
+			{ name: 'pipeline', title: __( 'Pipeline', 'stedica-crm' ), intro: __( 'Your open pipeline and forecast, what closed in the period, and why deals were lost.', 'stedica-crm' ) },
+			{ name: 'activity', title: __( 'Activity', 'stedica-crm' ), intro: __( 'What your team logged and the tasks they finished, by person and over time.', 'stedica-crm' ) },
+			{ name: 'sources', title: __( 'Sources', 'stedica-crm' ), intro: __( 'Where new contacts and won deals came from: sources, campaigns and forms.', 'stedica-crm' ) },
+			{ name: 'email', title: __( 'Email', 'stedica-crm' ), intro: __( 'The emails sent in the period and how people responded, over time and email by email.', 'stedica-crm' ) },
+			{ name: 'automations', title: __( 'Automations', 'stedica-crm' ), intro: __( 'What each automation did in the period.', 'stedica-crm' ) },
+			...( data.woocommerce || data.edd ? [ { name: 'store', title: __( 'Store', 'stedica-crm' ), intro: __( 'Revenue, orders and customers from your store, and customers by RFM segment.', 'stedica-crm' ) } ] : [] ),
+			{ name: 'documents', title: __( 'Quotes and invoices', 'stedica-crm' ), intro: __( 'Quotes sent and accepted, what you invoiced and what was collected.', 'stedica-crm' ) },
+			{ name: 'quality', title: __( 'Data quality', 'stedica-crm' ), intro: __( 'How many contacts have each kind of data problem.', 'stedica-crm' ) },
 		],
 		[]
 	);
@@ -252,23 +254,28 @@ export default function ReportsScreen( { rest = [] } ) {
 	const props = { range, onRange: setRange };
 	return (
 		<>
-			<p className="scrm-report-links">
-				<a href="#/scoring/calibration">{ __( 'Lead scoring calibration', 'stedica-crm' ) }</a>
-			</p>
 			<TabPanel key={ initial } className="scrm-tabs" tabs={ tabs } initialTabName={ initial } onSelect={ ( name ) => window.history.replaceState( null, '', `#/reports${ name === 'pipeline' ? '' : `/${ name }` }` ) }>
-				{ ( tab ) =>
-					( {
-						pipeline: <PipelineReport { ...props } />,
-						activity: <ActivityTab { ...props } />,
-						sources: <SourcesTab { ...props } />,
-						email: <EmailTab { ...props } />,
-						automations: <AutomationsTab { ...props } />,
-						store: <StoreTab { ...props } />,
-						documents: <DocumentsTab { ...props } />,
-						quality: <QualityReport />,
-					} )[ tab.name ]
-				}
+				{ ( tab ) => (
+					<>
+						<p className="scrm-tab-intro">{ tabs.find( ( t ) => t.name === tab.name )?.intro }</p>
+						{
+							( {
+								pipeline: <PipelineReport { ...props } />,
+								activity: <ActivityTab { ...props } />,
+								sources: <SourcesTab { ...props } />,
+								email: <EmailTab { ...props } />,
+								automations: <AutomationsTab { ...props } />,
+								store: <StoreTab { ...props } />,
+								documents: <DocumentsTab { ...props } />,
+								quality: <QualityReport />,
+							} )[ tab.name ]
+						}
+					</>
+				) }
 			</TabPanel>
+			<p className="scrm-report-links">
+				{ __( 'How well do lead scores predict customers?', 'stedica-crm' ) } <a href="#/scoring/calibration">{ __( 'Lead scoring calibration', 'stedica-crm' ) }</a>
+			</p>
 		</>
 	);
 }

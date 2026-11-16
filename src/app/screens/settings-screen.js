@@ -3,16 +3,18 @@
  * invoices, tags and lists, and tracking and privacy.
  */
 import apiFetch from '@wordpress/api-fetch';
-import { Button, CheckboxControl, ExternalLink, FormTokenField, Modal, Notice, SelectControl, Spinner, TabPanel, TextareaControl, TextControl } from '@wordpress/components';
+import { Button, CheckboxControl, ExternalLink, FormTokenField, Modal, Notice, SelectControl, Spinner, TextareaControl, TextControl } from '@wordpress/components';
 import { DataForm } from '@wordpress/dataviews/wp';
-import { useEffect, useMemo, useState } from '@wordpress/element';
+import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { arrowDown, arrowUp, close, pencil, plus, trash } from '@wordpress/icons';
 
 import { normalizeError, post, request } from '../api';
 import { ExtensionBoundary, settingsTabs } from '../extensions';
 import data from '../data';
+import { useIsPhone } from '../hooks';
 import { notify } from '../notices';
+import { navigate } from '../router';
 import { companyFieldsResource, contactFieldsResource, dealFieldsResource, listsResource, pageGroupsResource, stagesResource, tagsResource, useStages } from '../resources';
 import { PipelinesSettings, ProductsSettings } from './settings-deals';
 import DocumentSettings from './settings-documents';
@@ -677,87 +679,181 @@ function NamedItems( { title, resource, path, describe, extra } ) {
 	);
 }
 
+/**
+ * The groups of the Settings menu.
+ *
+ * @return {Object[]} Groups: { id, title }.
+ */
+const GROUPS = () => [
+	{ id: 'workspace', title: __( 'Workspace', 'stedica-crm' ) },
+	{ id: 'contacts', title: __( 'Contacts', 'stedica-crm' ) },
+	{ id: 'sales', title: __( 'Sales', 'stedica-crm' ) },
+	{ id: 'email', title: __( 'Email', 'stedica-crm' ) },
+	{ id: 'connect', title: __( 'Connect', 'stedica-crm' ) },
+	{ id: 'more', title: __( 'More', 'stedica-crm' ) },
+];
+
+/**
+ * The built-in sections, in menu order.
+ *
+ * @return {Object[]} Sections: { name, group, title, description }.
+ */
+const SECTIONS = () => [
+	{ name: 'general', group: 'workspace', title: __( 'General', 'stedica-crm' ), description: __( 'The app address, who sees which records, and how long the activity log is kept.', 'stedica-crm' ) },
+	{ name: 'companydata', group: 'workspace', title: __( 'Company data', 'stedica-crm' ), description: __( 'Company logos, lookups in public company registers, and whether email domains take mail.', 'stedica-crm' ) },
+	{ name: 'tracking', group: 'workspace', title: __( 'Tracking & privacy', 'stedica-crm' ), description: __( 'Whether page visits are tracked, how long they are kept, and how pages are grouped.', 'stedica-crm' ) },
+	{ name: 'fields', group: 'contacts', title: __( 'Custom fields', 'stedica-crm' ), description: __( 'Extra fields for contacts, companies and deals.', 'stedica-crm' ) },
+	{ name: 'stages', group: 'contacts', title: __( 'Lifecycle stages', 'stedica-crm' ), description: __( 'The stages that show where each contact is in your sales process.', 'stedica-crm' ) },
+	{ name: 'labels', group: 'contacts', title: __( 'Tags & lists', 'stedica-crm' ), description: __( 'Tags to group contacts, and the lists people subscribe to.', 'stedica-crm' ) },
+	{ name: 'pipelines', group: 'sales', title: __( 'Pipelines', 'stedica-crm' ), description: __( 'Your deal pipelines, their stages and the win probability of each stage.', 'stedica-crm' ) },
+	{ name: 'products', group: 'sales', title: __( 'Products', 'stedica-crm' ), description: __( 'The products and services you add to deals, quotes and invoices.', 'stedica-crm' ) },
+	{ name: 'documents', group: 'sales', title: __( 'Quotes and invoices', 'stedica-crm' ), description: __( 'Your business details and logo, and the notes and terms on new quotes and invoices.', 'stedica-crm' ) },
+	{ name: 'email', group: 'email', title: __( 'Email', 'stedica-crm' ), description: __( 'Who your emails come from and the service that sends them.', 'stedica-crm' ) },
+	{ name: 'mailboxes', group: 'email', title: __( 'Mailboxes', 'stedica-crm' ), description: __( 'Inboxes the CRM reads, so replies are logged on each contact.', 'stedica-crm' ) },
+	{ name: 'integrations', group: 'connect', title: __( 'Integrations', 'stedica-crm' ), description: __( 'Plugins that share contacts and orders with the CRM, and abilities for AI assistants.', 'stedica-crm' ) },
+];
+
+/**
+ * The address of a section.
+ *
+ * @param {string} name Section name.
+ * @return {string} Hash.
+ */
+const sectionHref = ( name ) => ( 'general' === name ? '#/settings' : `#/settings/${ name }` );
+
+/**
+ * The content of a built-in section.
+ *
+ * @param {string} name Section name.
+ * @return {Element} Content.
+ */
+function sectionContent( name ) {
+	return ( {
+		general: <General />,
+		email: <EmailSettings />,
+		mailboxes: <MailboxesSettings />,
+		integrations: <IntegrationsSettings />,
+		companydata: <CompanyData />,
+		tracking: <Tracking />,
+		fields: <Fields />,
+		stages: <Stages />,
+		pipelines: <PipelinesSettings />,
+		products: <ProductsSettings />,
+		documents: <DocumentSettings />,
+		labels: (
+			<div className="scrm-two">
+				<NamedItems
+					title={ __( 'Tags', 'stedica-crm' ) }
+					resource={ tagsResource }
+					path="/tags"
+					describe={ ( t ) => /* translators: %d: number of contacts. */ sprintf( _n( '%d contact', '%d contacts', t.count, 'stedica-crm' ), t.count ) }
+				/>
+				<NamedItems
+					title={ __( 'Lists', 'stedica-crm' ) }
+					resource={ listsResource }
+					path="/lists"
+					describe={ ( l ) =>
+						l.pending > 0
+							? /* translators: 1: subscribed count, 2: unsubscribed count, 3: count waiting to confirm by email. */ sprintf( __( '%1$d subscribed · %2$d unsubscribed · %3$d waiting for confirmation', 'stedica-crm' ), l.subscribed, l.unsubscribed, l.pending )
+							: /* translators: 1: subscribed count, 2: unsubscribed count. */ sprintf( __( '%1$d subscribed · %2$d unsubscribed', 'stedica-crm' ), l.subscribed, l.unsubscribed )
+					}
+					extra={ ( l, act ) => (
+						<CheckboxControl
+							label={ __( 'On the preferences page', 'stedica-crm' ) }
+							help={ __( 'Anyone who gets your emails can join it there.', 'stedica-crm' ) }
+							checked={ !! l.is_public }
+							onChange={ ( is_public ) => act( request( `/lists/${ l.id }`, { method: 'PATCH', data: { is_public } } ), is_public ? __( 'The list shows on the preferences page.', 'stedica-crm' ) : __( 'The list is hidden from the preferences page.', 'stedica-crm' ) ) }
+							__nextHasNoMarginBottom
+						/>
+					) }
+				/>
+			</div>
+		),
+	} )[ name ];
+}
+
 export default function SettingsScreen( { rest } ) {
-	const tabs = [
-		{ name: 'general', title: __( 'General', 'stedica-crm' ) },
-		{ name: 'fields', title: __( 'Custom fields', 'stedica-crm' ) },
-		{ name: 'stages', title: __( 'Lifecycle stages', 'stedica-crm' ) },
-		{ name: 'pipelines', title: __( 'Pipelines', 'stedica-crm' ) },
-		{ name: 'products', title: __( 'Products', 'stedica-crm' ) },
-		{ name: 'documents', title: __( 'Quotes and invoices', 'stedica-crm' ) },
-		{ name: 'labels', title: __( 'Tags & lists', 'stedica-crm' ) },
-		{ name: 'email', title: __( 'Email', 'stedica-crm' ) },
-		{ name: 'mailboxes', title: __( 'Mailboxes', 'stedica-crm' ) },
-		{ name: 'integrations', title: __( 'Integrations', 'stedica-crm' ) },
-		{ name: 'companydata', title: __( 'Company data', 'stedica-crm' ) },
-		{ name: 'tracking', title: __( 'Tracking & privacy', 'stedica-crm' ) },
-	];
+	const isPhone = useIsPhone();
 	settingsTabs.useRevision();
 	const extra = settingsTabs.all();
-	extra.forEach( ( tab ) => tabs.push( { name: tab.id, title: tab.title } ) );
-	// A tab has its own address (#/settings/pipelines), as on Scoring and Store, so links can open it.
-	const initial = tabs.some( ( t ) => t.name === rest[ 0 ] ) ? rest[ 0 ] : 'general';
+	const groups = GROUPS();
+	const groupIds = groups.map( ( g ) => g.id );
+	const sections = [ ...SECTIONS(), ...extra.map( ( tab ) => ( { name: tab.id, title: tab.title, description: tab.description, group: groupIds.includes( tab.group ) ? tab.group : 'more' } ) ) ];
+	// Each section has its own address (#/settings/pipelines), so links and the back button open it.
+	const active = sections.find( ( s ) => s.name === rest[ 0 ] ) || sections[ 0 ];
+	const grouped = groups.map( ( g ) => ( { ...g, items: sections.filter( ( s ) => s.group === g.id ) } ) ).filter( ( g ) => g.items.length );
+	const headingRef = useRef( null );
+	const shown = useRef( active.name );
+
+	// A new section moves the focus to its heading, as a new page would.
+	useEffect( () => {
+		if ( shown.current !== active.name ) {
+			shown.current = active.name;
+			headingRef.current?.focus();
+		}
+	}, [ active.name ] );
+
+	const added = extra.find( ( t ) => t.id === active.name );
+	const Tab = added?.component;
+
 	return (
-		<TabPanel
-			key={ initial }
-			className="scrm-tabs"
-			tabs={ tabs }
-			initialTabName={ initial }
-			onSelect={ ( name ) => window.history.replaceState( null, '', `#/settings${ name === 'general' ? '' : `/${ name }` }` ) }
-		>
-			{ ( tab ) => {
-				const added = extra.find( ( t ) => t.id === tab.name );
-				if ( added ) {
-					const Tab = added.component;
-					return (
+		<div className="scrm-settings-layout">
+			{ isPhone ? (
+				<SelectControl
+					className="scrm-settings-picker"
+					label={ __( 'Settings section', 'stedica-crm' ) }
+					value={ active.name }
+					onChange={ ( name ) => navigate( 'general' === name ? '/settings' : `/settings/${ name }` ) }
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+				>
+					{ grouped.map( ( g ) => (
+						<optgroup key={ g.id } label={ g.title }>
+							{ g.items.map( ( s ) => (
+								<option key={ s.name } value={ s.name }>
+									{ s.title }
+								</option>
+							) ) }
+						</optgroup>
+					) ) }
+				</SelectControl>
+			) : (
+				<nav className="scrm-settings-nav" aria-label={ __( 'Settings sections', 'stedica-crm' ) }>
+					{ grouped.map( ( g ) => (
+						<div key={ g.id } className="scrm-settings-nav__group">
+							<p className="scrm-settings-nav__heading" id={ `scrm-settings-group-${ g.id }` }>
+								{ g.title }
+							</p>
+							<ul aria-labelledby={ `scrm-settings-group-${ g.id }` }>
+								{ g.items.map( ( s ) => (
+									<li key={ s.name }>
+										<a href={ sectionHref( s.name ) } className={ s.name === active.name ? 'is-active' : undefined } aria-current={ s.name === active.name ? 'page' : undefined }>
+											{ s.title }
+										</a>
+									</li>
+								) ) }
+							</ul>
+						</div>
+					) ) }
+				</nav>
+			) }
+			<section className="scrm-settings-panel" aria-labelledby="scrm-settings-title">
+				<header className="scrm-settings-panel__header">
+					<h2 id="scrm-settings-title" className="scrm-settings-panel__title" ref={ headingRef } tabIndex={ -1 }>
+						{ active.title }
+					</h2>
+					{ active.description && <p className="scrm-settings-panel__description">{ active.description }</p> }
+				</header>
+				<div className="scrm-settings-panel__body" key={ active.name }>
+					{ Tab ? (
 						<ExtensionBoundary name={ added.id }>
 							<Tab />
 						</ExtensionBoundary>
-					);
-				}
-				return ( {
-					general: <General />,
-					email: <EmailSettings />,
-					mailboxes: <MailboxesSettings />,
-					integrations: <IntegrationsSettings />,
-					companydata: <CompanyData />,
-					tracking: <Tracking />,
-					fields: <Fields />,
-					stages: <Stages />,
-					pipelines: <PipelinesSettings />,
-					products: <ProductsSettings />,
-					documents: <DocumentSettings />,
-					labels: (
-						<div className="scrm-two">
-							<NamedItems
-								title={ __( 'Tags', 'stedica-crm' ) }
-								resource={ tagsResource }
-								path="/tags"
-								describe={ ( t ) => /* translators: %d: number of contacts. */ sprintf( _n( '%d contact', '%d contacts', t.count, 'stedica-crm' ), t.count ) }
-							/>
-							<NamedItems
-								title={ __( 'Lists', 'stedica-crm' ) }
-								resource={ listsResource }
-								path="/lists"
-								describe={ ( l ) =>
-									l.pending > 0
-										? /* translators: 1: subscribed count, 2: unsubscribed count, 3: count waiting to confirm by email. */ sprintf( __( '%1$d subscribed · %2$d unsubscribed · %3$d waiting for confirmation', 'stedica-crm' ), l.subscribed, l.unsubscribed, l.pending )
-										: /* translators: 1: subscribed count, 2: unsubscribed count. */ sprintf( __( '%1$d subscribed · %2$d unsubscribed', 'stedica-crm' ), l.subscribed, l.unsubscribed )
-								}
-								extra={ ( l, act ) => (
-									<CheckboxControl
-										label={ __( 'On the preferences page', 'stedica-crm' ) }
-										help={ __( 'Anyone who gets your emails can join it there.', 'stedica-crm' ) }
-										checked={ !! l.is_public }
-										onChange={ ( is_public ) => act( request( `/lists/${ l.id }`, { method: 'PATCH', data: { is_public } } ), is_public ? __( 'The list shows on the preferences page.', 'stedica-crm' ) : __( 'The list is hidden from the preferences page.', 'stedica-crm' ) ) }
-										__nextHasNoMarginBottom
-									/>
-								) }
-							/>
-						</div>
-					),
-				} )[ tab.name ];
-			} }
-		</TabPanel>
+					) : (
+						sectionContent( active.name )
+					) }
+				</div>
+			</section>
+		</div>
 	);
 }

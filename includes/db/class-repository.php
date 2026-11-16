@@ -268,6 +268,46 @@ abstract class Repository {
 	}
 
 	/**
+	 * How many records inside the scope point at each of the given ids, such as the contacts
+	 * of each company on a page. One query for the whole page.
+	 *
+	 * @param string                $column Column holding the ids, such as company_id.
+	 * @param list<int>             $ids    Ids.
+	 * @param array<string, string> $equals Further conditions, column => value.
+	 * @param Scope                 $scope  Visibility.
+	 * @return array<int, int> Id => count; ids with no records are left out.
+	 */
+	public static function count_by( string $column, array $ids, array $equals, Scope $scope ): array {
+		global $wpdb;
+		$ids = array_slice( array_values( array_unique( array_filter( array_map( 'intval', $ids ) ) ) ), 0, 1000 );
+		if ( ! $ids ) {
+			return array();
+		}
+		list( $scope_sql, $scope_params ) = $scope->where();
+		$placeholders                     = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		$extra                            = '';
+		$extra_params                     = array();
+		foreach ( $equals as $name => $value ) {
+			$extra .= ' AND %i = %s';
+			array_push( $extra_params, $name, $value );
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Live counts; the fragments hold only placeholders and every value goes through prepare().
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT %i AS ref, COUNT(*) AS n FROM %i WHERE %i IN ({$placeholders}){$extra}{$scope_sql} GROUP BY %i",
+				array_merge( array( $column, static::table(), $column ), $ids, $extra_params, $scope_params, array( $column ) )
+			),
+			ARRAY_A
+		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$counts = array();
+		foreach ( (array) $rows as $row ) {
+			$counts[ (int) $row['ref'] ] = (int) $row['n'];
+		}
+		return $counts;
+	}
+
+	/**
 	 * Creates a record.
 	 *
 	 * @param array<string, mixed> $data  Submitted values.
