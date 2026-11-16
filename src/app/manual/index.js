@@ -18,12 +18,12 @@ const MANUALS = {
 				title: __( 'What is on this page', 'stedica-crm' ),
 				items: [
 					__( 'While setup is under way and you manage settings, a card with how far along you are and <b>Continue setup</b>. <b>Hide</b> puts it away; the checklist stays under <b>Settings</b>, on the <b>General</b> tab.', 'stedica-crm' ),
-					__( 'In the WordPress admin, the <b>Stedica banner</b> with shortcuts to your contacts, the importer and the mobile app.', 'stedica-crm' ),
+					__( 'At the top, the day and a greeting, pills for what is due (overdue tasks, tasks due today, deals that need you) and buttons to add a contact, deal, task or company, or to import contacts. Click a pill to open its list.', 'stedica-crm' ),
+					__( '<b>Key figures</b>: your open pipeline, what was won in the last 30 days with the win rate, your contacts and companies, your open tasks and newly qualified leads. Click a figure to open its page. The deal and lead figures need access to reports.', 'stedica-crm' ),
 					__( '<b>Your tasks</b>, with how many are due: the ones assigned to you that are overdue or due today. Tick a task to mark it done.', 'stedica-crm' ),
 					__( '<b>Newly qualified leads</b>, when there are any: contacts who reached a scoring threshold in the last 14 days.', 'stedica-crm' ),
-					__( '<b>Deals that need you</b>, when there are any: your open deals with nothing logged lately, past their close date or with an overdue task.', 'stedica-crm' ),
-					__( 'Quick buttons: <b>Add contact</b>, <b>Add task</b>, <b>Add deal</b> and <b>Add company</b>.', 'stedica-crm' ),
-					__( 'How many contacts and companies you have, and the contacts added most recently.', 'stedica-crm' ),
+					__( '<b>Deals that need you</b>: your open deals with nothing logged lately, past their close date or with an overdue task.', 'stedica-crm' ),
+					__( 'Beside them on wide screens, or below them on narrow ones: <b>Pipeline by stage</b>, the contacts <b>Recently added</b> and, in the WordPress admin, a link to the mobile app.', 'stedica-crm' ),
 				],
 			},
 			{
@@ -32,7 +32,7 @@ const MANUALS = {
 					__( 'Start with the overdue tasks. Click a task to open it, or tick it when it is done.', 'stedica-crm' ),
 					__( 'Get in touch with the newly qualified leads: they are the people most ready to talk.', 'stedica-crm' ),
 					__( 'Open each deal that needs you. Log what happened on its timeline, or move it to the next stage.', 'stedica-crm' ),
-					__( 'Use the quick buttons to add anything new as it comes up.', 'stedica-crm' ),
+					__( 'Use the buttons at the top to add anything new as it comes up.', 'stedica-crm' ),
 				],
 			},
 			{

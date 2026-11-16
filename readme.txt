@@ -4,7 +4,7 @@ Tags: crm, contacts, sales pipeline, lead scoring, customer management
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.14.0
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -236,6 +236,10 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 14. The manual for the Deals page, opened from the Manual button beside the title.
 
 == Changelog ==
+
+= 1.15.0 =
+* A new Today home page: the day and what is due at a glance, buttons to add a contact, deal, task or company, key figures, and your tasks and deals beside the pipeline by stage and the newest contacts.
+* The CRM screens in the WordPress admin use the full width of the page, and settings show their fields in two columns on wide screens.
 
 = 1.14.0 =
 * With Stedica Surveys & Forms active, the Stedica CRM form block links to it for longer forms with steps, file uploads, calculations or payments.

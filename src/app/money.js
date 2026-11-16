@@ -38,6 +38,16 @@ export function formatMoneyShort( value, currency = data.currency || 'USD' ) {
 }
 
 /**
+ * A count in the user's locale, such as 1,250.
+ *
+ * @param {number} value Count.
+ * @return {string} Formatted count.
+ */
+export function formatNumber( value ) {
+	return new Intl.NumberFormat( locale() ).format( Number( value ) || 0 );
+}
+
+/**
  * A ratio as a percentage, such as 42%.
  *
  * @param {number} ratio From 0 to 1.

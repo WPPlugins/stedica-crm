@@ -84,3 +84,13 @@ export function timeAgo( value ) {
 export function listSeparator() {
 	return /* translators: Placed between list items. There is a space after the comma. */ _x( ', ', 'list separator', 'stedica-crm' );
 }
+
+/**
+ * Today's date as people say it, such as "Monday, November 16", in the user's language.
+ *
+ * @param {Date} [date] A date; now by default.
+ * @return {string} Formatted day.
+ */
+export function formatDay( date = new Date() ) {
+	return new Intl.DateTimeFormat( tag, { weekday: 'long', month: 'long', day: 'numeric' } ).format( date );
+}
