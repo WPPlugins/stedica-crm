@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "stedica-crm/restricted",
+	"title": "Restricted content",
+	"category": "widgets",
+	"icon": "lock",
+	"description": "Shows what is inside only to contacts with a tag, in a segment or at a lifecycle stage. Others see a message and, optionally, a form.",
+	"keywords": [ "crm", "gated", "members", "lead magnet" ],
+	"textdomain": "stedica-crm",
+	"attributes": {
+		"rule": { "type": "string", "enum": [ "tag", "segment", "stage" ], "default": "tag" },
+		"values": { "type": "array", "default": [] },
+		"message": { "type": "string", "default": "" },
+		"formId": { "type": "integer", "default": 0 }
+	},
+	"supports": { "html": false },
+	"editorScript": "stedica-crm-blocks",
+	"style": "stedica-crm-form"
+}

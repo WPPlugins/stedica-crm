@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "stedica-crm/portal",
+	"title": "Stedica CRM client portal",
+	"category": "widgets",
+	"icon": "id-alt",
+	"description": "A client area where signed-in clients see their quotes, invoices and shared files, and change their details and email choices.",
+	"keywords": [ "crm", "portal", "client", "account", "invoices" ],
+	"textdomain": "stedica-crm",
+	"attributes": {},
+	"supports": { "html": false, "multiple": false, "align": [ "wide", "full" ] },
+	"editorScript": "stedica-crm-blocks",
+	"style": "stedica-crm-portal"
+}

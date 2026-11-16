@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "stedica-crm/form",
+	"title": "Stedica CRM form",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "A form that adds people to Stedica CRM, shown inline, in a pop-up or sliding in.",
+	"keywords": [ "crm", "lead", "form", "newsletter", "contact" ],
+	"textdomain": "stedica-crm",
+	"attributes": {
+		"formId": { "type": "integer", "default": 0 },
+		"display": { "type": "string", "enum": [ "inline", "modal", "slide-in" ], "default": "inline" },
+		"buttonLabel": { "type": "string", "default": "" },
+		"delay": { "type": "integer", "default": 10 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "stedica-crm-blocks",
+	"style": "stedica-crm-form"
+}

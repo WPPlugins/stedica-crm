@@ -1,0 +1,444 @@
+<?php
+/**
+ * The capture pipeline shared by every form.
+ *
+ * @package Stedica\CRM
+ */
+
+namespace Stedica\CRM\Capture;
+
+use Stedica\CRM\Core\Lifecycle;
+use Stedica\CRM\Core\Settings;
+use Stedica\CRM\DB\Field_Values;
+use Stedica\CRM\DB\Repo_Activities;
+use Stedica\CRM\DB\Repo_Companies;
+use Stedica\CRM\DB\Repo_Contacts;
+use Stedica\CRM\DB\Repo_Forms;
+use Stedica\CRM\DB\Repo_Lists;
+use Stedica\CRM\DB\Repo_Tags;
+use Stedica\CRM\DB\Schema;
+use Stedica\CRM\DB\Timeline;
+use Stedica\CRM\Email\Optin;
+use Stedica\CRM\Privacy\Consent;
+use Stedica\CRM\Security\Scope;
+use Stedica\CRM\Tracking\Tracking;
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own form entries table; entries are written once and read live.
+
+/**
+ * Turns a submission into a contact. The built-in form and every connected form plugin call
+ * submit() with the values keyed by their own field keys; the form's mapping says where
+ * each one goes.
+ *
+ * A public form can never overwrite what the CRM already knows: an existing contact (matched
+ * by email) only gets values for fields that are empty. Joining a list needs the form's email
+ * consent, and someone who unsubscribed stays unsubscribed.
+ */
+final class Capture {
+
+	/**
+	 * Processes a submission.
+	 *
+	 * @param array<string, mixed> $form    Form from Repo_Forms.
+	 * @param array<string, mixed> $values  Field key => submitted value.
+	 * @param array<string, mixed> $context page_url, gpc, attribution, validate (built-in forms).
+	 * @return array{contact_id: int|null, created: bool, confirmation: string}|WP_Error
+	 */
+	public static function submit( array $form, array $values, array $context = array() ) {
+		$validate = ! empty( $context['validate'] );
+		$settings = Repo_Forms::settings_with_defaults( (array) $form['settings'] );
+		$data     = array();
+		$custom   = array();
+		$notes    = array();
+		$consent  = false;
+		foreach ( (array) $form['fields'] as $field ) {
+			$raw   = $values[ $field['key'] ] ?? null;
+			$empty = null === $raw || '' === $raw || array() === $raw;
+			if ( $validate && $field['required'] && $empty ) {
+				return self::invalid(
+					/* translators: %s: field label. */
+					sprintf( __( 'Please fill in %s.', 'stedica-crm' ), $field['label'] )
+				);
+			}
+			if ( $empty ) {
+				continue;
+			}
+			$target = (string) $field['target'];
+			if ( 'consent' === $target ) {
+				$consent = self::truthy( $raw );
+				continue;
+			}
+			if ( 'none' === $target ) {
+				continue;
+			}
+			$value = is_array( $raw ) ? implode( ', ', array_map( 'strval', $raw ) ) : (string) $raw;
+			switch ( $target ) {
+				case 'email':
+					$email = strtolower( sanitize_email( $value ) );
+					if ( ! is_email( $email ) ) {
+						if ( $validate ) {
+							return self::invalid( __( 'Please enter a valid email address.', 'stedica-crm' ) );
+						}
+						$notes[] = 'email';
+						break;
+					}
+					$data['email'] = $email;
+					break;
+				case 'full_name':
+					$parts              = preg_split( '/\s+/', trim( sanitize_text_field( $value ) ), 2 );
+					$data['first_name'] = mb_substr( (string) ( $parts[0] ?? '' ), 0, 100 );
+					$data['last_name']  = mb_substr( (string) ( $parts[1] ?? '' ), 0, 100 );
+					break;
+				case 'first_name':
+				case 'last_name':
+					$data[ $target ] = mb_substr( sanitize_text_field( $value ), 0, 100 );
+					break;
+				case 'phone':
+					$data['phone'] = mb_substr( sanitize_text_field( $value ), 0, 50 );
+					break;
+				case 'job_title':
+					$data['job_title'] = mb_substr( sanitize_text_field( $value ), 0, 150 );
+					break;
+				case 'company':
+					$data['_company'] = mb_substr( sanitize_text_field( $value ), 0, 190 );
+					break;
+				default:
+					if ( str_starts_with( $target, 'cf:' ) ) {
+						$key      = substr( $target, 3 );
+						$prepared = Field_Values::prepare( 'contact', array( $key => $raw ) );
+						if ( is_wp_error( $prepared ) ) {
+							$notes[] = $key;
+						} else {
+							$custom[ $key ] = $raw;
+						}
+					}
+			}
+		}
+		if ( '' !== $settings['consent']['purpose'] && array_key_exists( '_consent', $values ) ) {
+			$consent = self::truthy( $values['_consent'] );
+		}
+		if ( $validate && $settings['consent']['required'] && ! $consent ) {
+			return self::invalid( __( 'Please tick the box to agree before sending.', 'stedica-crm' ) );
+		}
+		if ( empty( $data['email'] ) && '' === trim( ( $data['first_name'] ?? '' ) . ( $data['last_name'] ?? '' ) ) ) {
+			self::log( $form, null, 'rejected', $values, $context, 'no email or name' );
+			return self::invalid( __( 'Please enter your email address.', 'stedica-crm' ) );
+		}
+
+		$everything = Scope::everything();
+		$owner      = $settings['owner_id'] > 0 ? (int) $settings['owner_id'] : null;
+		if ( isset( $data['_company'] ) ) {
+			$company_id = Repo_Companies::id_by_name( $data['_company'] );
+			if ( null === $company_id ) {
+				$company    = Repo_Companies::create(
+					array(
+						'name'     => $data['_company'],
+						'owner_id' => $owner,
+					),
+					$everything
+				);
+				$company_id = is_wp_error( $company ) ? null : (int) $company['id'];
+			}
+			$data['company_id'] = $company_id;
+			unset( $data['_company'] );
+		}
+
+		$existing_id = empty( $data['email'] ) ? null : Repo_Contacts::id_by_email( $data['email'] );
+		$created     = false;
+		if ( null === $existing_id ) {
+			Timeline::set_source( 'form' );
+			$contact = Repo_Contacts::create(
+				$data + array(
+					'owner_id'        => $owner,
+					'lifecycle_stage' => '' !== $settings['lifecycle_stage'] ? $settings['lifecycle_stage'] : Lifecycle::default_key(),
+					'fields'          => $custom,
+				),
+				$everything
+			);
+			Timeline::set_source( 'manual' );
+			if ( is_wp_error( $contact ) ) {
+				self::log( $form, null, 'error', $values, $context, $contact->get_error_message() );
+				return $contact;
+			}
+			$contact_id = (int) $contact['id'];
+			$created    = true;
+		} else {
+			$contact_id = $existing_id;
+			self::fill_empty( $contact_id, $data, $custom );
+		}
+
+		if ( is_user_logged_in() && ! empty( $data['email'] ) ) {
+			// The account holder sent their own address: their account and contact are the same person.
+			Repo_Contacts::link_account( get_current_user_id(), (string) $data['email'] );
+		}
+		foreach ( $settings['tag_ids'] as $tag_id ) {
+			Repo_Tags::attach( array( $contact_id ), (int) $tag_id );
+		}
+		$purpose      = (string) $settings['consent']['purpose'];
+		$state        = '' === $purpose ? array() : Consent::state( $contact_id );
+		$objected     = in_array( 'objected', array_column( $state, 'status' ), true );
+		$list_id      = (int) $settings['list_id'];
+		$confirmation = '';
+		// Double opt-in: consent and the subscription wait for the confirmation link, which
+		// only the person can open, so it may also bring back someone who withdrew.
+		$double = $consent && 'email' === $purpose && $list_id > 0 && ! $objected && Settings::get( 'email_double_opt_in' ) && 'subscribed' !== Repo_Lists::status( $contact_id, $list_id );
+		if ( ! $double && $consent && '' !== $purpose && ( 'withdrawn' === ( $state[ $purpose ]['status'] ?? '' ) || $objected ) ) {
+			// Anyone can type a person's email into a form, so a ticked box never overrides
+			// their own withdrawal or objection (the import follows the same rule).
+			$consent = false;
+			$notes[] = 'consent kept withdrawn';
+		}
+		if ( $double ) {
+			$confirmation = Optin::start( $contact_id, $list_id, (int) $form['id'], (string) $settings['consent']['wording'] );
+		} elseif ( $consent && '' !== $purpose ) {
+			Consent::record(
+				$contact_id,
+				$settings['consent']['purpose'],
+				'granted',
+				array(
+					'source'     => 'form',
+					'form_id'    => (int) $form['id'],
+					'wording'    => (string) $settings['consent']['wording'],
+					'ip'         => Consent::client_ip(),
+					'user_agent' => Consent::user_agent(),
+				)
+			);
+			if ( $list_id > 0 && 'email' === $purpose ) {
+				Repo_Lists::subscribe( array( $contact_id ), $list_id );
+			}
+		}
+		if ( ! empty( $context['gpc'] ) || Consent::gpc_header() ) {
+			$state = Consent::state( $contact_id )['ad_sharing']['status'] ?? '';
+			if ( 'withdrawn' !== $state && 'objected' !== $state ) {
+				Consent::record(
+					$contact_id,
+					'ad_sharing',
+					'withdrawn',
+					array(
+						'source'     => 'gpc',
+						'note'       => __( 'Global Privacy Control signal sent with a form.', 'stedica-crm' ),
+						'ip'         => Consent::client_ip(),
+						'user_agent' => Consent::user_agent(),
+					)
+				);
+			}
+		}
+
+		$linked = Tracking::link_current_visitor( $contact_id );
+		if ( ! $linked && ! empty( $context['attribution'] ) && is_array( $context['attribution'] ) ) {
+			$path  = (string) wp_parse_url( (string) ( $context['page_url'] ?? '' ), PHP_URL_PATH );
+			$touch = Tracking::touch( $context['attribution'], '' === $path ? '/' : $path );
+			if ( $touch ) {
+				Tracking::apply_touch( $contact_id, $touch );
+			}
+		}
+
+		Repo_Activities::add(
+			'contact',
+			$contact_id,
+			'form_submitted',
+			array(
+				'subject' => (string) $form['name'],
+				'meta'    => array(
+					'form_id'  => (int) $form['id'],
+					'provider' => (string) $form['provider'],
+				),
+				'user_id' => null,
+			)
+		);
+		$detail = $notes ? 'ignored: ' . implode( ', ', $notes ) : '';
+		if ( '' !== $confirmation ) {
+			$detail = trim( $detail . '; confirmation email: ' . $confirmation, '; ' );
+		}
+		self::log( $form, $contact_id, 'accepted', $values, $context, $detail );
+		Repo_Forms::count_submission( (int) $form['id'] );
+
+		/**
+		 * Fires after a form submission becomes (or updates) a contact.
+		 *
+		 * @param int                  $contact_id Contact.
+		 * @param array<string, mixed> $form       Form.
+		 * @param bool                 $created    Whether the contact is new.
+		 */
+		do_action( 'stedica_crm_form_submitted', $contact_id, $form, $created );
+
+		return array(
+			'contact_id'   => $contact_id,
+			'created'      => $created,
+			'confirmation' => $confirmation,
+		);
+	}
+
+	/**
+	 * A form's recent entries.
+	 *
+	 * @param int $form_id Form.
+	 * @param int $limit   Entries.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function entries( int $form_id, int $limit = 50 ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE form_id = %d ORDER BY created_at DESC, id DESC LIMIT %d', Schema::table( 'form_entries' ), $form_id, $limit ), ARRAY_A );
+		return array_map( array( self::class, 'entry_row' ), (array) $rows );
+	}
+
+	/**
+	 * A contact's entries, for the personal-data export.
+	 *
+	 * @param int $contact_id Contact.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function entries_for_contact( int $contact_id ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE contact_id = %d ORDER BY created_at DESC LIMIT 500', Schema::table( 'form_entries' ), $contact_id ), ARRAY_A );
+		return array_map( array( self::class, 'entry_row' ), (array) $rows );
+	}
+
+	/**
+	 * Deletes a contact's entries (the contact was deleted or erased).
+	 *
+	 * @param int $contact_id Contact.
+	 */
+	public static function forget_contact( int $contact_id ): void {
+		global $wpdb;
+		$wpdb->delete( Schema::table( 'form_entries' ), array( 'contact_id' => $contact_id ), array( '%d' ) );
+	}
+
+	/**
+	 * Deletes entries that never reached a contact (refused or failed) after 90 days. They
+	 * can hold what someone typed, and with no contact no erasure request could find them.
+	 */
+	public static function purge_entries(): void {
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE contact_id IS NULL AND created_at < %s', Schema::table( 'form_entries' ), gmdate( 'Y-m-d H:i:s', time() - 90 * DAY_IN_SECONDS ) ) );
+	}
+
+	/**
+	 * Moves a merged contact's entries to the surviving contact.
+	 *
+	 * @param int $from Merged contact.
+	 * @param int $to   Surviving contact.
+	 */
+	public static function merge_contact( int $from, int $to ): void {
+		global $wpdb;
+		$wpdb->update( Schema::table( 'form_entries' ), array( 'contact_id' => $to ), array( 'contact_id' => $from ), array( '%d' ), array( '%d' ) );
+	}
+
+	/**
+	 * Gives an existing contact the submitted values for fields it has no value for.
+	 *
+	 * @param int                  $contact_id Contact.
+	 * @param array<string, mixed> $data       Core values.
+	 * @param array<string, mixed> $custom     Custom field key => value.
+	 */
+	private static function fill_empty( int $contact_id, array $data, array $custom ): void {
+		$everything = Scope::everything();
+		$contact    = Repo_Contacts::find( $contact_id, $everything );
+		if ( null === $contact ) {
+			return;
+		}
+		$changes = array();
+		foreach ( $data as $key => $value ) {
+			if ( 'email' !== $key && ( null === ( $contact[ $key ] ?? null ) || '' === $contact[ $key ] ) && '' !== $value && null !== $value ) {
+				$changes[ $key ] = $value;
+			}
+		}
+		$stored = Field_Values::for_objects( 'contact', array( $contact_id ) )[ $contact_id ] ?? array();
+		$fields = array();
+		foreach ( $custom as $key => $value ) {
+			$current = $stored[ $key ] ?? null;
+			if ( null === $current || '' === $current || array() === $current ) {
+				$fields[ $key ] = $value;
+			}
+		}
+		if ( $fields ) {
+			$changes['fields'] = $fields;
+		}
+		if ( $changes ) {
+			Repo_Contacts::update( $contact_id, $changes, (int) $contact['version'], $everything );
+		}
+	}
+
+	/**
+	 * Stores an entry. Values are kept as submitted, by field label, so the site owner can
+	 * see what came in; consent wording is not repeated here (the ledger has it).
+	 *
+	 * @param array<string, mixed> $form       Form.
+	 * @param int|null             $contact_id Contact.
+	 * @param string               $outcome    accepted, rejected or error.
+	 * @param array<string, mixed> $values     Submitted values.
+	 * @param array<string, mixed> $context    page_url.
+	 * @param string               $message    Note.
+	 */
+	private static function log( array $form, ?int $contact_id, string $outcome, array $values, array $context, string $message ): void {
+		global $wpdb;
+		$labels = array_column( (array) $form['fields'], 'label', 'key' );
+		$data   = array();
+		foreach ( $values as $key => $value ) {
+			if ( '_' === substr( (string) $key, 0, 1 ) ) {
+				continue;
+			}
+			$label          = '' !== (string) ( $labels[ $key ] ?? '' ) ? (string) $labels[ $key ] : (string) $key;
+			$data[ $label ] = mb_substr( is_array( $value ) ? implode( ', ', array_map( 'strval', $value ) ) : (string) $value, 0, 2000 );
+		}
+		$wpdb->insert(
+			Schema::table( 'form_entries' ),
+			array(
+				'form_id'    => (int) $form['id'],
+				'contact_id' => $contact_id,
+				'outcome'    => $outcome,
+				'data'       => (string) wp_json_encode( $data ),
+				// Without its query string, which can carry emails or tokens from links.
+				'page_url'   => mb_substr( esc_url_raw( strtok( (string) ( $context['page_url'] ?? '' ), '?#' ) ), 0, 255 ),
+				'message'    => mb_substr( $message, 0, 255 ),
+				'created_at' => current_time( 'mysql', true ),
+			),
+			array( '%d', '%d', '%s', '%s', '%s', '%s', '%s' )
+		);
+	}
+
+	/**
+	 * Casts an entry row.
+	 *
+	 * @param array<string, string|null> $row Raw row.
+	 * @return array<string, mixed>
+	 */
+	private static function entry_row( array $row ): array {
+		$data = json_decode( (string) $row['data'], true );
+		return array(
+			'id'         => (int) $row['id'],
+			'form_id'    => (int) $row['form_id'],
+			'contact_id' => null === $row['contact_id'] ? null : (int) $row['contact_id'],
+			'outcome'    => (string) $row['outcome'],
+			'data'       => is_array( $data ) ? $data : array(),
+			'page_url'   => (string) $row['page_url'],
+			'message'    => (string) $row['message'],
+			'created_at' => (string) $row['created_at'],
+		);
+	}
+
+	/**
+	 * Whether a checkbox-like value means yes.
+	 *
+	 * @param mixed $value Submitted value.
+	 */
+	private static function truthy( $value ): bool {
+		if ( is_array( $value ) ) {
+			return (bool) array_filter( $value, static fn( $item ) => '' !== (string) $item );
+		}
+		return ! in_array( strtolower( trim( (string) $value ) ), array( '', '0', 'false', 'no', 'off' ), true );
+	}
+
+	/**
+	 * A 400 error people see under the form.
+	 *
+	 * @param string $message Message.
+	 */
+	private static function invalid( string $message ): WP_Error {
+		return new WP_Error( 'stedica_crm_form_invalid', $message, array( 'status' => 400 ) );
+	}
+}
+// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

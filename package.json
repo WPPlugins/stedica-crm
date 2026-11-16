@@ -1,0 +1,17 @@
+{
+	"name": "stedica-crm",
+	"private": true,
+	"description": "Builds the Stedica CRM app (src/) into build/. Run: npm install --legacy-peer-deps && npm run build",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build"
+	},
+	"devDependencies": {
+		"@wordpress/dataviews": "18.0.0",
+		"@wordpress/icons": "15.5.0",
+		"@wordpress/scripts": "37.0.0",
+		"ajv": "^8.17.1",
+		"use-memo-one": "1.1.3"
+	},
+	"//": "use-memo-one is imported by @wordpress/dataviews/wp 18.0.0 but not declared by it. React is external at runtime (WordPress ships 18.3.1), so install with --legacy-peer-deps. Stedica's own builds install these outside the source folder (tools/devtools.sh)."
+}

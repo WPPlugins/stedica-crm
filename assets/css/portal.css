@@ -1,0 +1,265 @@
+/*
+ * Stedica CRM client portal. Inherits the theme's fonts, colours and buttons; only layout
+ * and a few neutral tints are set here.
+ */
+.stedica-crm-portal {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5em;
+}
+
+.stedica-crm-portal__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 1em;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.stedica-crm-portal__title {
+	margin: 0;
+}
+
+.stedica-crm-portal__nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 1.25em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.stedica-crm-portal__section {
+	min-width: 0;
+	padding: 1.25em;
+	border: 1px solid rgba(127, 127, 127, 0.3);
+	border-radius: 6px;
+	scroll-margin-top: 2em;
+}
+
+.stedica-crm-portal__section > h3 {
+	margin: 0 0 0.75em;
+}
+
+.stedica-crm-portal__muted {
+	opacity: 0.75;
+	font-size: 0.9em;
+}
+
+.stedica-crm-portal__notice {
+	margin: 0;
+	padding: 0.75em 1em;
+	border-left: 4px solid currentColor;
+}
+
+.stedica-crm-portal__table {
+	overflow-x: auto;
+}
+
+.stedica-crm-portal__table table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.stedica-crm-portal__table th,
+.stedica-crm-portal__table td {
+	padding: 0.6em 0.75em 0.6em 0;
+	text-align: start;
+	vertical-align: top;
+	border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.stedica-crm-portal__table .is-number {
+	text-align: end;
+	white-space: nowrap;
+}
+
+.stedica-crm-portal__state {
+	display: inline-block;
+	padding: 0.1em 0.6em;
+	border-radius: 999px;
+	font-size: 0.85em;
+	white-space: nowrap;
+	background: rgba(127, 127, 127, 0.15);
+}
+
+.stedica-crm-portal__state.is-sent,
+.stedica-crm-portal__state.is-issued,
+.stedica-crm-portal__state.is-partial {
+	background: rgba(0, 115, 170, 0.15);
+}
+
+.stedica-crm-portal__state.is-overdue,
+.stedica-crm-portal__state.is-expired {
+	background: rgba(204, 24, 24, 0.15);
+}
+
+.stedica-crm-portal__state.is-accepted,
+.stedica-crm-portal__state.is-paid {
+	background: rgba(0, 138, 32, 0.15);
+}
+
+.stedica-crm-portal__document,
+.stedica-crm-portal__action {
+	white-space: nowrap;
+}
+
+.stedica-crm-portal__action {
+	display: inline-block;
+	margin-top: 0.35em;
+	font-weight: 600;
+}
+
+.stedica-crm-portal__files {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.stedica-crm-portal__form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	max-width: 36em;
+}
+
+.stedica-crm-portal__form.is-inline {
+	display: inline-flex;
+	margin: 0 0.75em 0.75em 0;
+}
+
+.stedica-crm-portal__form fieldset {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.stedica-crm-portal__form legend {
+	margin-bottom: 0.5em;
+	padding: 0;
+	font-weight: 600;
+}
+
+.stedica-crm-portal__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
+	gap: 0.75em;
+}
+
+.stedica-crm-portal__field {
+	margin: 0;
+}
+
+.stedica-crm-portal__field label,
+.stedica-crm-portal__label {
+	display: block;
+	margin-bottom: 0.25em;
+	font-weight: 600;
+}
+
+.stedica-crm-portal__field input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.75em;
+	padding: 0.5em 0.75em;
+	font: inherit;
+}
+
+.stedica-crm-portal__check {
+	display: flex;
+	gap: 0.5em;
+	align-items: flex-start;
+}
+
+.stedica-crm-portal__check input {
+	width: 1.25em;
+	height: 1.25em;
+	margin-top: 0.15em;
+	flex: none;
+}
+
+.stedica-crm-portal__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 1em;
+	align-items: center;
+	margin: 0;
+}
+
+.stedica-crm-portal__status.is-error {
+	color: #cc1818;
+}
+
+.stedica-crm-portal #stedica-crm-portal-login p {
+	margin: 0 0 0.75em;
+}
+
+.stedica-crm-portal #stedica-crm-portal-login label {
+	display: block;
+	margin-bottom: 0.25em;
+}
+
+.stedica-crm-portal #stedica-crm-portal-login input[type="text"],
+.stedica-crm-portal #stedica-crm-portal-login input[type="password"] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 24em;
+	min-height: 2.75em;
+	padding: 0.5em 0.75em;
+	font: inherit;
+}
+
+/* Phones: each document becomes a small card: name and total, date, then status. */
+@media (max-width: 600px) {
+	.stedica-crm-portal__section {
+		padding: 1em;
+	}
+
+	.stedica-crm-portal__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+	}
+
+	.stedica-crm-portal__table table,
+	.stedica-crm-portal__table tbody {
+		display: block;
+	}
+
+	.stedica-crm-portal__table tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.25em 1em;
+		padding: 0.75em 0;
+		border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+	}
+
+	.stedica-crm-portal__table td {
+		display: block;
+		padding: 0;
+		border: 0;
+	}
+
+	.stedica-crm-portal__table td:nth-child(1) {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.stedica-crm-portal__table td:nth-child(3) {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.stedica-crm-portal__table td:nth-child(2),
+	.stedica-crm-portal__table td:nth-child(4) {
+		grid-column: 1 / -1;
+	}
+}

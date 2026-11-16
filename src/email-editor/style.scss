@@ -1,0 +1,258 @@
+// The email editor page: the admin menu and footer step aside so the editor fills the
+// window under the admin bar.
+
+body.stedica-crm-email-editor-screen {
+	#adminmenumain,
+	#wpfooter,
+	.notice:not(.components-notice),
+	.update-nag {
+		display: none;
+	}
+
+	#wpcontent,
+	#wpbody-content {
+		margin-left: 0;
+		padding: 0;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+
+	// The inserter always draws Patterns and Media tabs; an email has neither (images come
+	// from the Image block), so only Blocks shows.
+	.block-editor-tabbed-sidebar__tab[id$="-patterns"],
+	.block-editor-tabbed-sidebar__tab[id$="-media"] {
+		display: none;
+	}
+}
+
+.scrm-email-editor > .components-spinner {
+	margin: 48px auto;
+	display: block;
+}
+
+.scrm-ee {
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 32px);
+	background: #fff;
+
+	@media (max-width: 782px) {
+		height: calc(100vh - 46px);
+	}
+}
+
+.scrm-ee__bar {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+	position: relative;
+	z-index: 30;
+	flex-wrap: wrap;
+}
+
+.scrm-ee__title {
+	flex: 1;
+	min-width: 120px;
+	margin: 0 8px;
+	font-size: 15px;
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.scrm-ee__modes {
+	display: flex;
+	gap: 2px;
+	margin-right: 8px;
+}
+
+.scrm-ee__body {
+	flex: 1;
+	display: flex;
+	min-height: 0;
+}
+
+.scrm-ee__canvas {
+	flex: 1;
+	min-width: 0;
+	overflow: auto;
+	background: #f0f0f0;
+
+	> .block-editor-iframe__container,
+	> div {
+		height: 100%;
+	}
+}
+
+.scrm-ee__sidebar {
+	width: 300px;
+	flex: none;
+	border-left: 1px solid #e0e0e0;
+	overflow-y: auto;
+	background: #fff;
+
+	@media (max-width: 782px) {
+		display: none;
+	}
+}
+
+.scrm-ee__tabs {
+	display: flex;
+	border-bottom: 1px solid #e0e0e0;
+
+	button {
+		flex: 1;
+		padding: 12px;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: none;
+		cursor: pointer;
+		font-weight: 500;
+		color: #1e1e1e;
+
+		&.is-active {
+			border-bottom-color: var(--wp-admin-theme-color, #3858e9);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+			outline-offset: -2px;
+		}
+	}
+}
+
+.scrm-ee__empty,
+.scrm-ee__help {
+	padding: 0 16px;
+	color: #50575e;
+}
+
+.scrm-ee__empty {
+	padding: 16px;
+}
+
+.scrm-ee__colors {
+	border: 1px solid #ddd;
+	border-radius: 2px;
+}
+
+.scrm-ee__color {
+	display: block;
+
+	& + & {
+		border-top: 1px solid #ddd;
+	}
+}
+
+.scrm-ee__color-toggle.components-button {
+	width: 100%;
+	justify-content: flex-start;
+	gap: 8px;
+	border-radius: 0;
+	color: #1e1e1e;
+
+	&[aria-expanded="true"] {
+		background: #f0f0f0;
+	}
+}
+
+.scrm-ee__color-value {
+	margin-left: auto;
+	font-size: 11px;
+	color: #757575;
+	font-family: Menlo, Consolas, monospace;
+}
+
+.scrm-ee__color-picker {
+	padding: 16px;
+	width: 248px;
+}
+
+.scrm-ee__logo {
+	display: block;
+	max-width: 100%;
+	margin-bottom: 12px;
+}
+
+.scrm-ee__preview {
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	box-sizing: border-box;
+}
+
+.scrm-ee__preview-subject {
+	margin: 0 0 12px;
+	max-width: 720px;
+	width: 100%;
+	color: #50575e;
+}
+
+.scrm-ee__preview-frame {
+	flex: 1;
+	border: 1px solid #dcdcde;
+	background: #fff;
+	width: 100%;
+	max-width: 900px;
+	min-height: 480px;
+
+	&--phone {
+		max-width: 375px;
+		border-radius: 24px;
+		border-width: 8px;
+		border-color: #1e1e1e;
+	}
+}
+
+.scrm-ee__test {
+	padding: 12px;
+	width: 280px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.scrm-ee__note {
+	margin: 0;
+}
+
+.scrm-ee__error {
+	max-width: 600px;
+	margin: 48px auto;
+}
+
+.scrm-merge-tags {
+	padding: 12px;
+	min-width: 260px;
+	max-height: 360px;
+	overflow-y: auto;
+
+	ul {
+		margin: 12px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.components-button {
+		width: 100%;
+		justify-content: space-between;
+		gap: 8px;
+		height: auto;
+		min-height: 32px;
+		text-align: left;
+	}
+
+	code {
+		font-size: 11px;
+		background: #f0f0f0;
+		padding: 2px 4px;
+	}
+}

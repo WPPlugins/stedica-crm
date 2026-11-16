@@ -1,0 +1,63 @@
+/* Stedica CRM: quote and invoice pages for clients. */
+body{margin:0;background:#eef0f3;color:#1e1e1e;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.scrm-wrap{max-width:860px;margin:24px auto;padding:0 16px}
+.scrm-sheet{background:#fff;border-radius:8px;padding:48px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.scrm-short{max-width:520px;margin:48px auto}
+.scrm-head{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:32px}
+.scrm-logo{max-width:200px;max-height:80px;display:block;margin-bottom:12px}
+.scrm-seller p,.scrm-bill p{margin:0}
+.scrm-name{font-weight:600}
+.scrm-meta{text-align:end}
+.scrm-meta h1{font-size:28px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+.scrm-meta dl{display:grid;grid-template-columns:auto auto;gap:2px 16px;margin:0;justify-content:end}
+.scrm-meta dt{color:#4b5563}
+.scrm-meta dd{margin:0;font-weight:600}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#4b5563;margin:0 0 6px}
+.scrm-title{font-size:18px;text-transform:none;letter-spacing:0;color:#1e1e1e;margin:24px 0 0}
+table{width:100%;border-collapse:collapse}
+.scrm-lines{margin-top:24px}
+.scrm-lines th{font-size:13px;color:#4b5563;text-align:start;border-bottom:2px solid #d1d5db;padding:8px}
+.scrm-lines td{border-bottom:1px solid #e5e7eb;padding:10px 8px;vertical-align:top}
+.num{text-align:end;white-space:nowrap}
+.scrm-lines th.num{text-align:end}
+.scrm-desc,.scrm-muted{color:#4b5563;font-size:14px}
+.scrm-totals{width:auto;min-width:300px;margin:16px 0 0 auto}
+.scrm-totals th{text-align:start;font-weight:400;padding:4px 8px;color:#374151}
+.scrm-totals td{padding:4px 8px}
+.scrm-total th,.scrm-total td{font-weight:700;font-size:17px;border-top:2px solid #1e1e1e;color:#1e1e1e}
+.scrm-text{margin-top:24px}
+.scrm-text p{margin:0}
+.scrm-signed{margin-top:24px;padding:12px;border:1px solid #15803d;border-radius:6px;color:#14532d}
+.scrm-void{position:relative}
+.scrm-void::after{content:attr(data-void);text-transform:uppercase;position:absolute;top:40%;left:0;right:0;text-align:center;font-size:120px;font-weight:800;color:rgba(185,28,28,.12);transform:rotate(-20deg);pointer-events:none}
+.scrm-notice{padding:10px 14px;border-radius:6px;border-inline-start:4px solid #1d4ed8;background:#eff6ff}
+.scrm-good{border-color:#15803d;background:#ecfdf5}
+.scrm-warn{border-color:#b45309;background:#fffbeb}
+.scrm-bad{border-color:#b91c1c;background:#fef2f2}
+.scrm-tools{text-align:end}
+.scrm-answer{background:#fff;border-radius:8px;padding:24px 48px;margin-top:16px}
+.scrm-answer label{display:block;font-weight:600;margin-bottom:4px}
+.scrm-answer input[type=text],.scrm-answer textarea{width:100%;max-width:420px;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid #6b7280;border-radius:6px}
+.scrm-check{display:flex;gap:10px;align-items:flex-start}
+.scrm-check input{margin-top:4px;width:18px;height:18px}
+.scrm-check label{font-weight:400}
+button{font:inherit;font-weight:600;color:#fff;background:#1d4ed8;border:0;border-radius:6px;padding:12px 24px;cursor:pointer}
+button.scrm-secondary{background:#fff;color:#1d4ed8;border:1px solid #1d4ed8}
+summary{cursor:pointer;color:#1d4ed8;margin-top:16px}
+a{color:#1d4ed8}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+@media (max-width:640px){.scrm-wrap{margin:0;padding:0}
+.scrm-sheet,.scrm-answer{border-radius:0;padding:24px 16px}
+.scrm-meta{text-align:start}
+.scrm-meta dl{justify-content:start}
+.scrm-lines{font-size:14px}
+.scrm-totals{min-width:0;width:100%}
+.scrm-tools{padding:0 16px}
+}
+@media print{body{background:#fff;font-size:12px}
+.scrm-wrap{max-width:none;margin:0;padding:0}
+.scrm-sheet{box-shadow:none;padding:0;border-radius:0}
+.no-print,.scrm-notice{display:none}
+.scrm-lines tr{break-inside:avoid}
+.scrm-void::after{color:rgba(185,28,28,.25)}
+}

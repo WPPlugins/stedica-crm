@@ -1,0 +1,164 @@
+/*
+ * Stedica CRM lead forms and restricted content. Inherits the theme's fonts, colours and
+ * buttons; only layout is set here.
+ */
+.stedica-crm-form__form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	max-width: 36em;
+}
+
+.stedica-crm-form__field,
+.stedica-crm-form__consent,
+.stedica-crm-form__actions,
+.stedica-crm-form__message {
+	margin: 0;
+}
+
+.stedica-crm-form__field label {
+	display: block;
+	margin-bottom: 0.25em;
+	font-weight: 600;
+}
+
+.stedica-crm-form__field input:not([type="checkbox"]),
+.stedica-crm-form__field select,
+.stedica-crm-form__field textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.75em;
+	padding: 0.5em 0.75em;
+	font: inherit;
+}
+
+.stedica-crm-form__field.is-checkbox label,
+.stedica-crm-form__consent label {
+	display: flex;
+	gap: 0.5em;
+	align-items: flex-start;
+	font-weight: 400;
+}
+
+.stedica-crm-form__field input[type="checkbox"],
+.stedica-crm-form__consent input[type="checkbox"] {
+	width: 1.25em;
+	height: 1.25em;
+	margin-top: 0.15em;
+	flex: none;
+}
+
+.stedica-crm-form__hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.stedica-crm-form__message:empty {
+	display: none;
+}
+
+.stedica-crm-form__dialog {
+	width: min(36em, calc(100vw - 2em));
+	padding: 1.5em;
+	border: 0;
+	border-radius: 8px;
+}
+
+.stedica-crm-form__dialog::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.stedica-crm-form__panel {
+	position: fixed;
+	z-index: 99990;
+	right: 1em;
+	bottom: 1em;
+	box-sizing: border-box;
+	width: min(24em, calc(100vw - 2em));
+	max-height: calc(100vh - 2em);
+	overflow: auto;
+	padding: 1.25em;
+	border-radius: 8px;
+	background: #fff;
+	color: #1e1e1e;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.stedica-crm-form__panel[hidden] {
+	display: none;
+}
+
+.stedica-crm-form__close {
+	float: right;
+	min-width: 2.75em;
+	min-height: 2.75em;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 1.5em;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.stedica-crm-restricted__locked,
+.stedica-crm-restricted.is-editing {
+	padding: 1em;
+	border: 1px dashed currentColor;
+	border-radius: 6px;
+}
+
+/* Editor only: what the block will do on the page. */
+.stedica-crm-restricted__label,
+.stedica-crm-form__editor-note {
+	margin: 0 0 0.75em;
+	font-size: 0.8125em;
+	opacity: 0.8;
+}
+
+/* For themes without their own screen-reader-text rule. */
+.stedica-crm-form .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.stedica-crm-form__panel {
+		animation: stedica-crm-slide-in 0.3s ease-out;
+	}
+
+	@keyframes stedica-crm-slide-in {
+		from {
+			transform: translateY(1em);
+			opacity: 0;
+		}
+	}
+}
+
+/* Checkout: the cart-saving note under the email field. */
+.stedica-crm-cart-note {
+	margin: 0.5em 0 0;
+	font-size: 0.875em;
+}
+
+.stedica-crm-cart-note label {
+	display: flex;
+	gap: 0.5em;
+	align-items: flex-start;
+}
+
+.stedica-crm-cart-note__stop {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}

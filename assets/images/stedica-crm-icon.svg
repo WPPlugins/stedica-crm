@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stedica CRM — plugin icon.
+  Red/white/red banded circle with a contact card and a lead-score gauge,
+  matching the visual system of stedica-seo-icon.svg.
+  Brand colors: #ED2939 (red) · #121330 (navy) · #FFFFFF (white)
+-->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 800" xml:space="preserve">
+
+  <defs>
+    <!-- Everything is clipped to the main circle -->
+    <clipPath id="cr-clip">
+      <circle cx="400" cy="400" r="398"/>
+    </clipPath>
+  </defs>
+
+  <!-- ── Banded circular background ────────────────────────────────────── -->
+  <g clip-path="url(#cr-clip)">
+    <!-- White base (shows through as the middle band) -->
+    <rect x="0" y="0" width="800" height="800" fill="#FFFFFF"/>
+    <!-- Red top band -->
+    <rect x="0" y="0"   width="800" height="248" fill="#ED2939"/>
+    <!-- Red bottom band -->
+    <rect x="0" y="552" width="800" height="248" fill="#ED2939"/>
+  </g>
+
+  <!-- Glyphs are scaled 8% about the centre to match the visual weight of
+       the sibling icons, then nudged up and left so the card-plus-gauge
+       group sits optically centred in the circle. -->
+  <g clip-path="url(#cr-clip)">
+  <g transform="translate(-18 -14) translate(400 400) scale(1.08) translate(-400 -400)">
+
+    <!-- ── Contact card ──────────────────────────────────────────────────
+         Landscape navy plate with a white face, the same construction as
+         the Surveys clipboard, turned sideways so the two read apart. -->
+    <rect x="176" y="238" width="432" height="296" rx="40" fill="#121330"/>
+    <rect x="212" y="274" width="360" height="224" rx="18" fill="#FFFFFF"/>
+
+    <!-- Avatar: head and shoulders, left side of the face -->
+    <circle cx="300" cy="346" r="40" fill="#121330"/>
+    <path d="M232 474
+             C232 420 262 398 300 398
+             C338 398 368 420 368 474 Z"
+          fill="#121330"/>
+
+    <!-- Detail lines, shortening downwards. The last one stops short of
+         the gauge so nothing collides with its white ring. -->
+    <g fill="#121330">
+      <rect x="396" y="316" width="150" height="26" rx="13"/>
+      <rect x="396" y="364" width="118" height="26" rx="13"/>
+      <rect x="396" y="412" width="72"  height="26" rx="13"/>
+    </g>
+
+    <!-- ── Lead-score gauge ──────────────────────────────────────────────
+         Overlaps the card's lower-right corner to create the same depth
+         as the SEO magnifier handle and the Surveys map pin. The white
+         stroke separates the navy badge from the navy card behind it. -->
+    <circle cx="584" cy="548" r="104"
+            fill="#121330" stroke="#FFFFFF" stroke-width="22"/>
+
+    <!-- Dial track: a 240° arc over the top of the hub -->
+    <path d="M530.3 591 A62 62 0 1 1 637.7 591"
+          fill="none" stroke="#FFFFFF" stroke-width="18"
+          stroke-linecap="round"/>
+
+    <!-- Needle pointing high on the dial: a hot lead -->
+    <line x1="584" y1="560" x2="616" y2="522"
+          stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="584" cy="560" r="15" fill="#FFFFFF"/>
+
+  </g>
+  </g>
+
+</svg>
