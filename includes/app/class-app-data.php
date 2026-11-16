@@ -72,6 +72,8 @@ final class App_Data {
 				'logout'      => wp_logout_url( App_Shell::url() ),
 				'export'      => \Stedica\CRM\Export\Exporter::url(),
 				'icon'        => \Stedica\CRM\Admin\Admin_Menu::icon_url(),
+				// Where the app's screen files load from, even when an optimisation plugin moves app.js.
+				'build'       => STEDICA_CRM_URL . 'build/',
 				'emailEditor' => \Stedica\CRM\Email\Editor_Page::url(),
 			),
 		);

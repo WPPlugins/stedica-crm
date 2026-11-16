@@ -19,6 +19,10 @@ let revision = 0;
  * @param {string}   screen.path       Base route, e.g. /contacts. Deeper routes go to the same screen.
  * @param {string}   screen.title      Translated title.
  * @param {Object}   screen.icon       Icon element.
+ * @param {string}   [screen.description] Translated line under the title, on the screen's main page.
+ * @param {string}   [screen.group]    Sidebar group: sales, marketing, insights, connect or admin.
+ *                                      Without it, the order decides (below 45 sales, below 55
+ *                                      marketing, below 65 insights, below 80 connect, then admin).
  * @param {Function} screen.component  Component; receives `rest` (path segments after the base) and `query`.
  * @param {number}   [screen.order]    Position in the navigation.
  * @param {string}   [screen.cap]      Short capability name (see data.js `can`) needed to see the screen.

@@ -1,7 +1,7 @@
 /**
  * The app frame: navigation, header and the active screen.
  */
-import { Spinner } from '@wordpress/components';
+import { Button, Spinner } from '@wordpress/components';
 import { Component, Suspense } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
@@ -16,48 +16,89 @@ import ManualButton from './manual';
 import SetupReturn from './setup-return';
 import Nav from './nav';
 
+/* global __webpack_hash__ */
 /**
- * Keeps one failing screen from blanking the whole app.
+ * This build of the app. After a plugin update, a page opened earlier still runs the old
+ * build, whose screen files are gone. The hash comes from the build itself, so it holds even
+ * when an optimisation plugin renames app.js.
+ *
+ * @return {string} Build key.
+ */
+function buildKey() {
+	try {
+		return String( __webpack_hash__ );
+	} catch {
+		return String( data.version || '' );
+	}
+}
+
+/**
+ * Whether an error means a screen file could not be loaded (a plugin update or the network).
+ *
+ * @param {Error} error Error.
+ * @return {boolean} Whether it is a load failure.
+ */
+function isLoadFailure( error ) {
+	return 'ChunkLoadError' === error?.name || 'CSS_CHUNK_LOAD_FAILED' === error?.code || /Loading (CSS )?chunk/i.test( String( error?.message || '' ) );
+}
+
+/**
+ * Keeps one failing screen from blanking the whole app, and recovers from an update.
  */
 class ScreenBoundary extends Component {
 	constructor( props ) {
 		super( props );
-		this.state = { failed: false };
+		this.state = { failed: false, loadFailure: false };
 	}
 
-	static getDerivedStateFromError() {
-		return { failed: true };
+	static getDerivedStateFromError( error ) {
+		return { failed: true, loadFailure: isLoadFailure( error ) };
 	}
 
 	componentDidCatch( error ) {
-		// After a plugin update, a tab opened earlier still runs the old app.js, whose screen
-		// files are gone. Reload once to pick up the new version.
-		if ( error?.name !== 'ChunkLoadError' ) {
+		if ( ! isLoadFailure( error ) ) {
 			return;
 		}
+		// Reload once per build: a page left open across several updates recovers every time,
+		// while a build that truly lacks a file shows the message instead of reloading forever.
 		try {
-			const last = Number( window.sessionStorage.getItem( 'scrmChunkReload' ) || 0 );
-			if ( Date.now() - last > 60000 ) {
-				window.sessionStorage.setItem( 'scrmChunkReload', String( Date.now() ) );
+			const key = buildKey();
+			if ( window.sessionStorage.getItem( 'scrmChunkReload' ) !== key ) {
+				window.sessionStorage.setItem( 'scrmChunkReload', key );
 				window.location.reload();
 			}
 		} catch {
-			// Storage blocked: leave the message to the person.
+			// Storage blocked: leave the choice to the person.
 		}
 	}
 
 	componentDidUpdate( previous ) {
 		if ( previous.screenId !== this.props.screenId && this.state.failed ) {
-			this.setState( { failed: false } );
+			this.setState( { failed: false, loadFailure: false } );
 		}
 	}
 
 	render() {
 		if ( this.state.failed ) {
 			return (
-				<p role="alert">
-					{ __( 'This screen ran into a problem. Reload the page to try again.', 'stedica-crm' ) }
-				</p>
+				<div className="scrm-failure" role="alert">
+					<h2 className="scrm-failure__title">
+						{ this.state.loadFailure ? __( 'Stedica CRM was updated', 'stedica-crm' ) : __( 'This screen could not be shown', 'stedica-crm' ) }
+					</h2>
+					<p>
+						{ this.state.loadFailure
+							? __( 'This page still runs the previous version. Reload it to continue: nothing you saved is lost.', 'stedica-crm' )
+							: __( 'Something went wrong while showing this screen. Reload the page to try again, or go back to Today.', 'stedica-crm' ) }
+					</p>
+					<div className="scrm-failure__actions">
+						<Button variant="primary" onClick={ () => window.location.reload() } __next40pxDefaultSize>
+							{ __( 'Reload the page', 'stedica-crm' ) }
+						</Button>
+						<Button variant="secondary" href="#/today" __next40pxDefaultSize>
+							{ __( 'Go to Today', 'stedica-crm' ) }
+						</Button>
+					</div>
+				</div>
 			);
 		}
 		return this.props.children;
@@ -102,10 +143,13 @@ export default function App() {
 			<div className="scrm__main">
 				<Header className="scrm__header">
 					<div className="scrm__heading">
-						<h1 className="scrm__title">
-							<img className="scrm__title-icon" src={ data.urls.icon } alt="" width="28" height="28" />
-							{ active.title }
-						</h1>
+						<div className="scrm__heading-text">
+							<h1 className="scrm__title">
+								<img className="scrm__title-icon" src={ data.urls.icon } alt="" width="28" height="28" />
+								{ active.title }
+							</h1>
+							{ active.description && 0 === rest.length && <p className="scrm__description">{ active.description }</p> }
+						</div>
 						<ManualButton screen={ active } rest={ rest } />
 					</div>
 					{ data.shell === 'app' && (

@@ -6,6 +6,8 @@
  * Panels, composer actions and timeline types are registered the same way; see
  * extensions.js.
  */
+// First, so every screen file loads from the plugin's build folder.
+import './public-path';
 import domReady from '@wordpress/dom-ready';
 import { createRoot } from '@wordpress/element';
 

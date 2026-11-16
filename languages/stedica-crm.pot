@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stedica CRM 1.15.0\n"
+"Project-Id-Version: Stedica CRM 1.15.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stedica-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T16:08:53+00:00\n"
+"POT-Creation-Date: 2026-11-16T16:36:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stedica-crm\n"
@@ -8226,6 +8226,30 @@ msgid "Manual"
 msgstr ""
 
 #: build/app.js:7
+#: build/settings.10dd25a9.js:16
+msgid "Sales"
+msgstr ""
+
+#: build/app.js:7
+#: build/settings.10dd25a9.js:11
+#: build/settings.10dd25a9.js:16
+msgid "Marketing"
+msgstr ""
+
+#: build/app.js:7
+msgid "Insights"
+msgstr ""
+
+#: build/app.js:7
+#: build/forms.b331d588.js:3
+msgid "Connect"
+msgstr ""
+
+#: build/app.js:7
+msgid "Admin"
+msgstr ""
+
+#: build/app.js:7
 msgid "CRM sections"
 msgstr ""
 
@@ -8234,7 +8258,27 @@ msgid "More"
 msgstr ""
 
 #: build/app.js:7
-msgid "This screen ran into a problem. Reload the page to try again."
+msgid "Stedica CRM was updated"
+msgstr ""
+
+#: build/app.js:7
+msgid "This screen could not be shown"
+msgstr ""
+
+#: build/app.js:7
+msgid "This page still runs the previous version. Reload it to continue: nothing you saved is lost."
+msgstr ""
+
+#: build/app.js:7
+msgid "Something went wrong while showing this screen. Reload the page to try again, or go back to Today."
+msgstr ""
+
+#: build/app.js:7
+msgid "Reload the page"
+msgstr ""
+
+#: build/app.js:7
+msgid "Go to Today"
 msgstr ""
 
 #: build/app.js:7
@@ -8254,6 +8298,18 @@ msgid "Log out"
 msgstr ""
 
 #: build/app.js:7
+msgid "Everyone in your CRM: customers, leads and subscribers."
+msgstr ""
+
+#: build/app.js:7
+msgid "Your pipeline: move each deal through its stages to a win."
+msgstr ""
+
+#: build/app.js:7
+msgid "The quotes and invoices you send, and the payments you collect."
+msgstr ""
+
+#: build/app.js:7
 #: build/automations.a875e18f.js:6
 #: build/contacts.042af0a1.js:7
 #: build/email.27ec53cb.js:4
@@ -8264,6 +8320,10 @@ msgstr ""
 #: build/settings.10dd25a9.js:4
 #: build/settings.10dd25a9.js:16
 msgid "Companies"
+msgstr ""
+
+#: build/app.js:7
+msgid "The businesses your contacts work for."
 msgstr ""
 
 #: build/app.js:7
@@ -8280,6 +8340,14 @@ msgid "Tasks"
 msgstr ""
 
 #: build/app.js:7
+msgid "Calls, emails and to-dos, grouped by when they are due."
+msgstr ""
+
+#: build/app.js:7
+msgid "Campaigns and templates for your lists and segments."
+msgstr ""
+
+#: build/app.js:7
 #: build/automations.a875e18f.js:4
 #: build/automations.a875e18f.js:14
 #: build/automations.a875e18f.js:44
@@ -8293,14 +8361,42 @@ msgid "Automations"
 msgstr ""
 
 #: build/app.js:7
+msgid "Workflows that act on their own when something happens."
+msgstr ""
+
+#: build/app.js:7
 #: build/manual.78e9822b.js:1
 #: build/today.1d10a586.js:15
 msgid "Reports"
 msgstr ""
 
 #: build/app.js:7
+msgid "Pipeline, activity, sources, email and more, with CSV downloads."
+msgstr ""
+
+#: build/app.js:7
+msgid "Your store customers, their orders and their abandoned carts."
+msgstr ""
+
+#: build/app.js:7
+msgid "Rules that score how ready each contact is to buy."
+msgstr ""
+
+#: build/app.js:7
+msgid "Forms that add contacts to the CRM and record their consent."
+msgstr ""
+
+#: build/app.js:7
+msgid "Bring contacts in from a CSV file or from another CRM."
+msgstr ""
+
+#: build/app.js:7
 #: build/manual.78e9822b.js:1
 msgid "Activity log"
+msgstr ""
+
+#: build/app.js:7
+msgid "Who changed what in the CRM, and when."
 msgstr ""
 
 #: build/app.js:7
@@ -8313,9 +8409,17 @@ msgid "Settings"
 msgstr ""
 
 #: build/app.js:7
+msgid "Pipelines, fields, email, integrations and privacy."
+msgstr ""
+
+#: build/app.js:7
 #: build/forms.b331d588.js:5
 #: build/manual.78e9822b.js:1
 msgid "Setup"
+msgstr ""
+
+#: build/app.js:7
+msgid "Get the CRM ready for your team, step by step."
 msgstr ""
 
 #: build/audit.faba17da.js:1
@@ -15291,10 +15395,6 @@ msgstr ""
 msgid "Not connected"
 msgstr ""
 
-#: build/forms.b331d588.js:3
-msgid "Connect"
-msgstr ""
-
 #. translators: %s: comma-separated list of form plugin names.
 #: build/forms.b331d588.js:3
 #, js-format
@@ -18485,11 +18585,6 @@ msgstr ""
 
 #: build/settings.10dd25a9.js:11
 #: build/settings.10dd25a9.js:16
-msgid "Marketing"
-msgstr ""
-
-#: build/settings.10dd25a9.js:11
-#: build/settings.10dd25a9.js:16
 msgid "Transactional"
 msgstr ""
 
@@ -18678,10 +18773,6 @@ msgstr ""
 
 #: build/settings.10dd25a9.js:16
 msgid "Mail sent from this address counts as sent by your team."
-msgstr ""
-
-#: build/settings.10dd25a9.js:16
-msgid "Sales"
 msgstr ""
 
 #: build/settings.10dd25a9.js:16

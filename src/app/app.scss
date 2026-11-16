@@ -209,6 +209,57 @@ $tab-height: 60px;
 }
 
 // The plugin icon before every page title, as on the other Stedica plugins' pages.
+// The title and, on a screen's main page, a line on what the screen is for.
+.scrm__heading-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.scrm__header .scrm__description {
+	margin: 0;
+	color: $muted;
+	font-size: 13px;
+
+	// On phones the screen speaks for itself; the line would push the content down.
+	@media (max-width: #{$admin-break - 1}) {
+		display: none;
+	}
+
+	@media (min-width: $admin-break) {
+		padding-left: 38px;
+	}
+}
+
+// When a screen cannot be shown: what happened and the way back.
+.scrm-failure {
+	max-width: 560px;
+	margin: 32px auto;
+	padding: 28px;
+	background: $surface;
+	border: 1px solid $border;
+	border-radius: 10px;
+	text-align: center;
+
+	p {
+		margin: 0 0 20px;
+		color: $muted;
+	}
+}
+
+.scrm-failure .scrm-failure__title {
+	margin: 0 0 8px;
+	font-size: 17px;
+}
+
+.scrm-failure__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+}
+
 .scrm__title-icon {
 	flex: none;
 	width: 24px;
@@ -274,6 +325,7 @@ $tab-height: 60px;
 		width: 200px;
 		height: calc(100vh - 32px);
 		padding: 16px 8px;
+		overflow-y: auto;
 		border-top: 0;
 		border-right: 1px solid $border;
 
@@ -299,6 +351,21 @@ $tab-height: 60px;
 		flex-direction: column;
 		gap: 2px;
 	}
+}
+
+// Group headings in the sidebar.
+.scrm-nav__group + .scrm-nav__group {
+	margin-top: 14px;
+}
+
+.scrm-nav .scrm-nav__heading {
+	margin: 0 0 4px;
+	padding: 0 12px;
+	color: $muted;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 }
 
 .scrm-nav__link {
@@ -368,13 +435,20 @@ $tab-height: 60px;
 		padding: 8px;
 	}
 
-	.scrm-nav__label {
+	.scrm-nav__label,
+	.scrm-nav .scrm-nav__heading {
 		position: absolute;
 		width: 1px;
 		height: 1px;
 		overflow: hidden;
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
+	}
+
+	.scrm-nav__group + .scrm-nav__group {
+		margin-top: 8px;
+		padding-top: 8px;
+		border-top: 1px solid $border;
 	}
 }
 
