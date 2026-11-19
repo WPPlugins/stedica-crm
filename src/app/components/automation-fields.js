@@ -11,6 +11,7 @@ import { close, plus } from '@wordpress/icons';
 import { addQueryArgs } from '@wordpress/url';
 
 import { list } from '../api';
+import { automationInput, automationInputs, ExtensionBoundary } from '../extensions';
 import { duration, fieldApplies, fieldDefault, withDefaults } from '../automation';
 import { editorUrl } from '../email';
 import { listSeparator } from '../i18n';
@@ -176,6 +177,17 @@ function optionsFor( field, lookups, context ) {
 export function describeValue( field, value, lookups, context ) {
 	if ( value === undefined || value === null || value === '' || ( Array.isArray( value ) && ! value.length ) ) {
 		return '';
+	}
+	const input = automationInput( field.input );
+	if ( input?.describe ) {
+		try {
+			const text = input.describe( value, context );
+			if ( typeof text === 'string' && text ) {
+				return text;
+			}
+		} catch {
+			// An extension's describe failed: fall back to the default words.
+		}
 	}
 	const options = optionsFor( field, lookups, context );
 	const name = ( v ) => options?.find( ( o ) => String( o.value ) === String( v ) )?.label;
@@ -467,9 +479,20 @@ function EmailInput( { field, value, options, onChange, context } ) {
  * @param {*}        props.value    Value.
  * @param {Function} props.onChange Receives the new value.
  * @param {Object}   props.context  Builder context: meta, automation, lookups, readOnly, dirty, newEmail.
+ * @param {Object}   props.settings The other settings of the same trigger or step.
  */
-export function FieldInput( { field, value, onChange, context } ) {
+export function FieldInput( { field, value, onChange, context, settings = {} } ) {
 	const { lookups, readOnly } = context;
+	automationInputs.useRevision();
+	const extension = automationInput( field.input );
+	if ( extension ) {
+		const Input = extension.component;
+		return (
+			<ExtensionBoundary name={ extension.id }>
+				<Input field={ field } value={ value } onChange={ onChange } settings={ settings } readOnly={ !! readOnly } context={ context } />
+			</ExtensionBoundary>
+		);
+	}
 	const options = optionsFor( field, lookups, context ) || [];
 	const common = { label: field.label, help: field.help || undefined, disabled: readOnly, __next40pxDefaultSize: true, __nextHasNoMarginBottom: true };
 	switch ( field.kind ) {
@@ -590,7 +613,7 @@ export function SettingsFields( { fields, settings, onChange, context } ) {
 			{ fields
 				.filter( ( field ) => fieldApplies( field, settings, fields ) )
 				.map( ( field ) => (
-					<FieldInput key={ field.key } field={ field } value={ settings[ field.key ] } onChange={ ( value ) => onChange( { ...settings, [ field.key ]: value } ) } context={ context } />
+					<FieldInput key={ field.key } field={ field } value={ settings[ field.key ] } onChange={ ( value ) => onChange( { ...settings, [ field.key ]: value } ) } context={ context } settings={ settings } />
 				) ) }
 		</div>
 	);

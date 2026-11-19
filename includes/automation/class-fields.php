@@ -35,6 +35,10 @@ defined( 'ABSPATH' ) || exit;
  *
  * `show` is `[ other_key => list of values ]`: the field only applies when that other field
  * has one of them, and is neither required nor checked otherwise.
+ *
+ * `input` (since 1.17.0) names an input an extension registered in the app with
+ * `stedicaCRM.automation.registerInput()`, drawn instead of the kind's own. The value is still
+ * cleaned and checked by its kind; without that input, the kind's own is drawn.
  */
 final class Fields {
 
@@ -219,6 +223,7 @@ final class Fields {
 					'max'      => $field['max'] ?? null,
 					'default'  => $field['default'] ?? null,
 					'show'     => $field['show'] ?? null,
+					'input'    => isset( $field['input'] ) && is_string( $field['input'] ) && 1 === preg_match( '/^[a-z][a-z0-9-]{1,39}$/', $field['input'] ) ? $field['input'] : null,
 				),
 				static fn( $item ) => null !== $item
 			);

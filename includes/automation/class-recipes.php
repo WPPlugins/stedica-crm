@@ -23,6 +23,10 @@ defined( 'ABSPATH' ) || exit;
  * on. A recipe that needs something the site does not have (WooCommerce, a date field) says
  * so and is not offered. Email steps name their email as `@key`; the email is made when the
  * recipe is used.
+ *
+ * Extensions add recipes through `stedica_crm_automation_recipes` (since 1.17.0), in the shape
+ * `specs()` documents, plus an optional `check` callable that returns what the site lacks, in
+ * words, or "". `step()`, `wait()`, `send()` and `body()` help build one.
  */
 final class Recipes {
 
@@ -34,7 +38,7 @@ final class Recipes {
 	public static function all(): array {
 		$out = array();
 		foreach ( self::specs() as $key => $spec ) {
-			$needs = self::missing( $spec['requires'] );
+			$needs = self::missing( $spec['requires'], $spec['check'] ?? null );
 			$out[] = array(
 				'key'         => $key,
 				'label'       => $spec['label'],
@@ -58,7 +62,7 @@ final class Recipes {
 		if ( null === $spec ) {
 			return new WP_Error( 'stedica_crm_not_found', __( 'That recipe does not exist.', 'stedica-crm' ), array( 'status' => 404 ) );
 		}
-		$needs = self::missing( $spec['requires'] );
+		$needs = self::missing( $spec['requires'], $spec['check'] ?? null );
 		if ( '' !== $needs ) {
 			return new WP_Error( 'stedica_crm_recipe_needs', $needs, array( 'status' => 400 ) );
 		}
@@ -102,8 +106,15 @@ final class Recipes {
 	 * What a recipe needs that the site lacks, in words, or "".
 	 *
 	 * @param list<string> $requires Requirements.
+	 * @param mixed        $check    An extension's own check, if any.
 	 */
-	private static function missing( array $requires ): string {
+	private static function missing( array $requires, $check = null ): string {
+		if ( is_callable( $check ) ) {
+			$lacking = call_user_func( $check );
+			if ( is_string( $lacking ) && '' !== $lacking ) {
+				return $lacking;
+			}
+		}
 		if ( in_array( 'woocommerce', $requires, true ) && ! Woo::active() ) {
 			return __( 'Needs WooCommerce.', 'stedica-crm' );
 		}
@@ -158,7 +169,7 @@ final class Recipes {
 	 * @param array<string, mixed> $extra    Branches.
 	 * @return array<string, mixed>
 	 */
-	private static function step( string $type, array $settings = array(), array $extra = array() ): array {
+	public static function step( string $type, array $settings = array(), array $extra = array() ): array {
 		return array(
 			'id'       => Definition::new_id(),
 			'type'     => $type,
@@ -173,7 +184,7 @@ final class Recipes {
 	 * @param string $unit   minutes, hours, days or weeks.
 	 * @return array<string, mixed>
 	 */
-	private static function wait( int $amount, string $unit = 'days' ): array {
+	public static function wait( int $amount, string $unit = 'days' ): array {
 		return self::step(
 			'wait',
 			array(
@@ -189,7 +200,7 @@ final class Recipes {
 	 * @param string $key The email's key in the recipe.
 	 * @return array<string, mixed>
 	 */
-	private static function send( string $key ): array {
+	public static function send( string $key ): array {
 		return self::step( 'send_email', array( 'email' => '@' . $key ) );
 	}
 
@@ -200,7 +211,7 @@ final class Recipes {
 	 * @param string       $button     Button label, or "".
 	 * @param string       $url        Button address.
 	 */
-	private static function body( array $paragraphs, string $button = '', string $url = '' ): string {
+	public static function body( array $paragraphs, string $button = '', string $url = '' ): string {
 		$site = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		/* translators: {{first_name|there}} is a merge tag: keep "first_name" as it is; the word after | is what shows when the name is unknown and may be translated. */
 		$html = Starters::paragraph( __( 'Hello {{first_name|there}},', 'stedica-crm' ) );
@@ -233,11 +244,47 @@ final class Recipes {
 	}
 
 	/**
-	 * Every recipe.
+	 * Every recipe: free's and those extensions add.
+	 *
+	 * @return array<string, array{label: string, description: string, group: string, requires: list<string>, check?: callable, build: callable(): array{definition: array<string, mixed>, emails: array<string, array{name: string, subject: string, preheader?: string, content: string}>}}>
+	 */
+	private static function specs(): array {
+		$specs = self::built_in();
+		/**
+		 * Filters the recipes. Each is keyed by 1 to 40 characters from a-z, 0-9 and _, with a
+		 * label, a description, a group (nurture, sales, store, dates or other; anything else is other), `requires` (a list of
+		 * built-in requirements, may be empty), an optional `check` callable returning what the
+		 * site lacks in words or "", and a `build` callable returning the definition and its
+		 * emails. A recipe that lacks any of these is left out; built-in recipes cannot be replaced.
+		 *
+		 * @since 1.17.0
+		 *
+		 * @param array<string, mixed> $specs Recipes by key.
+		 */
+		foreach ( (array) apply_filters( 'stedica_crm_automation_recipes', $specs ) as $key => $spec ) {
+			if ( isset( $specs[ $key ] ) || 1 !== preg_match( '/^[a-z0-9_]{1,40}$/', (string) $key ) ) {
+				continue;
+			}
+			if ( ! is_string( $spec['label'] ?? null ) || ! is_string( $spec['description'] ?? null ) || ! is_callable( $spec['build'] ?? null ) || ( isset( $spec['check'] ) && ! is_callable( $spec['check'] ) ) ) {
+				continue;
+			}
+			$specs[ $key ] = array(
+				'label'       => $spec['label'],
+				'description' => $spec['description'],
+				'group'       => in_array( $spec['group'] ?? '', array( 'nurture', 'sales', 'store', 'dates', 'other' ), true ) ? (string) $spec['group'] : 'other',
+				'requires'    => array_values( array_filter( (array) ( $spec['requires'] ?? array() ), 'is_string' ) ),
+				'build'       => $spec['build'],
+			) + ( isset( $spec['check'] ) ? array( 'check' => $spec['check'] ) : array() );
+		}
+		return $specs;
+	}
+
+	/**
+	 * The recipes free ships.
 	 *
 	 * @return array<string, array{label: string, description: string, group: string, requires: list<string>, build: callable(): array{definition: array<string, mixed>, emails: array<string, array{name: string, subject: string, preheader?: string, content: string}>}}>
 	 */
-	private static function specs(): array {
+	private static function built_in(): array {
 		return array(
 			'welcome'        => array(
 				'label'       => __( 'Welcome series', 'stedica-crm' ),

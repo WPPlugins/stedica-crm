@@ -51,7 +51,7 @@ final class Templates {
 			'notify'         => $notify,
 		);
 
-		return array(
+		$templates = array(
 			'b2b'       => array(
 				'name'           => __( 'B2B services', 'stedica-crm' ),
 				'description'    => __( 'Consultancies, firms and service companies selling to other businesses.', 'stedica-crm' ),
@@ -184,7 +184,49 @@ final class Templates {
 					),
 				),
 			),
-		) + array( '_groups' => $groups );
+		);
+		foreach ( $templates as $key => $template ) {
+			$templates[ $key ]['engagement'] = array_merge( $template['engagement'], self::extra( $key ) );
+		}
+		return $templates + array( '_groups' => $groups );
+	}
+
+	/**
+	 * Engagement rules extensions add to a template, for signals they provide.
+	 *
+	 * @param string $key Template key.
+	 * @return list<array<string, mixed>>
+	 */
+	private static function extra( string $key ): array {
+		/**
+		 * Filters the engagement rules extensions add to a scoring template. Each rule is
+		 * `{name, signal, value?, points, cap?, period?}`: `signal` must be a registered scoring
+		 * signal, `points` a whole number from -100 to 100 other than 0, and `period` one of day, week, month or
+		 * ever when `cap` is set. Built-in rules cannot be changed or removed here.
+		 *
+		 * @since 1.17.0
+		 *
+		 * @param array<int, mixed> $rules Rules to add; empty by default.
+		 * @param string            $key   Template key: b2b, saas, ecommerce, courses, agency or nonprofit.
+		 */
+		$rules   = (array) apply_filters( 'stedica_crm_scoring_template_rules', array(), $key );
+		$signals = Signals::all();
+		$out     = array();
+		foreach ( $rules as $rule ) {
+			if ( ! is_array( $rule ) ) {
+				continue;
+			}
+			$name   = sanitize_text_field( (string) ( $rule['name'] ?? '' ) );
+			$signal = (string) ( $rule['signal'] ?? '' );
+			$points = $rule['points'] ?? null;
+			$cap    = max( 0, (int) ( $rule['cap'] ?? 0 ) );
+			$period = (string) ( $rule['period'] ?? '' );
+			if ( '' === $name || ! isset( $signals[ $signal ] ) || ! is_int( $points ) || 0 === $points || abs( $points ) > 100 || ( $cap > 0 && ! in_array( $period, Rules::CAP_PERIODS, true ) ) ) {
+				continue;
+			}
+			$out[] = self::eng( $name, $signal, sanitize_text_field( (string) ( $rule['value'] ?? '' ) ), $points, $cap, $period );
+		}
+		return $out;
 	}
 
 	/**

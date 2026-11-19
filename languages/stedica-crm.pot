@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stedica CRM 1.16.0\n"
+"Project-Id-Version: Stedica CRM 1.17.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stedica-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T17:31:08+00:00\n"
+"POT-Creation-Date: 2026-11-19T13:23:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stedica-crm\n"
@@ -80,7 +80,7 @@ msgid "Contact id."
 msgstr ""
 
 #: includes/abilities/class-abilities.php:200
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 #: build/deal.63cfc06e.js:96
 msgid "Add a contact"
 msgstr ""
@@ -187,7 +187,7 @@ msgstr ""
 #: includes/admin/class-dashboard-widget.php:114
 #: includes/setup/class-setup.php:254
 #: build/app.js:7
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -206,8 +206,8 @@ msgstr ""
 #: includes/rest/class-rest-quality.php:164
 #: build/app.js:7
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:13
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:7
 #: build/contacts.ee712a83.js:14
@@ -260,7 +260,7 @@ msgid "Newest contacts"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:152
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:7
@@ -421,37 +421,37 @@ msgstr ""
 #: includes/capture/class-capture.php:258
 #: includes/privacy/class-privacy.php:492
 #: includes/privacy/class-privacy.php:577
-#: build/automations.f01fd748.js:30
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:30
+#: build/automations.cadc8f90.js:44
 #, php-format,js-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %s: name of a setting, e.g. "Tags".
-#: includes/automation/class-fields.php:172
+#: includes/automation/class-fields.php:176
 #, php-format
 msgid "Fill in “%s”."
 msgstr ""
 
 #. translators: %s: name of a setting, e.g. "Tags".
-#: includes/automation/class-fields.php:258
+#: includes/automation/class-fields.php:263
 #, php-format
 msgid "Something chosen in “%s” no longer exists. Choose again."
 msgstr ""
 
 #. translators: %s: name of a setting.
-#: includes/automation/class-fields.php:294
+#: includes/automation/class-fields.php:299
 #, php-format
 msgid "Everyone chosen in “%s” must be a user with access to the CRM."
 msgstr ""
 
 #. translators: %s: name of a setting.
-#: includes/automation/class-fields.php:320
+#: includes/automation/class-fields.php:325
 #, php-format
 msgid "“%s” must be an https:// address."
 msgstr ""
 
-#: includes/automation/class-fields.php:351
+#: includes/automation/class-fields.php:356
 #: includes/email/class-merge-tags.php:32
 #: includes/export/class-exporter.php:156
 #: includes/import/class-migration.php:358
@@ -460,7 +460,7 @@ msgstr ""
 #: includes/rest/class-rest-forms.php:421
 #: includes/rest/class-rest-imports.php:221
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/contacts.ee712a83.js:4
 #: build/contacts.ee712a83.js:109
@@ -475,7 +475,7 @@ msgstr ""
 msgid "First name"
 msgstr ""
 
-#: includes/automation/class-fields.php:352
+#: includes/automation/class-fields.php:357
 #: includes/email/class-merge-tags.php:33
 #: includes/export/class-exporter.php:157
 #: includes/import/class-migration.php:359
@@ -484,7 +484,7 @@ msgstr ""
 #: includes/rest/class-rest-forms.php:422
 #: includes/rest/class-rest-imports.php:222
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/contacts.ee712a83.js:4
 #: build/contacts.ee712a83.js:109
@@ -498,7 +498,7 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
-#: includes/automation/class-fields.php:353
+#: includes/automation/class-fields.php:358
 #: includes/capture/providers/class-stedica-surveys.php:131
 #: includes/core/class-field-types.php:39
 #: includes/email/class-merge-tags.php:36
@@ -509,8 +509,8 @@ msgstr ""
 #: includes/rest/class-rest-forms.php:424
 #: includes/rest/class-rest-imports.php:224
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:4
@@ -535,7 +535,7 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
-#: includes/automation/class-fields.php:354
+#: includes/automation/class-fields.php:359
 #: includes/email/class-merge-tags.php:37
 #: includes/export/class-exporter.php:160
 #: includes/import/class-migration.php:361
@@ -543,8 +543,8 @@ msgstr ""
 #: includes/rest/class-rest-forms.php:425
 #: includes/rest/class-rest-imports.php:225
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:7
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:121
@@ -559,11 +559,11 @@ msgstr ""
 msgid "Job title"
 msgstr ""
 
-#: includes/automation/class-fields.php:355
+#: includes/automation/class-fields.php:360
 #: includes/privacy/class-privacy.php:294
 #: includes/rest/class-rest-reports.php:258
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:122
 #: build/contacts.ee712a83.js:123
@@ -574,445 +574,445 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
-#: includes/automation/class-recipes.php:59
+#: includes/automation/class-recipes.php:63
 msgid "That recipe does not exist."
 msgstr ""
 
-#: includes/automation/class-recipes.php:108
+#: includes/automation/class-recipes.php:119
 msgid "Needs WooCommerce."
 msgstr ""
 
-#: includes/automation/class-recipes.php:111
+#: includes/automation/class-recipes.php:122
 msgid "Needs a date field on contacts, such as a birthday (Settings, Fields)."
 msgstr ""
 
 #. translators: {{first_name|there}} is a merge tag: keep "first_name" as it is; the word after | is what shows when the name is unknown and may be translated.
-#: includes/automation/class-recipes.php:206
+#: includes/automation/class-recipes.php:217
 #: includes/email/class-starters.php:40
 msgid "Hello {{first_name|there}},"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/automation/class-recipes.php:214
+#: includes/automation/class-recipes.php:225
 #: includes/email/class-starters.php:44
 #, php-format
 msgid "Thank you, the %s team"
 msgstr ""
 
-#: includes/automation/class-recipes.php:243
+#: includes/automation/class-recipes.php:290
 msgid "Welcome series"
 msgstr ""
 
-#: includes/automation/class-recipes.php:244
+#: includes/automation/class-recipes.php:291
 msgid "Three emails over a week for people who join a list."
 msgstr ""
 
-#: includes/automation/class-recipes.php:258
+#: includes/automation/class-recipes.php:305
 msgid "Welcome 1: hello"
 msgstr ""
 
-#: includes/automation/class-recipes.php:259
+#: includes/automation/class-recipes.php:306
 msgid "Welcome, {{first_name|friend}}"
 msgstr ""
 
-#: includes/automation/class-recipes.php:260
+#: includes/automation/class-recipes.php:307
 msgid "Thank you for joining. Here is what to expect: a short email now and then with things we think are worth your time."
 msgstr ""
 
-#: includes/automation/class-recipes.php:260
+#: includes/automation/class-recipes.php:307
 msgid "Visit the site"
 msgstr ""
 
-#: includes/automation/class-recipes.php:263
+#: includes/automation/class-recipes.php:310
 msgid "Welcome 2: the best of"
 msgstr ""
 
-#: includes/automation/class-recipes.php:264
+#: includes/automation/class-recipes.php:311
 msgid "Where to start"
 msgstr ""
 
-#: includes/automation/class-recipes.php:265
+#: includes/automation/class-recipes.php:312
 msgid "People who are new here usually start with these. Replace this paragraph with two or three links you are proud of."
 msgstr ""
 
-#: includes/automation/class-recipes.php:265
+#: includes/automation/class-recipes.php:312
 #: build/setup.83c149a5.js:3
 msgid "Start here"
 msgstr ""
 
-#: includes/automation/class-recipes.php:268
+#: includes/automation/class-recipes.php:315
 msgid "Welcome 3: say hello"
 msgstr ""
 
-#: includes/automation/class-recipes.php:269
+#: includes/automation/class-recipes.php:316
 msgid "Anything we can help with?"
 msgstr ""
 
-#: includes/automation/class-recipes.php:270
+#: includes/automation/class-recipes.php:317
 msgid "Just reply to this email if you have a question. A person reads every reply."
 msgstr ""
 
-#: includes/automation/class-recipes.php:276
+#: includes/automation/class-recipes.php:323
 msgid "Nurture until qualified"
 msgstr ""
 
-#: includes/automation/class-recipes.php:277
+#: includes/automation/class-recipes.php:324
 msgid "Helpful emails to new contacts until their score qualifies them; then the owner hears about it."
 msgstr ""
 
 #. translators: {{first_name}} and {{last_name}} are merge tags: keep them as they are.
-#: includes/automation/class-recipes.php:309
+#: includes/automation/class-recipes.php:356
 msgid "{{first_name}} {{last_name}} is ready for a conversation"
 msgstr ""
 
-#: includes/automation/class-recipes.php:310
+#: includes/automation/class-recipes.php:357
 msgid "Their score reached a qualifying threshold. Open the contact to see why."
 msgstr ""
 
-#: includes/automation/class-recipes.php:317
+#: includes/automation/class-recipes.php:364
 msgid "Nurture 1: a useful idea"
 msgstr ""
 
-#: includes/automation/class-recipes.php:318
+#: includes/automation/class-recipes.php:365
 msgid "One idea you can use this week"
 msgstr ""
 
-#: includes/automation/class-recipes.php:319
+#: includes/automation/class-recipes.php:366
 msgid "Share one practical tip your customers can use straight away. Keep it short and useful."
 msgstr ""
 
-#: includes/automation/class-recipes.php:319
+#: includes/automation/class-recipes.php:366
 #: includes/email/class-starters.php:57
 #: includes/email/class-starters.php:61
 msgid "Read more"
 msgstr ""
 
-#: includes/automation/class-recipes.php:322
+#: includes/automation/class-recipes.php:369
 msgid "Nurture 2: a story"
 msgstr ""
 
-#: includes/automation/class-recipes.php:323
+#: includes/automation/class-recipes.php:370
 msgid "How one customer did it"
 msgstr ""
 
-#: includes/automation/class-recipes.php:324
+#: includes/automation/class-recipes.php:371
 msgid "Tell the story of a customer like them: the problem, what they tried, and what changed."
 msgstr ""
 
-#: includes/automation/class-recipes.php:324
+#: includes/automation/class-recipes.php:371
 msgid "See the story"
 msgstr ""
 
-#: includes/automation/class-recipes.php:327
+#: includes/automation/class-recipes.php:374
 msgid "Nurture 3: next step"
 msgstr ""
 
-#: includes/automation/class-recipes.php:328
+#: includes/automation/class-recipes.php:375
 msgid "Want to talk it through?"
 msgstr ""
 
-#: includes/automation/class-recipes.php:329
+#: includes/automation/class-recipes.php:376
 msgid "If any of this sounds like you, we are happy to help. Book a time or simply reply."
 msgstr ""
 
-#: includes/automation/class-recipes.php:329
+#: includes/automation/class-recipes.php:376
 #: build/forms.4de3c4fe.js:3
 msgid "Get in touch"
 msgstr ""
 
-#: includes/automation/class-recipes.php:335
+#: includes/automation/class-recipes.php:382
 msgid "Hot lead alert"
 msgstr ""
 
-#: includes/automation/class-recipes.php:336
+#: includes/automation/class-recipes.php:383
 msgid "When a score crosses a threshold, the owner gets a task and an email."
 msgstr ""
 
 #. translators: {{first_name}} and {{last_name}} are merge tags: keep them as they are.
-#: includes/automation/class-recipes.php:351
+#: includes/automation/class-recipes.php:398
 msgid "Call {{first_name}} {{last_name}}"
 msgstr ""
 
 #. translators: {{first_name}} and {{last_name}} are merge tags: keep them as they are.
-#: includes/automation/class-recipes.php:361
+#: includes/automation/class-recipes.php:408
 msgid "Hot lead: {{first_name}} {{last_name}}"
 msgstr ""
 
-#: includes/automation/class-recipes.php:362
+#: includes/automation/class-recipes.php:409
 msgid "Their score just crossed a threshold. A call today is a good idea."
 msgstr ""
 
-#: includes/automation/class-recipes.php:371
+#: includes/automation/class-recipes.php:418
 msgid "Re-engagement"
 msgstr ""
 
-#: includes/automation/class-recipes.php:372
+#: includes/automation/class-recipes.php:419
 msgid "Two emails to people who have gone quiet. Choose a segment of people with no opens or clicks lately. Those who click are tagged Re-engaged; the rest are tagged Unengaged."
 msgstr ""
 
-#: includes/automation/class-recipes.php:391
+#: includes/automation/class-recipes.php:438
 msgid "Re-engaged"
 msgstr ""
 
-#: includes/automation/class-recipes.php:392
+#: includes/automation/class-recipes.php:439
 msgid "Unengaged"
 msgstr ""
 
-#: includes/automation/class-recipes.php:399
+#: includes/automation/class-recipes.php:446
 msgid "Re-engagement 1: we miss you"
 msgstr ""
 
-#: includes/automation/class-recipes.php:400
+#: includes/automation/class-recipes.php:447
 msgid "Still interested, {{first_name|friend}}?"
 msgstr ""
 
-#: includes/automation/class-recipes.php:401
+#: includes/automation/class-recipes.php:448
 msgid "We have not heard from you in a while. Here is what is new since your last visit."
 msgstr ""
 
-#: includes/automation/class-recipes.php:401
+#: includes/automation/class-recipes.php:448
 msgid "See what is new"
 msgstr ""
 
-#: includes/automation/class-recipes.php:404
+#: includes/automation/class-recipes.php:451
 msgid "Re-engagement 2: last check"
 msgstr ""
 
-#: includes/automation/class-recipes.php:405
+#: includes/automation/class-recipes.php:452
 msgid "Should we keep writing?"
 msgstr ""
 
-#: includes/automation/class-recipes.php:406
+#: includes/automation/class-recipes.php:453
 msgid "If these emails are still useful, click below and we will keep them coming. If not, you can unsubscribe at the bottom of this email."
 msgstr ""
 
-#: includes/automation/class-recipes.php:406
+#: includes/automation/class-recipes.php:453
 msgid "Yes, keep me posted"
 msgstr ""
 
-#: includes/automation/class-recipes.php:412
+#: includes/automation/class-recipes.php:459
 msgid "Birthday"
 msgstr ""
 
-#: includes/automation/class-recipes.php:413
+#: includes/automation/class-recipes.php:460
 msgid "A greeting every year on the contact’s birthday."
 msgstr ""
 
-#: includes/automation/class-recipes.php:431
+#: includes/automation/class-recipes.php:478
 msgid "Birthday greeting"
 msgstr ""
 
-#: includes/automation/class-recipes.php:432
+#: includes/automation/class-recipes.php:479
 msgid "Happy birthday, {{first_name|friend}}!"
 msgstr ""
 
-#: includes/automation/class-recipes.php:433
+#: includes/automation/class-recipes.php:480
 msgid "Everyone here wishes you a very happy birthday. Have a wonderful day."
 msgstr ""
 
-#: includes/automation/class-recipes.php:439
+#: includes/automation/class-recipes.php:486
 msgid "First-order welcome"
 msgstr ""
 
-#: includes/automation/class-recipes.php:440
+#: includes/automation/class-recipes.php:487
 msgid "A welcome after a customer’s first order, and a tip a week later."
 msgstr ""
 
-#: includes/automation/class-recipes.php:454
+#: includes/automation/class-recipes.php:501
 msgid "First order 1: welcome"
 msgstr ""
 
-#: includes/automation/class-recipes.php:455
+#: includes/automation/class-recipes.php:502
 msgid "Welcome, and thank you for your first order"
 msgstr ""
 
-#: includes/automation/class-recipes.php:456
+#: includes/automation/class-recipes.php:503
 msgid "Thank you for choosing us. Your order is on its way through; you will get the usual order emails as it moves along."
 msgstr ""
 
-#: includes/automation/class-recipes.php:459
+#: includes/automation/class-recipes.php:506
 msgid "First order 2: getting the most from it"
 msgstr ""
 
-#: includes/automation/class-recipes.php:460
+#: includes/automation/class-recipes.php:507
 msgid "Getting the most from your purchase"
 msgstr ""
 
-#: includes/automation/class-recipes.php:461
+#: includes/automation/class-recipes.php:508
 msgid "A few tips to get the most from what you bought. Replace this with care instructions, a how-to or a short video."
 msgstr ""
 
-#: includes/automation/class-recipes.php:461
-#: includes/automation/class-recipes.php:529
-#: includes/automation/class-recipes.php:534
+#: includes/automation/class-recipes.php:508
+#: includes/automation/class-recipes.php:576
+#: includes/automation/class-recipes.php:581
 msgid "Visit the shop"
 msgstr ""
 
-#: includes/automation/class-recipes.php:467
+#: includes/automation/class-recipes.php:514
 msgid "Thank-you and review request"
 msgstr ""
 
-#: includes/automation/class-recipes.php:468
+#: includes/automation/class-recipes.php:515
 msgid "Thanks when an order is completed, and a request for a review a week later."
 msgstr ""
 
-#: includes/automation/class-recipes.php:482
+#: includes/automation/class-recipes.php:529
 msgid "Order completed: thank you"
 msgstr ""
 
-#: includes/automation/class-recipes.php:483
+#: includes/automation/class-recipes.php:530
 msgid "Thank you for your order"
 msgstr ""
 
-#: includes/automation/class-recipes.php:484
+#: includes/automation/class-recipes.php:531
 msgid "Your order is complete. Thank you for shopping with us."
 msgstr ""
 
-#: includes/automation/class-recipes.php:487
+#: includes/automation/class-recipes.php:534
 msgid "Review request"
 msgstr ""
 
-#: includes/automation/class-recipes.php:488
+#: includes/automation/class-recipes.php:535
 msgid "How did we do?"
 msgstr ""
 
-#: includes/automation/class-recipes.php:489
+#: includes/automation/class-recipes.php:536
 msgid "We would love to know what you think of your purchase. A short review helps other shoppers and helps us improve."
 msgstr ""
 
-#: includes/automation/class-recipes.php:489
+#: includes/automation/class-recipes.php:536
 msgid "Leave a review"
 msgstr ""
 
-#: includes/automation/class-recipes.php:495
+#: includes/automation/class-recipes.php:542
 msgid "Win-back after 90 days"
 msgstr ""
 
-#: includes/automation/class-recipes.php:496
+#: includes/automation/class-recipes.php:543
 msgid "Two emails to customers who have not ordered for 90 days. A new order resets the clock."
 msgstr ""
 
-#: includes/automation/class-recipes.php:527
+#: includes/automation/class-recipes.php:574
 msgid "Win-back 1: it has been a while"
 msgstr ""
 
-#: includes/automation/class-recipes.php:528
+#: includes/automation/class-recipes.php:575
 msgid "It has been a while, {{first_name|friend}}"
 msgstr ""
 
-#: includes/automation/class-recipes.php:529
+#: includes/automation/class-recipes.php:576
 msgid "We have added new things since your last order. Come and have a look."
 msgstr ""
 
-#: includes/automation/class-recipes.php:532
+#: includes/automation/class-recipes.php:579
 msgid "Win-back 2: still here"
 msgstr ""
 
-#: includes/automation/class-recipes.php:533
+#: includes/automation/class-recipes.php:580
 msgid "We are still here when you need us"
 msgstr ""
 
-#: includes/automation/class-recipes.php:534
+#: includes/automation/class-recipes.php:581
 msgid "If there is anything we could do better, just reply and tell us."
 msgstr ""
 
-#: includes/automation/class-recipes.php:540
+#: includes/automation/class-recipes.php:587
 msgid "New deal follow-up"
 msgstr ""
 
-#: includes/automation/class-recipes.php:541
+#: includes/automation/class-recipes.php:588
 msgid "Tasks for the owner to follow up on a new deal, and again a week later."
 msgstr ""
 
 #. translators: {{first_name}} and {{last_name}} are merge tags: keep them as they are.
-#: includes/automation/class-recipes.php:556
+#: includes/automation/class-recipes.php:603
 msgid "Follow up with {{first_name}} {{last_name}}"
 msgstr ""
 
 #. translators: {{first_name}} and {{last_name}} are merge tags: keep them as they are.
-#: includes/automation/class-recipes.php:566
+#: includes/automation/class-recipes.php:613
 msgid "Check in again with {{first_name}} {{last_name}}"
 msgstr ""
 
-#: includes/automation/class-recipes.php:577
+#: includes/automation/class-recipes.php:624
 msgid "Deal won onboarding"
 msgstr ""
 
-#: includes/automation/class-recipes.php:578
+#: includes/automation/class-recipes.php:625
 msgid "A welcome email to the new customer and a kick-off task for the owner when a deal is won."
 msgstr ""
 
 #. translators: {{first_name}} and {{last_name}} are merge tags: keep them as they are.
-#: includes/automation/class-recipes.php:594
+#: includes/automation/class-recipes.php:641
 msgid "Book a kick-off call with {{first_name}} {{last_name}}"
 msgstr ""
 
-#: includes/automation/class-recipes.php:605
+#: includes/automation/class-recipes.php:652
 msgid "Onboarding 1: welcome aboard"
 msgstr ""
 
-#: includes/automation/class-recipes.php:606
+#: includes/automation/class-recipes.php:653
 msgid "Welcome aboard, {{first_name|friend}}"
 msgstr ""
 
-#: includes/automation/class-recipes.php:607
+#: includes/automation/class-recipes.php:654
 msgid "Thank you for choosing us. Your contact will be in touch shortly to plan the first steps together."
 msgstr ""
 
-#: includes/automation/class-recipes.php:610
+#: includes/automation/class-recipes.php:657
 msgid "Onboarding 2: how is it going?"
 msgstr ""
 
-#: includes/automation/class-recipes.php:611
+#: includes/automation/class-recipes.php:658
 msgid "How is it going so far?"
 msgstr ""
 
-#: includes/automation/class-recipes.php:612
+#: includes/automation/class-recipes.php:659
 msgid "Two weeks in, we would like to hear how things are going. Reply with any questions."
 msgstr ""
 
-#: includes/automation/class-recipes.php:618
+#: includes/automation/class-recipes.php:665
 msgid "Form sign-up thank-you"
 msgstr ""
 
-#: includes/automation/class-recipes.php:619
+#: includes/automation/class-recipes.php:666
 msgid "A thank-you email after someone submits a form."
 msgstr ""
 
-#: includes/automation/class-recipes.php:633
+#: includes/automation/class-recipes.php:680
 msgid "Form thank-you"
 msgstr ""
 
-#: includes/automation/class-recipes.php:634
+#: includes/automation/class-recipes.php:681
 msgid "Thank you for getting in touch"
 msgstr ""
 
-#: includes/automation/class-recipes.php:635
+#: includes/automation/class-recipes.php:682
 msgid "We have your details and will be in touch soon."
 msgstr ""
 
-#: includes/automation/class-recipes.php:641
+#: includes/automation/class-recipes.php:688
 msgid "Webhook to CRM"
 msgstr ""
 
-#: includes/automation/class-recipes.php:642
+#: includes/automation/class-recipes.php:689
 msgid "Another service sends people to this automation’s address; each one is saved as a contact, tagged and noted, and the owner is told."
 msgstr ""
 
-#: includes/automation/class-recipes.php:649
+#: includes/automation/class-recipes.php:696
 msgid "From webhook"
 msgstr ""
 
-#: includes/automation/class-recipes.php:653
+#: includes/automation/class-recipes.php:700
 msgid "Arrived through the webhook automation."
 msgstr ""
 
 #. translators: {{first_name}} and {{last_name}} are merge tags: keep them as they are.
-#: includes/automation/class-recipes.php:659
+#: includes/automation/class-recipes.php:706
 msgid "New contact from a webhook: {{first_name}} {{last_name}}"
 msgstr ""
 
-#: includes/automation/class-recipes.php:660
+#: includes/automation/class-recipes.php:707
 msgid "A contact arrived through the webhook automation."
 msgstr ""
 
@@ -1144,31 +1144,31 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/automation/class-runs.php:607
-#: build/automations.f01fd748.js:24
+#: build/automations.cadc8f90.js:24
 msgctxt "automation run status"
 msgid "Running"
 msgstr ""
 
 #: includes/automation/class-runs.php:608
-#: build/automations.f01fd748.js:24
+#: build/automations.cadc8f90.js:24
 msgctxt "automation run status"
 msgid "Waiting"
 msgstr ""
 
 #: includes/automation/class-runs.php:609
-#: build/automations.f01fd748.js:24
+#: build/automations.cadc8f90.js:24
 msgctxt "automation run status"
 msgid "Finished"
 msgstr ""
 
 #: includes/automation/class-runs.php:610
-#: build/automations.f01fd748.js:24
+#: build/automations.cadc8f90.js:24
 msgctxt "automation run status"
 msgid "Stopped"
 msgstr ""
 
 #: includes/automation/class-runs.php:611
-#: build/automations.f01fd748.js:24
+#: build/automations.cadc8f90.js:24
 msgctxt "automation run status"
 msgid "Failed"
 msgstr ""
@@ -1319,8 +1319,8 @@ msgstr ""
 #: includes/rest/class-rest-reports.php:296
 #: build/app.js:7
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/companies.3117ec87.js:1
 #: build/companies.3117ec87.js:2
 #: build/companies.3117ec87.js:31
@@ -1364,9 +1364,9 @@ msgstr ""
 #: includes/export/class-exporter.php:164
 #: includes/privacy/class-privacy.php:142
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:9
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:9
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:7
 #: build/contacts.ee712a83.js:10
@@ -1409,7 +1409,7 @@ msgstr ""
 #: includes/automation/class-steps.php:123
 #: includes/automation/class-steps.php:136
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/deals.5dd9d5d5.js:2
 #: build/email.71049d55.js:11
@@ -1435,7 +1435,7 @@ msgstr ""
 
 #: includes/automation/class-steps.php:143
 #: includes/automation/class-triggers.php:117
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Field"
@@ -1461,7 +1461,7 @@ msgstr ""
 #: includes/privacy/class-privacy.php:220
 #: includes/rest/class-rest-imports.php:227
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/contacts.ee712a83.js:4
 #: build/contacts.ee712a83.js:109
@@ -1522,8 +1522,8 @@ msgstr ""
 #: includes/privacy/class-privacy.php:188
 #: includes/rest/class-rest-reports.php:223
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:44
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:7
 #: build/contacts.ee712a83.js:15
@@ -1566,7 +1566,7 @@ msgstr ""
 #: includes/automation/class-steps.php:213
 #: build/app.js:1
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/deal.63cfc06e.js:96
 #: build/deals.5dd9d5d5.js:2
@@ -1614,7 +1614,7 @@ msgid "Send to"
 msgstr ""
 
 #: includes/automation/class-steps.php:252
-#: build/automations.f01fd748.js:24
+#: build/automations.cadc8f90.js:24
 msgid "The contact’s owner"
 msgstr ""
 
@@ -1676,8 +1676,8 @@ msgstr ""
 #: includes/rest/class-rest-reports.php:284
 #: includes/rest/class-rest-reports.php:314
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:11
@@ -1828,8 +1828,8 @@ msgstr ""
 #: includes/automation/class-steps.php:482
 #: includes/automation/class-triggers.php:637
 #: includes/privacy/class-privacy.php:626
-#: includes/scoring/class-templates.php:298
-#: build/automations.f01fd748.js:14
+#: includes/scoring/class-templates.php:340
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -1859,10 +1859,10 @@ msgid "Wait here until it happens"
 msgstr ""
 
 #: includes/automation/class-steps.php:628
-#: includes/scoring/class-templates.php:291
+#: includes/scoring/class-templates.php:333
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:9
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:9
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:4
@@ -1900,7 +1900,7 @@ msgstr ""
 #: includes/core/class-lifecycle.php:88
 #: includes/db/class-repo-deals.php:55
 #: includes/db/class-reports.php:849
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:5
 #: build/deal.63cfc06e.js:1
@@ -1943,7 +1943,7 @@ msgid "Open the contact"
 msgstr ""
 
 #: includes/automation/class-transfer.php:102
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "This file is not a Stedica CRM automation."
 msgstr ""
 
@@ -2016,7 +2016,7 @@ msgstr ""
 #: includes/export/class-exporter.php:165
 #: includes/portal/class-portal-sections.php:232
 #: includes/privacy/class-privacy.php:146
-#: build/automations.f01fd748.js:7
+#: build/automations.cadc8f90.js:7
 #: build/contacts.ee712a83.js:8
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:5
@@ -2114,7 +2114,7 @@ msgid "Title contains"
 msgstr ""
 
 #: includes/automation/class-triggers.php:229
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -2356,7 +2356,7 @@ msgid "A known visitor views pages in a page group a number of times. Needs webs
 msgstr ""
 
 #: includes/automation/class-triggers.php:439
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -2488,7 +2488,7 @@ msgid "A paid order includes one of the chosen products or categories."
 msgstr ""
 
 #: includes/automation/class-triggers.php:642
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -2524,7 +2524,7 @@ msgid "Choose what to wait for."
 msgstr ""
 
 #: includes/automation/class-triggers.php:1337
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -2535,7 +2535,7 @@ msgid "Email marketing"
 msgstr ""
 
 #: includes/automation/class-triggers.php:1338
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -2546,7 +2546,7 @@ msgid "Text messages"
 msgstr ""
 
 #: includes/automation/class-triggers.php:1339
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -2557,7 +2557,7 @@ msgid "Profiling and scoring"
 msgstr ""
 
 #: includes/automation/class-triggers.php:1340
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -2568,7 +2568,7 @@ msgid "Data enrichment"
 msgstr ""
 
 #: includes/automation/class-triggers.php:1341
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -2599,7 +2599,7 @@ msgstr ""
 
 #: includes/automation/class-triggers.php:1417
 #: build/app.js:7
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:4
@@ -2634,8 +2634,8 @@ msgstr ""
 
 #: includes/automation/class-triggers.php:1421
 #: build/app.js:7
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/manual.3c86100c.js:1
@@ -2656,7 +2656,7 @@ msgid "Memberships"
 msgstr ""
 
 #: includes/automation/class-triggers.php:1424
-#: includes/scoring/class-templates.php:299
+#: includes/scoring/class-templates.php:341
 #: build/settings.a34c5876.js:16
 msgid "Courses"
 msgstr ""
@@ -2787,9 +2787,9 @@ msgid "Close"
 msgstr ""
 
 #: includes/capture/class-form-block.php:172
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:30
-#: build/automations.f01fd748.js:31
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:30
+#: build/automations.cadc8f90.js:31
 #: build/contacts.ee712a83.js:4
 msgid "Choose…"
 msgstr ""
@@ -2805,9 +2805,9 @@ msgstr ""
 #: includes/capture/providers/class-stedica-surveys.php:129
 #: build/app.js:1
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:13
-#: build/automations.f01fd748.js:41
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:13
+#: build/automations.cadc8f90.js:41
+#: build/automations.cadc8f90.js:44
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:14
 #: build/contacts.ee712a83.js:122
@@ -2823,7 +2823,7 @@ msgid "Name"
 msgstr ""
 
 #: includes/capture/providers/class-stedica-surveys.php:153
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:122
 #: build/email.71049d55.js:11
@@ -3291,7 +3291,7 @@ msgstr ""
 
 #: includes/db/class-repo-automations.php:431
 #: includes/rest/class-rest-reports.php:317
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -3845,8 +3845,8 @@ msgstr ""
 #: includes/db/class-reports.php:889
 #: includes/rest/class-rest-reports.php:259
 #: includes/rest/class-rest-reports.php:282
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:122
 #: build/contacts.ee712a83.js:123
@@ -4121,7 +4121,7 @@ msgstr ""
 #: includes/rest/class-rest-reports.php:319
 #: includes/rest/class-rest-reports.php:343
 #: includes/rest/class-rest-reports.php:378
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/deal.63cfc06e.js:96
 #: build/document.86e4f688.js:1
@@ -4648,8 +4648,8 @@ msgstr ""
 #: includes/export/class-exporter.php:161
 #: includes/privacy/class-privacy.php:134
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:4
@@ -5206,8 +5206,8 @@ msgstr ""
 
 #: includes/export/class-exporter.php:163
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:9
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:9
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:1
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:4
@@ -5236,7 +5236,7 @@ msgstr ""
 
 #: includes/export/class-exporter.php:166
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:15
 #: build/contacts.ee712a83.js:109
@@ -5250,7 +5250,7 @@ msgstr ""
 
 #: includes/export/class-exporter.php:167
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:123
@@ -5264,7 +5264,7 @@ msgstr ""
 
 #: includes/export/class-exporter.php:234
 #: includes/privacy/class-privacy.php:155
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -5273,7 +5273,7 @@ msgstr ""
 
 #: includes/export/class-exporter.php:234
 #: includes/privacy/class-privacy.php:155
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -5365,7 +5365,7 @@ msgstr ""
 
 #: includes/import/class-migration.php:125
 #: includes/import/class-migration.php:164
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -6099,7 +6099,7 @@ msgid "CRM lead score"
 msgstr ""
 
 #: includes/privacy/class-privacy.php:360
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:11
@@ -6211,7 +6211,7 @@ msgid "Clicked"
 msgstr ""
 
 #: includes/privacy/class-privacy.php:568
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/email.71049d55.js:14
@@ -6220,7 +6220,7 @@ msgid "Unsubscribed"
 msgstr ""
 
 #: includes/privacy/class-privacy.php:569
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -6232,7 +6232,7 @@ msgid "Temporary failure"
 msgstr ""
 
 #: includes/privacy/class-privacy.php:571
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -6245,7 +6245,7 @@ msgstr ""
 
 #: includes/privacy/class-privacy.php:594
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/email.71049d55.js:14
@@ -6363,7 +6363,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/quality/class-quality.php:101
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6372,7 +6372,7 @@ msgid "Email is not valid"
 msgstr ""
 
 #: includes/quality/class-quality.php:102
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6381,7 +6381,7 @@ msgid "Email domain takes no mail"
 msgstr ""
 
 #: includes/quality/class-quality.php:103
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6390,7 +6390,7 @@ msgid "Throwaway email"
 msgstr ""
 
 #: includes/quality/class-quality.php:104
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6399,7 +6399,7 @@ msgid "Shared mailbox"
 msgstr ""
 
 #: includes/quality/class-quality.php:105
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6408,7 +6408,7 @@ msgid "No name"
 msgstr ""
 
 #: includes/quality/class-quality.php:106
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6417,7 +6417,7 @@ msgid "Name in all capitals or lower case"
 msgstr ""
 
 #: includes/quality/class-quality.php:107
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6426,7 +6426,7 @@ msgid "Phone is not a number"
 msgstr ""
 
 #: includes/quality/class-quality.php:108
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -6684,7 +6684,7 @@ msgid "Choose a CSV file to upload."
 msgstr ""
 
 #: includes/rest/class-rest-imports.php:219
-#: build/automations.f01fd748.js:6
+#: build/automations.cadc8f90.js:6
 #: build/contacts.ee712a83.js:7
 #: build/email.71049d55.js:4
 #: build/import.be1fb652.js:3
@@ -6727,7 +6727,7 @@ msgstr ""
 
 #: includes/rest/class-rest-portal.php:254
 #: includes/rest/class-rest-portal.php:261
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:70
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:83
@@ -6778,7 +6778,7 @@ msgid "Data quality report"
 msgstr ""
 
 #: includes/rest/class-rest-quality.php:156
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -6787,7 +6787,7 @@ msgid "Issue"
 msgstr ""
 
 #: includes/rest/class-rest-quality.php:165
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -6796,7 +6796,7 @@ msgid "With an issue"
 msgstr ""
 
 #: includes/rest/class-rest-quality.php:166
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -6846,7 +6846,7 @@ msgid "Choose a period of ten years or less."
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:221
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6855,7 +6855,7 @@ msgid "Calls"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:222
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6864,7 +6864,7 @@ msgid "Meetings"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:224
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6873,7 +6873,7 @@ msgid "Emails"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:225
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6886,7 +6886,7 @@ msgid "Activity report"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:232
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6897,7 +6897,7 @@ msgstr ""
 #: includes/rest/class-rest-reports.php:239
 #: includes/rest/class-rest-reports.php:289
 #: includes/rest/class-rest-reports.php:338
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6908,7 +6908,7 @@ msgstr ""
 #: includes/rest/class-rest-reports.php:239
 #: includes/rest/class-rest-reports.php:289
 #: includes/rest/class-rest-reports.php:338
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/document.86e4f688.js:1
 #: build/email.71049d55.js:14
@@ -6918,7 +6918,7 @@ msgid "To"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:253
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6927,7 +6927,7 @@ msgid "New contacts"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:253
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6936,7 +6936,7 @@ msgid "Won deals"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:253
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -6950,8 +6950,8 @@ msgstr ""
 
 #: includes/rest/class-rest-reports.php:260
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/blocks.js:3
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
@@ -6966,8 +6966,8 @@ msgid "Form"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:283
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:11
@@ -6988,7 +6988,7 @@ msgid "Kind"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:298
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7022,7 +7022,7 @@ msgstr ""
 
 #: includes/rest/class-rest-reports.php:352
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7033,7 +7033,7 @@ msgid "Currency"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:367
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7042,7 +7042,7 @@ msgid "Revenue"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:367
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:122
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
@@ -7053,7 +7053,7 @@ msgid "Orders"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:367
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/manual.3c86100c.js:1
@@ -7068,8 +7068,8 @@ msgid "Store report"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:373
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:11
@@ -7080,7 +7080,7 @@ msgid "RFM segment"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:380
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7089,7 +7089,7 @@ msgid "Saved segment"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:414
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7103,7 +7103,7 @@ msgid "Quoted"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:416
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7112,7 +7112,7 @@ msgid "Quotes accepted"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:417
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7125,7 +7125,7 @@ msgid "Quotes declined"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:419
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7134,7 +7134,7 @@ msgid "Invoices issued"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:420
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7143,7 +7143,7 @@ msgid "Invoiced"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:421
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7152,7 +7152,7 @@ msgid "Collected"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:432
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7162,7 +7162,7 @@ msgid "Sent"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:433
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7172,7 +7172,7 @@ msgid "Delivered"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:434
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7182,7 +7182,7 @@ msgid "Opened"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:435
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7192,7 +7192,7 @@ msgid "Clicked"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:436
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7202,7 +7202,7 @@ msgid "Unsubscribed"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:437
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7212,7 +7212,7 @@ msgid "Bounced"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:438
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7222,7 +7222,7 @@ msgid "Complained"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:449
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7232,7 +7232,7 @@ msgid "Started"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:450
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7242,7 +7242,7 @@ msgid "Finished"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:451
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7252,7 +7252,7 @@ msgid "Stopped"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:452
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7262,7 +7262,7 @@ msgid "Failed"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:463
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7272,7 +7272,7 @@ msgid "Champions"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:464
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7282,7 +7282,7 @@ msgid "Loyal customers"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:465
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7292,7 +7292,7 @@ msgid "Potential loyalists"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:466
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7302,7 +7302,7 @@ msgid "New customers"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:467
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7312,7 +7312,7 @@ msgid "Promising"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:468
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7322,7 +7322,7 @@ msgid "Need attention"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:469
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7332,7 +7332,7 @@ msgid "About to sleep"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:470
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7342,7 +7342,7 @@ msgid "Can’t lose them"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:471
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7352,7 +7352,7 @@ msgid "At risk"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:472
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -7362,7 +7362,7 @@ msgid "Hibernating"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:473
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/companies.3117ec87.js:1
 #: build/contacts.ee712a83.js:1
 #: build/contacts.ee712a83.js:4
@@ -7379,7 +7379,7 @@ msgid "Lost"
 msgstr ""
 
 #: includes/rest/class-rest-reports.php:474
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -7686,91 +7686,91 @@ msgstr ""
 msgid "Engaged supporter"
 msgstr ""
 
-#: includes/scoring/class-templates.php:234
+#: includes/scoring/class-templates.php:276
 msgid "That template does not exist."
 msgstr ""
 
-#: includes/scoring/class-templates.php:289
+#: includes/scoring/class-templates.php:331
 msgid "Pricing"
 msgstr ""
 
-#: includes/scoring/class-templates.php:290
+#: includes/scoring/class-templates.php:332
 msgid "Demo"
 msgstr ""
 
-#: includes/scoring/class-templates.php:292
+#: includes/scoring/class-templates.php:334
 msgid "Careers"
 msgstr ""
 
-#: includes/scoring/class-templates.php:293
+#: includes/scoring/class-templates.php:335
 msgid "Documentation"
 msgstr ""
 
-#: includes/scoring/class-templates.php:294
+#: includes/scoring/class-templates.php:336
 msgid "Case studies"
 msgstr ""
 
-#: includes/scoring/class-templates.php:295
+#: includes/scoring/class-templates.php:337
 msgid "Services"
 msgstr ""
 
-#: includes/scoring/class-templates.php:296
+#: includes/scoring/class-templates.php:338
 msgid "Portfolio"
 msgstr ""
 
-#: includes/scoring/class-templates.php:297
+#: includes/scoring/class-templates.php:339
 msgid "Blog"
 msgstr ""
 
-#: includes/scoring/class-templates.php:300
+#: includes/scoring/class-templates.php:342
 msgid "Donate"
 msgstr ""
 
-#: includes/scoring/class-templates.php:301
+#: includes/scoring/class-templates.php:343
 msgid "Events"
 msgstr ""
 
-#: includes/scoring/class-templates.php:338
+#: includes/scoring/class-templates.php:380
 msgid "Decision-maker job title"
 msgstr ""
 
-#: includes/scoring/class-templates.php:339
+#: includes/scoring/class-templates.php:381
 msgid "Student or intern"
 msgstr ""
 
-#: includes/scoring/class-templates.php:340
+#: includes/scoring/class-templates.php:382
 msgid "Business email address"
 msgstr ""
 
-#: includes/scoring/class-templates.php:341
+#: includes/scoring/class-templates.php:383
 msgid "Free email address"
 msgstr ""
 
-#: includes/scoring/class-templates.php:342
-#: build/automations.f01fd748.js:14
+#: includes/scoring/class-templates.php:384
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Shared mailbox (info@, sales@)"
 msgstr ""
 
-#: includes/scoring/class-templates.php:343
+#: includes/scoring/class-templates.php:385
 msgid "Disposable email address"
 msgstr ""
 
-#: includes/scoring/class-templates.php:345
+#: includes/scoring/class-templates.php:387
 msgid "Has a company"
 msgstr ""
 
-#: includes/scoring/class-templates.php:355
+#: includes/scoring/class-templates.php:397
 msgid "Has a phone number"
 msgstr ""
 
-#: includes/scoring/class-templates.php:365
+#: includes/scoring/class-templates.php:407
 msgid "Has an email address"
 msgstr ""
 
-#: includes/scoring/class-templates.php:375
+#: includes/scoring/class-templates.php:417
 msgid "Agreed to email marketing"
 msgstr ""
 
@@ -7974,7 +7974,7 @@ msgid "Do not track my visits"
 msgstr ""
 
 #: build/app.js:1
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 #: build/settings.a34c5876.js:11
 msgid "Copied."
@@ -8004,7 +8004,7 @@ msgid "Grade: fit letter and engagement level"
 msgstr ""
 
 #: build/app.js:2
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -8323,7 +8323,7 @@ msgid "The quotes and invoices you send, and the payments you collect."
 msgstr ""
 
 #: build/app.js:7
-#: build/automations.f01fd748.js:6
+#: build/automations.cadc8f90.js:6
 #: build/contacts.ee712a83.js:7
 #: build/email.71049d55.js:4
 #: build/import.be1fb652.js:3
@@ -8340,7 +8340,7 @@ msgid "The businesses your contacts work for."
 msgstr ""
 
 #: build/app.js:7
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:123
@@ -8361,9 +8361,9 @@ msgid "Campaigns and templates for your lists and segments."
 msgstr ""
 
 #: build/app.js:7
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:14
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:14
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:4
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
@@ -8453,8 +8453,8 @@ msgid "Tag"
 msgstr ""
 
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:7
 #: build/contacts.ee712a83.js:109
@@ -8476,7 +8476,7 @@ msgid "Product"
 msgstr ""
 
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/email.71049d55.js:14
@@ -8485,7 +8485,7 @@ msgid "Do-not-email list"
 msgstr ""
 
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
@@ -8541,7 +8541,7 @@ msgid "Turned back on"
 msgstr ""
 
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
@@ -8604,7 +8604,7 @@ msgid "Fields"
 msgstr ""
 
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -8673,7 +8673,7 @@ msgid "Priority"
 msgstr ""
 
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8696,7 +8696,7 @@ msgid "Label"
 msgstr ""
 
 #: build/audit.71238eff.js:1
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -8857,7 +8857,7 @@ msgstr ""
 msgid "Nothing has happened yet."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8866,7 +8866,7 @@ msgstr ""
 msgid "Bought recently and buy often."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8875,7 +8875,7 @@ msgstr ""
 msgid "Buy often, though not in the last few weeks."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8884,7 +8884,7 @@ msgstr ""
 msgid "Recent customers with a few orders."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8893,7 +8893,7 @@ msgstr ""
 msgid "A first order, very recently."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8902,7 +8902,7 @@ msgstr ""
 msgid "A first order, fairly recently."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8911,7 +8911,7 @@ msgstr ""
 msgid "Average on recency and frequency."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8920,7 +8920,7 @@ msgstr ""
 msgid "Below average, and slipping away."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8929,7 +8929,7 @@ msgstr ""
 msgid "Bought very often, but long ago."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8938,7 +8938,7 @@ msgstr ""
 msgid "Bought often, but not for a while."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8947,7 +8947,7 @@ msgstr ""
 msgid "A few orders, long ago."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8956,7 +8956,7 @@ msgstr ""
 msgid "One order, long ago."
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8965,7 +8965,7 @@ msgstr ""
 msgid "Pending payment"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8974,7 +8974,7 @@ msgstr ""
 msgid "Processing"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -8983,8 +8983,8 @@ msgstr ""
 msgid "On hold"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:1
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:1
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:1
@@ -8996,7 +8996,7 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -9005,8 +9005,8 @@ msgstr ""
 msgid "Refunded"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:1
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:1
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:1
@@ -9018,7 +9018,7 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -9027,7 +9027,7 @@ msgstr ""
 msgid "In the trash"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -9036,7 +9036,7 @@ msgstr ""
 msgid "Shopping"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -9046,7 +9046,7 @@ msgstr ""
 msgid "Abandoned"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -9056,7 +9056,7 @@ msgstr ""
 msgid "Recovered"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -9065,7 +9065,7 @@ msgstr ""
 msgid "Bought"
 msgstr ""
 
-#: build/automations.f01fd748.js:1
+#: build/automations.cadc8f90.js:1
 #: build/contacts.ee712a83.js:1
 #: build/email.71049d55.js:1
 #: build/reports.e10fb7f6.js:1
@@ -9076,67 +9076,67 @@ msgid "%1$s and %2$d more"
 msgstr ""
 
 #. translators: %d: contact id.
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:4
 #, js-format
 msgid "Contact #%d"
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "2 hours ago".
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:4
 #, js-format
 msgctxt "how long ago"
 msgid "Started %s"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:4
 msgid "Take out"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:4
 msgid "What did the automation do?"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:42
 #: build/contacts.ee712a83.js:4
 msgid "Take this contact out of the automation? Its emails that have not gone yet will not go."
 msgstr ""
 
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:42
 #: build/contacts.ee712a83.js:4
 msgid "Taken out."
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:4
 msgid "Not in any automation yet."
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:4
 #: build/contacts.ee712a83.js:121
 msgid "Add to an automation"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:42
 #: build/contacts.ee712a83.js:4
 msgid "Added. The first step runs within a few minutes."
 msgstr ""
 
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:42
 #: build/contacts.ee712a83.js:4
 msgid "Not added: the contact is already in it, or has been through it and may not start again."
 msgstr ""
 
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:42
 #: build/contacts.ee712a83.js:4
 #: build/deal.63cfc06e.js:96
 #: build/email.71049d55.js:14
@@ -9144,7 +9144,7 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:5
 #: build/email.71049d55.js:2
 #: build/import.be1fb652.js:1
@@ -9154,7 +9154,7 @@ msgstr ""
 msgid "On this site"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:5
 #: build/email.71049d55.js:2
 #: build/import.be1fb652.js:1
@@ -9164,7 +9164,7 @@ msgstr ""
 msgid "Email services and CRMs online"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:5
 #: build/email.71049d55.js:2
 #: build/import.be1fb652.js:1
@@ -9175,7 +9175,7 @@ msgstr ""
 msgid "Move from another system"
 msgstr ""
 
-#: build/automations.f01fd748.js:4
+#: build/automations.cadc8f90.js:4
 #: build/contacts.ee712a83.js:5
 #: build/email.71049d55.js:2
 #: build/import.be1fb652.js:1
@@ -9187,8 +9187,8 @@ msgstr ""
 
 #. translators: %s: where the contacts come from, such as FluentCRM.
 #. translators: %s: where the contacts come from, such as HubSpot.
-#: build/automations.f01fd748.js:4
-#: build/automations.f01fd748.js:5
+#: build/automations.cadc8f90.js:4
+#: build/automations.cadc8f90.js:5
 #: build/contacts.ee712a83.js:5
 #: build/contacts.ee712a83.js:6
 #: build/email.71049d55.js:2
@@ -9206,7 +9206,7 @@ msgid "Import from %s"
 msgstr ""
 
 #. translators: %s: names of CRM and email plugins, separated by commas.
-#: build/automations.f01fd748.js:5
+#: build/automations.cadc8f90.js:5
 #: build/contacts.ee712a83.js:6
 #: build/email.71049d55.js:3
 #: build/import.be1fb652.js:2
@@ -9219,8 +9219,8 @@ msgstr ""
 
 #. translators: 1: an option, such as a role, 2: how many contacts it has.
 #. translators: 1: email name, 2: what kind of email it is (campaign, automation, cart recovery).
-#: build/automations.f01fd748.js:6
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:6
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:7
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:4
@@ -9235,7 +9235,7 @@ msgstr ""
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: build/automations.f01fd748.js:6
+#: build/automations.cadc8f90.js:6
 #: build/contacts.ee712a83.js:7
 #: build/email.71049d55.js:4
 #: build/import.be1fb652.js:3
@@ -9245,7 +9245,7 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: build/automations.f01fd748.js:6
+#: build/automations.cadc8f90.js:6
 #: build/contacts.ee712a83.js:7
 #: build/email.71049d55.js:4
 #: build/import.be1fb652.js:3
@@ -9255,7 +9255,7 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: build/automations.f01fd748.js:6
+#: build/automations.cadc8f90.js:6
 #: build/contacts.ee712a83.js:7
 #: build/email.71049d55.js:4
 #: build/import.be1fb652.js:3
@@ -9266,7 +9266,7 @@ msgstr ""
 msgid "Nobody"
 msgstr ""
 
-#: build/automations.f01fd748.js:6
+#: build/automations.cadc8f90.js:6
 #: build/contacts.ee712a83.js:7
 #: build/email.71049d55.js:4
 #: build/import.be1fb652.js:3
@@ -9277,7 +9277,7 @@ msgid "Create a new field"
 msgstr ""
 
 #. translators: 1: where the contacts come from, such as FluentCRM, 2: number of contacts.
-#: build/automations.f01fd748.js:7
+#: build/automations.cadc8f90.js:7
 #: build/contacts.ee712a83.js:8
 #: build/email.71049d55.js:5
 #: build/import.be1fb652.js:4
@@ -9290,7 +9290,7 @@ msgid_plural "%1$s: %2$s contacts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:7
+#: build/automations.cadc8f90.js:7
 #: build/contacts.ee712a83.js:8
 #: build/email.71049d55.js:5
 #: build/import.be1fb652.js:4
@@ -9301,7 +9301,7 @@ msgid "Lists are matched by name and created when new. Members join them only if
 msgstr ""
 
 #. translators: 1: list name, 2: number of members.
-#: build/automations.f01fd748.js:8
+#: build/automations.cadc8f90.js:8
 #: build/contacts.ee712a83.js:9
 #: build/email.71049d55.js:6
 #: build/import.be1fb652.js:5
@@ -9314,7 +9314,7 @@ msgid_plural "%1$s: %2$s members"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:8
+#: build/automations.cadc8f90.js:8
 #: build/contacts.ee712a83.js:9
 #: build/email.71049d55.js:6
 #: build/import.be1fb652.js:5
@@ -9324,7 +9324,7 @@ msgstr[1] ""
 msgid "What comes over"
 msgstr ""
 
-#: build/automations.f01fd748.js:8
+#: build/automations.cadc8f90.js:8
 #: build/contacts.ee712a83.js:9
 #: build/email.71049d55.js:6
 #: build/import.be1fb652.js:5
@@ -9335,7 +9335,7 @@ msgid "Choose where each value goes. A new field is created only when you start 
 msgstr ""
 
 #. translators: %s: column name.
-#: build/automations.f01fd748.js:8
+#: build/automations.cadc8f90.js:8
 #: build/contacts.ee712a83.js:9
 #: build/email.71049d55.js:6
 #: build/import.be1fb652.js:5
@@ -9348,7 +9348,7 @@ msgid "Field for %s"
 msgstr ""
 
 #. translators: %d: number of fields.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9361,7 +9361,7 @@ msgid_plural "%d new contact fields will be created when the import starts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9371,7 +9371,7 @@ msgstr[1] ""
 msgid "When an email address is already in the CRM"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9381,7 +9381,7 @@ msgstr ""
 msgid "Either way, unsubscribes, bounces and complaints are recorded."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9391,7 +9391,7 @@ msgstr ""
 msgid "Update the existing contact (values the source lacks are never erased)"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9401,7 +9401,7 @@ msgstr ""
 msgid "Leave the existing contact as it is"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9411,7 +9411,7 @@ msgstr ""
 msgid "Tag every imported contact with"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/forms.4de3c4fe.js:3
@@ -9422,7 +9422,7 @@ msgstr ""
 msgid "Stage for new contacts"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9432,7 +9432,7 @@ msgstr ""
 msgid "Used when the source has no stage for a contact."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9442,7 +9442,7 @@ msgstr ""
 msgid "Default stage"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9452,7 +9452,7 @@ msgstr ""
 msgid "Also add subscribed people to"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/forms.4de3c4fe.js:3
@@ -9463,7 +9463,7 @@ msgstr ""
 msgid "No list"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:7
@@ -9474,7 +9474,7 @@ msgstr ""
 msgid "These people agreed to receive messages from me, and I can show when and how."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9484,9 +9484,9 @@ msgstr ""
 msgid "Without this, nobody is added to a list. Unsubscribes, bounces and complaints come over either way, and nobody who said no is subscribed again."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
-#: build/automations.f01fd748.js:10
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:9
+#: build/automations.cadc8f90.js:10
+#: build/automations.cadc8f90.js:13
 #: build/companies.3117ec87.js:1
 #: build/companies.3117ec87.js:2
 #: build/companies.3117ec87.js:96
@@ -9528,7 +9528,7 @@ msgid "Cancel"
 msgstr ""
 
 #. translators: %s: number of list memberships.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9542,7 +9542,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of list memberships.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9556,7 +9556,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of list memberships.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9570,7 +9570,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of unsubscribes.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9584,7 +9584,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of people.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9598,7 +9598,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of email addresses.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9612,7 +9612,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of notes.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9626,7 +9626,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of contacts.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9640,7 +9640,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of records.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9654,7 +9654,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of values.
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
@@ -9667,7 +9667,7 @@ msgid_plural "%s values did not fit their fields and were left out."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:10
 #: build/deals.5dd9d5d5.js:2
@@ -9683,7 +9683,7 @@ msgstr[1] ""
 msgid "Type at least two letters of a name or email."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9691,7 +9691,7 @@ msgstr ""
 msgid "The email address is not written as an address."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9699,7 +9699,7 @@ msgstr ""
 msgid "The email’s domain has no mail server, so mail to it cannot arrive."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9707,7 +9707,7 @@ msgstr ""
 msgid "The address is from a throwaway mail service and will likely stop working."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9715,7 +9715,7 @@ msgstr ""
 msgid "The address belongs to a role, such as info@ or sales@, rather than a person."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9723,7 +9723,7 @@ msgstr ""
 msgid "The contact has no first or last name."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9731,7 +9731,7 @@ msgstr ""
 msgid "The name is written all in capitals or all in lower case, which looks wrong in emails."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9739,7 +9739,7 @@ msgstr ""
 msgid "The phone needs 7 to 15 digits, with only spaces, dots, dashes or brackets between them."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9747,7 +9747,7 @@ msgstr ""
 msgid "There is no usable email or phone."
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9755,7 +9755,7 @@ msgstr ""
 msgid "Same name"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9763,7 +9763,7 @@ msgstr ""
 msgid "Same phone"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9771,7 +9771,7 @@ msgstr ""
 msgid "Merge these contacts"
 msgstr ""
 
-#: build/automations.f01fd748.js:9
+#: build/automations.cadc8f90.js:9
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/reports.e10fb7f6.js:7
@@ -9780,7 +9780,7 @@ msgid "Keep"
 msgstr ""
 
 #. translators: 1: kept contact's name (or email, when both share a name), 2: merged contact's.
-#: build/automations.f01fd748.js:10
+#: build/automations.cadc8f90.js:10
 #: build/contacts.ee712a83.js:11
 #: build/email.71049d55.js:8
 #: build/reports.e10fb7f6.js:8
@@ -9789,7 +9789,7 @@ msgstr ""
 msgid "%1$s keeps every value it already has. Empty values, tags, lists, history and tasks come over from %2$s, which is then deleted."
 msgstr ""
 
-#: build/automations.f01fd748.js:10
+#: build/automations.cadc8f90.js:10
 #: build/contacts.ee712a83.js:11
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:8
@@ -9798,7 +9798,7 @@ msgstr ""
 msgid "Contacts merged."
 msgstr ""
 
-#: build/automations.f01fd748.js:10
+#: build/automations.cadc8f90.js:10
 #: build/contacts.ee712a83.js:11
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:8
@@ -9808,7 +9808,7 @@ msgid "Merge"
 msgstr ""
 
 #. translators: %s: how long ago, such as "3 days ago".
-#: build/automations.f01fd748.js:11
+#: build/automations.cadc8f90.js:11
 #: build/contacts.ee712a83.js:12
 #: build/email.71049d55.js:9
 #: build/reports.e10fb7f6.js:9
@@ -9817,7 +9817,7 @@ msgstr ""
 msgid "Added %s"
 msgstr ""
 
-#: build/automations.f01fd748.js:11
+#: build/automations.cadc8f90.js:11
 #: build/contacts.ee712a83.js:12
 #: build/email.71049d55.js:9
 #: build/reports.e10fb7f6.js:9
@@ -9825,7 +9825,7 @@ msgstr ""
 msgid "Marked as different people."
 msgstr ""
 
-#: build/automations.f01fd748.js:11
+#: build/automations.cadc8f90.js:11
 #: build/contacts.ee712a83.js:12
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:9
@@ -9834,7 +9834,7 @@ msgstr ""
 msgid "Back to contacts"
 msgstr ""
 
-#: build/automations.f01fd748.js:11
+#: build/automations.cadc8f90.js:11
 #: build/contacts.ee712a83.js:12
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:9
@@ -9843,7 +9843,7 @@ msgstr ""
 msgid "Possible duplicates"
 msgstr ""
 
-#: build/automations.f01fd748.js:11
+#: build/automations.cadc8f90.js:11
 #: build/contacts.ee712a83.js:12
 #: build/email.71049d55.js:9
 #: build/reports.e10fb7f6.js:9
@@ -9851,7 +9851,7 @@ msgstr ""
 msgid "Contacts with the same name (ignoring accents, capitals and word order) or the same phone number (its last nine digits). Merge them, or mark them as different people so they are not shown again."
 msgstr ""
 
-#: build/automations.f01fd748.js:11
+#: build/automations.cadc8f90.js:11
 #: build/contacts.ee712a83.js:12
 #: build/email.71049d55.js:9
 #: build/reports.e10fb7f6.js:9
@@ -9860,7 +9860,7 @@ msgid "No possible duplicates found."
 msgstr ""
 
 #. translators: %s: number of pairs.
-#: build/automations.f01fd748.js:12
+#: build/automations.cadc8f90.js:12
 #: build/contacts.ee712a83.js:13
 #: build/email.71049d55.js:10
 #: build/reports.e10fb7f6.js:10
@@ -9871,7 +9871,7 @@ msgid_plural "%s pairs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:12
+#: build/automations.cadc8f90.js:12
 #: build/contacts.ee712a83.js:13
 #: build/email.71049d55.js:10
 #: build/reports.e10fb7f6.js:10
@@ -9879,7 +9879,7 @@ msgstr[1] ""
 msgid "Merge…"
 msgstr ""
 
-#: build/automations.f01fd748.js:12
+#: build/automations.cadc8f90.js:12
 #: build/contacts.ee712a83.js:13
 #: build/email.71049d55.js:10
 #: build/reports.e10fb7f6.js:10
@@ -9887,7 +9887,7 @@ msgstr ""
 msgid "Not the same person"
 msgstr ""
 
-#: build/automations.f01fd748.js:12
+#: build/automations.cadc8f90.js:12
 #: build/contacts.ee712a83.js:13
 #: build/email.71049d55.js:10
 #: build/email.71049d55.js:14
@@ -9896,7 +9896,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: build/automations.f01fd748.js:12
+#: build/automations.cadc8f90.js:12
 #: build/contacts.ee712a83.js:13
 #: build/email.71049d55.js:10
 #: build/email.71049d55.js:14
@@ -9905,7 +9905,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: build/automations.f01fd748.js:12
+#: build/automations.cadc8f90.js:12
 #: build/companies.3117ec87.js:2
 #: build/contacts.ee712a83.js:13
 #: build/contacts.ee712a83.js:15
@@ -9919,7 +9919,7 @@ msgid "Open contact"
 msgstr ""
 
 #. translators: 1: other contact's name, 2: why, such as "Same name".
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -9928,7 +9928,7 @@ msgstr ""
 msgid "This may be the same person as %1$s (%2$s)."
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -9936,8 +9936,8 @@ msgstr ""
 msgid "Checked in the background, a few hundred at a time."
 msgstr ""
 
-#: build/automations.f01fd748.js:13
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:13
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
@@ -9947,7 +9947,7 @@ msgstr ""
 msgid "Data quality"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -9955,7 +9955,7 @@ msgstr ""
 msgid "Mail domains are checked through your server’s own DNS. Nothing is sent to the contacts."
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -9963,90 +9963,90 @@ msgstr ""
 msgid "The mail-domain check is off (Settings, Company data)."
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Values"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Choose a field…"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Match"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "All of these"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Any of these"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Comparison"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Remove condition"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Add condition"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Segment actions"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 #: build/settings.a34c5876.js:16
 msgid "Rename"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Change the filter"
 msgstr ""
 
 #. translators: %s: segment name.
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 #, js-format
 msgid "Delete the segment “%s”? The contacts in it stay."
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Segment deleted."
 msgstr ""
 
-#: build/automations.f01fd748.js:13
-#: build/automations.f01fd748.js:41
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:13
+#: build/automations.cadc8f90.js:41
+#: build/automations.cadc8f90.js:44
 #: build/companies.3117ec87.js:96
 #: build/companies.3117ec87.js:97
 #: build/companies.3117ec87.js:99
@@ -10063,20 +10063,20 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Rename segment"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Segment renamed."
 msgstr ""
 
-#: build/automations.f01fd748.js:13
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:13
+#: build/automations.cadc8f90.js:44
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:14
 #: build/contacts.ee712a83.js:109
@@ -10091,33 +10091,33 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/contacts.ee712a83.js:123
 #: build/scoring.077e7e4f.js:11
 msgid "Advanced filter"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Show contacts that match"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "But leave out contacts that match"
 msgstr ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Add a condition to see how many contacts match."
 msgstr ""
 
 #. translators: %d: number of contacts.
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 #, js-format
@@ -10126,52 +10126,52 @@ msgid_plural "%d contacts match."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:13
+#: build/automations.cadc8f90.js:13
 #: build/contacts.ee712a83.js:14
 #: build/scoring.077e7e4f.js:11
 msgid "Segment updated."
 msgstr ""
 
 #. translators: %s: segment name.
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:15
 #: build/scoring.077e7e4f.js:12
 #, js-format
 msgid "Update “%s”"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:15
 #: build/scoring.077e7e4f.js:12
 msgid "Save as a segment named"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:15
 #: build/scoring.077e7e4f.js:12
 msgid "Segment saved."
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:15
 #: build/scoring.077e7e4f.js:12
 msgid "Save segment"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:15
 #: build/scoring.077e7e4f.js:12
 msgid "Clear filter"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:15
 #: build/contacts.ee712a83.js:121
 #: build/scoring.077e7e4f.js:12
 msgid "Apply"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10181,7 +10181,7 @@ msgstr ""
 msgid "Given"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10191,7 +10191,7 @@ msgstr ""
 msgid "Withdrawn"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10201,7 +10201,7 @@ msgstr ""
 msgid "Objected"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10211,7 +10211,7 @@ msgstr ""
 msgid "Added to a list by staff"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10221,7 +10221,7 @@ msgstr ""
 msgid "Recorded by staff"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10231,7 +10231,7 @@ msgstr ""
 msgid "Global Privacy Control signal"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10241,7 +10241,7 @@ msgstr ""
 msgid "Confirmed by email"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10251,7 +10251,7 @@ msgstr ""
 msgid "Unsubscribe link"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/companies.3117ec87.js:96
 #: build/contacts.ee712a83.js:109
 #: build/deal.63cfc06e.js:95
@@ -10261,63 +10261,63 @@ msgstr ""
 msgid "Email preferences page"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "Draft"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "Scheduled"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "Preparing"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "Sending"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "Confirmation"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "One-to-one"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "Test"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/store.9964f541.js:2
 msgid "Queued"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/email.71049d55.js:14
@@ -10325,49 +10325,49 @@ msgstr ""
 msgid "Not sent"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is any of"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is none of"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "in the last N days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "not in the last N days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "before"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "after"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/reports.e10fb7f6.js:11
@@ -10375,14 +10375,14 @@ msgstr ""
 msgid "Activity"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Website and consent"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -10390,350 +10390,350 @@ msgstr ""
 msgid "Custom fields"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "contains"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "does not contain"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is not"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "starts with"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is empty"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is not empty"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is unassigned"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has any of"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has all of"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has none of"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is subscribed to"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is not subscribed to"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "unsubscribed from"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is waiting to confirm"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has an open task"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has an overdue task"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has no open task"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is on an open deal"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is on a won deal"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is on a lost deal"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is on no deal"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "was given for"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "was withdrawn for"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "was objected to for"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "was never recorded for"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Last seen on the website"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "visited in the last 7 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "visited in the last 30 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "visited in the last 90 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "not visited in the last 30 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Searched the site for"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Business"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Free (Gmail, Outlook…)"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Disposable"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has any issue"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has no issue"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Fit score"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Engagement score"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Company name"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Company country"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Company industry"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "on"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "in the next N days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is yes"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is no"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is not set"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has bought any of"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has bought none of"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:122
 #: build/contacts.ee712a83.js:123
@@ -10742,7 +10742,7 @@ msgstr ""
 msgid "Lifetime value"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
@@ -10750,14 +10750,14 @@ msgstr ""
 msgid "Paid orders"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "First order"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:11
@@ -10765,190 +10765,190 @@ msgstr ""
 msgid "Last order"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Recency score (1–5)"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Frequency score (1–5)"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Spend score (1–5)"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "received"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "did not receive"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "opened (estimate)"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "clicked a link in"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "received but did not click"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Email clicks"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "clicked in the last 7 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "clicked in the last 30 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "clicked in the last 90 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "no clicks in the last 90 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is on it for"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is not on it for"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is in it now"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "is not in it now"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has ever entered"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "has finished"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Any reason"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Other reason"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 msgctxt "automation status"
 msgid "On"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 msgid "Only once"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 msgid "A contact who has been through it never starts it again."
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 msgid "Again after finishing"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 msgid "A contact can start it again once they are out of it."
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 msgid "Every time"
 msgstr ""
 
-#: build/automations.f01fd748.js:14
+#: build/automations.cadc8f90.js:14
 msgid "Each time it happens, even while the contact is still in it."
 msgstr ""
 
 #. translators: %s: a capital letter, A for the first path, B for the second.
-#: build/automations.f01fd748.js:16
+#: build/automations.cadc8f90.js:16
 #, js-format
 msgid "Path %s"
 msgstr ""
 
 #. translators: %d: number of minutes.
-#: build/automations.f01fd748.js:18
+#: build/automations.cadc8f90.js:18
 #, js-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -10956,7 +10956,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hours.
-#: build/automations.f01fd748.js:20
+#: build/automations.cadc8f90.js:20
 #, js-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -10964,7 +10964,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of weeks.
-#: build/automations.f01fd748.js:22
+#: build/automations.cadc8f90.js:22
 #, js-format
 msgid "%d week"
 msgid_plural "%d weeks"
@@ -10972,7 +10972,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of days.
-#: build/automations.f01fd748.js:24
+#: build/automations.cadc8f90.js:24
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:26
 #, js-format
@@ -10982,7 +10982,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of conditions.
-#: build/automations.f01fd748.js:25
+#: build/automations.cadc8f90.js:25
 #, js-format
 msgid "%d condition"
 msgid_plural "%d conditions"
@@ -10990,32 +10990,32 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of fields.
-#: build/automations.f01fd748.js:27
+#: build/automations.cadc8f90.js:27
 #, js-format
 msgid "%d field"
 msgid_plural "%d fields"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:27
+#: build/automations.cadc8f90.js:27
 msgid "Matches the conditions"
 msgstr ""
 
 #. translators: 1: what is waited for, 2: an amount of time, e.g. "3 days".
-#: build/automations.f01fd748.js:28
+#: build/automations.cadc8f90.js:28
 #, js-format
 msgid "%1$s, for at most %2$s"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 msgid "Incoming name"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 msgid "Saved in"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 #: build/companies.3117ec87.js:99
 #: build/deal.63cfc06e.js:96
 #: build/document.86e4f688.js:1
@@ -11026,50 +11026,50 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 msgid "Add a field"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 msgid "Any email from this automation"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 msgid "Write this email"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 msgid "New email"
 msgstr ""
 
-#: build/automations.f01fd748.js:30
+#: build/automations.cadc8f90.js:30
 msgid "Save the automation before you write the email."
 msgstr ""
 
 #. translators: 1: number of emails sent, 2: number of contacts who clicked.
-#: build/automations.f01fd748.js:31
+#: build/automations.cadc8f90.js:31
 #, js-format
 msgid "%1$d sent, %2$d clicked."
 msgid_plural "%1$d sent, %2$d clicked."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:31
+#: build/automations.cadc8f90.js:31
 msgid "Any pipeline"
 msgstr ""
 
-#: build/automations.f01fd748.js:31
+#: build/automations.cadc8f90.js:31
 msgid "Add a step here"
 msgstr ""
 
 #. translators: 1: number of contacts who went down Yes, 2: number who went down No.
-#: build/automations.f01fd748.js:33
+#: build/automations.cadc8f90.js:33
 #, js-format
 msgid "%1$d Yes, %2$d No"
 msgstr ""
 
 #. translators: %d: number of contacts.
-#: build/automations.f01fd748.js:35
+#: build/automations.cadc8f90.js:35
 #, js-format
 msgid "%d done"
 msgid_plural "%d done"
@@ -11077,7 +11077,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of contacts.
-#: build/automations.f01fd748.js:37
+#: build/automations.cadc8f90.js:37
 #, js-format
 msgid "%d here now"
 msgid_plural "%d here now"
@@ -11085,7 +11085,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of contacts.
-#: build/automations.f01fd748.js:39
+#: build/automations.cadc8f90.js:39
 #, js-format
 msgid "%d skipped"
 msgid_plural "%d skipped"
@@ -11093,7 +11093,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of contacts.
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 #, js-format
 msgid "%d failed"
 msgid_plural "%d failed"
@@ -11101,19 +11101,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of problems.
-#: build/automations.f01fd748.js:41
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:41
+#: build/automations.cadc8f90.js:44
 #, js-format
 msgid "%d thing to finish"
 msgid_plural "%d things to finish"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 msgid "Step actions"
 msgstr ""
 
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 #: build/forms.4de3c4fe.js:3
 #: build/scoring.077e7e4f.js:21
 #: build/settings.a34c5876.js:7
@@ -11121,7 +11121,7 @@ msgstr ""
 msgid "Move up"
 msgstr ""
 
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 #: build/forms.4de3c4fe.js:3
 #: build/scoring.077e7e4f.js:21
 #: build/settings.a34c5876.js:7
@@ -11129,25 +11129,25 @@ msgstr ""
 msgid "Move down"
 msgstr ""
 
-#: build/automations.f01fd748.js:41
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:41
+#: build/automations.cadc8f90.js:44
 #: build/document.86e4f688.js:1
 #: build/email.71049d55.js:14
 msgid "Duplicate"
 msgstr ""
 
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 msgid "It happened"
 msgstr ""
 
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 msgid "Time ran out"
 msgstr ""
 
 #. translators: %d: number of contacts who went down this path.
 #. translators: %d: number of contacts.
-#: build/automations.f01fd748.js:41
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:41
+#: build/automations.cadc8f90.js:42
 #: build/settings.a34c5876.js:16
 #, js-format
 msgid "%d contact"
@@ -11155,292 +11155,292 @@ msgid_plural "%d contacts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 msgid "Paths"
 msgstr ""
 
-#: build/automations.f01fd748.js:41
+#: build/automations.cadc8f90.js:41
 msgid "Delete path"
 msgstr ""
 
 #. translators: %d: number of steps in the path.
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 #, js-format
 msgid "Delete this path and the %d step in it?"
 msgid_plural "Delete this path and the %d steps in it?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Everyone who does not go down another path. It is always last."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Add a path"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "End"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Add a step"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "If/else and “Wait for something to happen” split the flow in two: the steps below this point move into their first branch."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Post JSON to this address"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Anyone with the address can add contacts, so share it only with the service that posts to it. Each post needs an email; the trigger’s field list says which other values are saved."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Make a new address? The old one stops working at once, so update every service that posts to it."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "New address made."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Make a new address"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "The address to post to appears here once the automation is turned on."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "What starts it"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Trigger"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Pause the automation to choose a different trigger."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "This trigger needs page visit tracking, which is off in Settings."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "This trigger is not available on this site."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Add people from the People tab, or from a contact’s page."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "A contact can go through it"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgctxt "close the step panel"
 msgid "Done"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "This step has nothing to set."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:42
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 msgid "People"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Show"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "In it now"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgctxt "people in an automation"
 msgid "Everyone"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Nobody is in this automation right now."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Nobody here yet."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:42
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 #: build/store.9964f541.js:3
 msgid "Newer"
 msgstr ""
 
 #. translators: 1: page number, 2: number of pages.
-#: build/automations.f01fd748.js:42
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:42
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 #: build/store.9964f541.js:3
 #, js-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:42
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 #: build/store.9964f541.js:3
 msgid "Older"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Totals"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Versions"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Each time a change is saved to an automation that is on, it becomes a new version. People already in it finish the version they started; new people get the latest."
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "No versions yet: the first one is made when the automation is turned on."
 msgstr ""
 
 #. translators: %d: version number.
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 #, js-format
 msgid "Version %d"
 msgstr ""
 
-#: build/automations.f01fd748.js:42
+#: build/automations.cadc8f90.js:42
 msgid "Live"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Back to automations"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "The automation builder could not load. Reload the page to try again."
 msgstr ""
 
 #. translators: %d: number of steps inside the branches.
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #, js-format
 msgid "Delete this step and the %d step in its branches?"
 msgid_plural "Delete this step and the %d steps in its branches?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Delete this step?"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "The abandoned-cart recovery emails are on in Email settings, so people who leave a cart already get those. This automation would email them as well."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Automations are edited on a larger screen. Here you can see the flow, turn it on and pause it."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Flow"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Starts when"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Choose what starts it"
 msgstr ""
 
 #. translators: %s: how often, e.g. "Only once".
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #, js-format
 msgid "Each contact: %s"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Choose a step to change its settings, or use + to add one."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Notes for your team"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Automation name"
 msgstr ""
 
 #. translators: 1: number of contacts who started, 2: number who finished.
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #, js-format
 msgid "%1$d started, %2$d finished"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Saved. New contacts get this version; people already in it finish the one they started."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/document.86e4f688.js:2
 #: build/email.71049d55.js:14
 msgid "Saved."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "The automation is on."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Turn this automation on? From now on, contacts who meet the trigger start it."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Turn back on"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Turn on"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Paused. People in it stay where they are until you turn it back on."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 msgid "Pause"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 msgid "More actions"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Export to a file"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Delete this automation? Everyone in it stops where they are, and its emails and figures go too. This cannot be undone."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/companies.3117ec87.js:97
 #: build/companies.3117ec87.js:99
 #: build/contacts.ee712a83.js:123
@@ -11452,104 +11452,104 @@ msgstr ""
 msgid "Deleted."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Save your changes before you turn it on."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Finish the steps marked in the flow before you turn it on."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Totals and versions"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Welcome and nurture"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Sales follow-up"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Dates"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "New automation"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "From a recipe"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "From scratch"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "From a file"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Create and build"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Choose an automation exported from Stedica CRM, on this site or another. It comes in as a draft with its emails; tags, lists and other things it uses are matched by name, and missing tags and lists are created."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Choose a file…"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "A recipe is a ready-made automation with its emails written. It starts as a draft: check the steps, change the emails to sound like you, then turn it on."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "The recipes could not load. Reload the page to try again."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Start from a recipe"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "Each recipe is a ready-made automation with its emails written. It starts as a draft, so you can check it before turning it on."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 msgid "Filter by status"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "All automations"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "No automations with this status."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "No automations yet. An automation does the follow-up for you: when something happens to a contact, it waits, sends emails, tags, creates tasks and tells your team. Start from a recipe to see how one is built."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 msgid "No trigger yet"
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "2 hours ago".
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/email.71049d55.js:14
 #, js-format
 msgid "Edited %s"
 msgstr ""
 
 #. translators: %d: number of contacts who started the automation.
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #, js-format
 msgid "%d started"
 msgid_plural "%d started"
@@ -11557,14 +11557,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of contacts who finished the automation.
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #, js-format
 msgid "%d finished"
 msgid_plural "%d finished"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11572,7 +11572,7 @@ msgstr[1] ""
 msgid "Last 30 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11580,7 +11580,7 @@ msgstr ""
 msgid "Last 90 days"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11588,7 +11588,7 @@ msgstr ""
 msgid "Last 12 months"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11596,7 +11596,7 @@ msgstr ""
 msgid "This year"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11604,7 +11604,7 @@ msgstr ""
 msgid "Custom dates"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11612,7 +11612,7 @@ msgstr ""
 msgid "Download CSV"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11621,7 +11621,7 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11629,7 +11629,7 @@ msgstr ""
 msgid "Nothing was logged and no task was done in this period."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11637,7 +11637,7 @@ msgstr ""
 msgid "By person"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11645,7 +11645,7 @@ msgstr ""
 msgid "Over time"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11653,7 +11653,7 @@ msgstr ""
 msgid "Calls, meetings, notes and emails count for the person who logged them, on the day they happened; tasks for their owner, on the day they were done."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11661,7 +11661,7 @@ msgstr ""
 msgid "By source"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11669,7 +11669,7 @@ msgstr ""
 msgid "By campaign"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11677,7 +11677,7 @@ msgstr ""
 msgid "By form"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11685,7 +11685,7 @@ msgstr ""
 msgid "No new contacts and no won deals in this period."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11693,7 +11693,7 @@ msgstr ""
 msgid "Each contact counts once, by their first visit with a known source and campaign, and by the first form they sent. Won deals count by their main contact."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11701,7 +11701,7 @@ msgstr ""
 msgid "No email was sent in this period."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11709,7 +11709,7 @@ msgstr ""
 msgid "By email"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11717,7 +11717,7 @@ msgstr ""
 msgid "Campaigns, automation emails and cart reminders count by the day they were sent, with what their recipients did since. Delivered is sent less bounced."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11725,7 +11725,7 @@ msgstr ""
 msgid "Mail apps open some emails on their own."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11733,7 +11733,7 @@ msgstr ""
 msgid "No automation ran in this period."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11741,7 +11741,7 @@ msgstr ""
 msgid "By automation"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11749,7 +11749,7 @@ msgstr ""
 msgid "Started counts the people who entered an automation in the period; finished, stopped and failed count the runs that ended in it."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11757,7 +11757,7 @@ msgstr ""
 msgid "No paid orders in this period."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11765,7 +11765,7 @@ msgstr ""
 msgid "By RFM segment"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11773,7 +11773,7 @@ msgstr ""
 msgid "By saved segment"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11781,7 +11781,7 @@ msgstr ""
 msgid "A customer can be in several saved segments, so these rows do not add up to the total."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11789,7 +11789,7 @@ msgstr ""
 msgid "Segments that filter on fields marked sensitive are shown only to administrators."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11797,7 +11797,7 @@ msgstr ""
 msgid "Paid orders by the day they were placed; revenue is less refunds. Segments are each customer’s segment today."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11805,7 +11805,7 @@ msgstr ""
 msgid "No orders yet. Once your store’s orders reach the CRM, this tab shows revenue, orders and customers by RFM segment and by your saved segments."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11813,7 +11813,7 @@ msgstr ""
 msgid "Turn on the WooCommerce sync on the Store screen."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11821,7 +11821,7 @@ msgstr ""
 msgid "No quotes or invoices yet. Once you send some, this tab shows what you quoted, what was accepted, what you invoiced and what came in."
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11830,7 +11830,7 @@ msgid "Go to Quotes and invoices"
 msgstr ""
 
 #. translators: %s: number of invoices.
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11842,7 +11842,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a total value.
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11851,7 +11851,7 @@ msgstr[1] ""
 msgid "worth %s"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11860,7 +11860,7 @@ msgid "Acceptance rate"
 msgstr ""
 
 #. translators: %s: number of quotes declined.
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11871,7 +11871,7 @@ msgid_plural "%s declined"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11879,7 +11879,7 @@ msgstr[1] ""
 msgid "Outstanding today"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11887,7 +11887,7 @@ msgstr ""
 msgid "Overdue today"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11
@@ -11895,7 +11895,7 @@ msgstr ""
 msgid "Other currencies"
 msgstr ""
 
-#: build/automations.f01fd748.js:44
+#: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
 #: build/reports.e10fb7f6.js:11

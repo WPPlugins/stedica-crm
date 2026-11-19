@@ -149,6 +149,38 @@ export const composerActions = registry( 'composer action', ( action ) => {
 } );
 
 /**
+ * Inputs for automation settings (since 1.17.0). A trigger's or step's field names one with
+ * `input` on the server; the builder draws it instead of the kind's own input, and the value is
+ * still cleaned by the field's kind.
+ *
+ * Shape: { id, component, describe? }. `id`: lowercase letters, digits and hyphens. The component
+ * receives { field, value, onChange, settings, readOnly, context }: `settings` holds the other
+ * settings of the same trigger or step, and `context.meta` the builder's metadata. `describe`
+ * receives ( value, context ) and returns the value in words for the flow's step summaries, or ''
+ * to use the default; registering the input again redraws the summaries, so it can fill names in
+ * once it has loaded them.
+ */
+export const automationInputs = registry( 'automation input', ( input ) => {
+	if ( ! input?.id || ! /^[a-z][a-z0-9-]{1,39}$/.test( input.id ) || typeof input.component !== 'function' ) {
+		return 'an input needs an id (lowercase, hyphens) and a component';
+	}
+	if ( input.describe !== undefined && typeof input.describe !== 'function' ) {
+		return 'describe must be a function';
+	}
+	return '';
+} );
+
+/**
+ * The automation input registered for an id, or null.
+ *
+ * @param {string} id Input id.
+ * @return {Object|null} The input.
+ */
+export function automationInput( id ) {
+	return ( id && automationInputs.all().find( ( input ) => input.id === id ) ) || null;
+}
+
+/**
  * Timeline entry types that free does not know.
  *
  * Shape: { id, describe, icon? }. `id` is the activity type; describe( activity ) returns the

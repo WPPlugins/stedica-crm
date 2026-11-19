@@ -36,7 +36,7 @@ import {
 import { SettingsFields, summarize, TriggerSelect, useLookups } from '../components/automation-fields';
 import { RunList } from '../components/automation-runs';
 import { ContactPicker } from '../components/pickers';
-import { ReportSections } from '../extensions';
+import { automationInputs, ReportSections } from '../extensions';
 import { useIsPhone } from '../hooks';
 import { timeAgo } from '../i18n';
 import { notify } from '../notices';
@@ -158,6 +158,7 @@ function AddHere( { onClick } ) {
  */
 function StepNode( { step, flow } ) {
 	const spec = flow.specs[ step.type ];
+	automationInputs.useRevision();
 	const summary = summarize( spec, step.settings || {}, flow.lookups, flow.context );
 	const problems = flow.problems.filter( ( p ) => p.step === step.id );
 	const stats = statsText( flow.stats?.[ step.id ], spec );
@@ -690,6 +691,8 @@ async function download( automation ) {
 }
 
 export default function AutomationBuilder( { id } ) {
+	// Redraws step summaries when an extension's input learns names (see automationInputs).
+	automationInputs.useRevision();
 	const meta = useAutomationMeta();
 	const lookups = useLookups();
 	const isPhone = useIsPhone();

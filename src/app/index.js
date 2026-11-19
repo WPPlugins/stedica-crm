@@ -15,7 +15,7 @@ import App from './components/app';
 import { listSeparator, localizeDates, timeAgo } from './i18n';
 import { list, normalizeError, post, request } from './api';
 import data, { can } from './data';
-import { composerActions, filterFields, listFields, manualSections, panels, reportSections, settingsTabs, suppressionReasonTypes, timelineTypes } from './extensions';
+import { automationInputs, composerActions, filterFields, listFields, manualSections, panels, reportSections, settingsTabs, suppressionReasonTypes, timelineTypes } from './extensions';
 import { notify } from './notices';
 import { startDevice } from './offline';
 import { registerScreen } from './registry';
@@ -37,6 +37,7 @@ window.stedicaCRM = Object.assign( window.stedicaCRM || {}, {
 	filters: { registerField: filterFields.register, registerSuppressionReason: suppressionReasonTypes.register },
 	lists: { registerField: listFields.register },
 	manuals: { registerSection: manualSections.register },
+	automation: { registerInput: automationInputs.register },
 	// For extensions' own screens: the same REST client, permission check and notices.
 	api: { request, list, post, normalizeError },
 	can,

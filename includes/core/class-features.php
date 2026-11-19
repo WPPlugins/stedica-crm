@@ -40,6 +40,7 @@ final class Features {
 		'report_builder',
 		'payments',
 		'external_sync',
+		'zoom',
 	);
 
 	/**
