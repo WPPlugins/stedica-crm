@@ -7,6 +7,7 @@
 
 namespace Stedica\CRM\Email;
 
+use Stedica\CRM\Automation\Runner;
 use Stedica\CRM\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +17,9 @@ defined( 'ABSPATH' ) || exit;
  *
  * - the sender: a postal address for the footer, and the DNS records Dns_Check looks at,
  *   which inbox providers require of bulk senders;
- * - the queue: a real cron while emails wait, because WP-Cron only runs when someone visits.
+ * - the queue: a real cron while emails wait, because WP-Cron only runs when someone visits;
+ * - since 1.18.0, automations: runs or the runner's tick more than 15 minutes late mean the
+ *   background tasks depend on page views (a full-page cache makes those rare).
  */
 final class Site_Health {
 
@@ -42,6 +45,10 @@ final class Site_Health {
 		$tests['direct']['stedica_crm_email_queue']  = array(
 			'label' => __( 'Stedica CRM email queue', 'stedica-crm' ),
 			'test'  => array( self::class, 'queue' ),
+		);
+		$tests['direct']['stedica_crm_background']   = array(
+			'label' => __( 'Stedica CRM background tasks', 'stedica-crm' ),
+			'test'  => array( self::class, 'background' ),
 		);
 		return $tests;
 	}
@@ -113,6 +120,41 @@ final class Site_Health {
 			$result['status']       = $late ? 'critical' : 'recommended';
 			$result['description'] .= '<p>' . esc_html__( 'WordPress runs scheduled tasks only when someone visits the site, so emails can wait on quiet sites. Ask your host to call wp-cron.php every five minutes from a real cron job.', 'stedica-crm' ) . '</p>';
 		}
+		return $result;
+	}
+
+	/**
+	 * Whether automations move on time.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function background(): array {
+		$late_by = 15 * MINUTE_IN_SECONDS;
+		$next    = wp_next_scheduled( Runner::TICK );
+		$late    = ( false !== $next && $next < time() - $late_by ) || Runner::overdue( $late_by );
+		$result  = array(
+			'label'       => __( 'The CRM’s automations run on time', 'stedica-crm' ),
+			'status'      => 'good',
+			'badge'       => array(
+				'label' => __( 'Stedica CRM', 'stedica-crm' ),
+				'color' => 'blue',
+			),
+			'description' => '<p>' . esc_html__( 'Automations move on in the background every five minutes, and right after a form submission.', 'stedica-crm' ) . '</p>',
+			'actions'     => '',
+			'test'        => 'stedica_crm_background',
+		);
+		if ( ! $late ) {
+			return $result;
+		}
+		$line                   = '*/5 * * * * curl -s ' . site_url( 'wp-cron.php?doing_wp_cron' ) . ' > /dev/null';
+		$real_cron              = defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON;
+		$result['label']        = $real_cron ? __( 'The server’s cron job is not running the CRM’s background tasks', 'stedica-crm' ) : __( 'Background tasks depend on page views', 'stedica-crm' );
+		$result['status']       = $real_cron ? 'critical' : 'recommended';
+		$result['description'] .= '<p>' . esc_html(
+			$real_cron
+				? __( 'WP-Cron is turned off on this site, but automations are more than 15 minutes late, so the cron job that replaces it is not calling wp-cron.php. Check it with your host.', 'stedica-crm' )
+				: __( 'Automations are more than 15 minutes late. WordPress runs scheduled tasks only when someone visits the site, and a page cache makes those visits rare. Ask your host to call wp-cron.php every five minutes from a real cron job:', 'stedica-crm' )
+		) . '</p><p><code>' . esc_html( $line ) . '</code></p>';
 		return $result;
 	}
 }

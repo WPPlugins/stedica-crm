@@ -22,6 +22,10 @@ defined( 'ABSPATH' ) || exit;
  * something starts a run, due runs claimed with a token so two runners never take the same
  * one, and a time budget per pass. A run goes through its steps until it reaches a wait or
  * its end. Runs of a paused automation stay where they are until it is turned on again.
+ *
+ * Since 1.18.0, a form submission that starts a run also asks for a short pass at the end of
+ * the same request (soon()), so a site behind a full-page cache does not wait for WP-Cron. The
+ * response goes to the visitor first where PHP allows it.
  */
 final class Runner {
 
@@ -73,6 +77,23 @@ final class Runner {
 	public static array $chain_stopped = array();
 
 	/**
+	 * Seconds for the pass at the end of a request, once the visitor has the response.
+	 */
+	public const AFTER_BUDGET = 10;
+
+	/**
+	 * Seconds for that pass when the visitor still waits for the response.
+	 */
+	public const AFTER_BUDGET_WAITING = 3;
+
+	/**
+	 * Whether this request already has a pass set for its end.
+	 *
+	 * @var bool
+	 */
+	private static bool $after = false;
+
+	/**
 	 * Hooks the cron events.
 	 */
 	public static function register(): void {
@@ -114,11 +135,51 @@ final class Runner {
 	}
 
 	/**
+	 * Asks for a short pass at the end of this request, besides the WP-Cron kick. Not in cron
+	 * or WP-CLI, which have their own passes, and only once per request.
+	 */
+	public static function soon(): void {
+		if ( self::$after || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return;
+		}
+		/**
+		 * Filters whether a form submission that starts a run moves it at the end of the same
+		 * request rather than waiting for WP-Cron.
+		 *
+		 * @since 1.18.0
+		 *
+		 * @param bool $soon Default true.
+		 */
+		if ( ! apply_filters( 'stedica_crm_run_after_submission', true ) ) {
+			return;
+		}
+		self::$after = true;
+		add_action( 'shutdown', array( self::class, 'after_request' ), 100 );
+	}
+
+	/**
+	 * The pass at the end of a request: hands the response to the visitor where the server
+	 * allows it, then moves due runs for a few seconds.
+	 */
+	public static function after_request(): void {
+		$sent = false;
+		if ( function_exists( 'fastcgi_finish_request' ) ) {
+			$sent = fastcgi_finish_request();
+		} elseif ( function_exists( 'litespeed_finish_request' ) ) {
+			$sent = litespeed_finish_request();
+		}
+		ignore_user_abort( true );
+		self::run( $sent ? self::AFTER_BUDGET : self::AFTER_BUDGET_WAITING );
+	}
+
+	/**
 	 * One pass: claims due runs and moves each as far as it can go.
 	 *
+	 * @param int $budget Seconds to start new runs in; a run under way may take up to as long
+	 *                    again, at most ten seconds more.
 	 * @return array{runs: int, more: bool}
 	 */
-	public static function run(): array {
+	public static function run( int $budget = self::TIME_BUDGET ): array {
 		if ( ! self::lock() ) {
 			return array(
 				'runs' => 0,
@@ -127,15 +188,17 @@ final class Runner {
 		}
 		$started = microtime( true );
 		$count   = 0;
+		$budget  = max( 1, $budget );
+		$hard    = $budget + min( 10, $budget );
 		try {
 			self::release_stuck();
-			while ( microtime( true ) - $started < self::TIME_BUDGET ) {
+			while ( microtime( true ) - $started < $budget ) {
 				$runs = self::claim( self::BATCH );
 				if ( ! $runs ) {
 					break;
 				}
 				foreach ( $runs as $index => $run ) {
-					if ( microtime( true ) - $started >= self::TIME_BUDGET + 10 ) {
+					if ( microtime( true ) - $started >= $hard ) {
 						self::release( array_slice( $runs, $index ) );
 						break 2;
 					}
@@ -162,6 +225,16 @@ final class Runner {
 	public static function has_work(): bool {
 		global $wpdb;
 		return null !== $wpdb->get_var( $wpdb->prepare( "SELECT r.id FROM %i AS r INNER JOIN %i AS a ON a.id = r.automation_id WHERE r.status IN ('active', 'waiting') AND r.due_at <= %s AND r.claim IS NULL AND a.status = 'active' LIMIT 1", Schema::table( 'automation_runs' ), Schema::table( 'automations' ), current_time( 'mysql', true ) ) );
+	}
+
+	/**
+	 * Whether a run of an active automation has been due for longer than this.
+	 *
+	 * @param int $seconds How late.
+	 */
+	public static function overdue( int $seconds ): bool {
+		global $wpdb;
+		return null !== $wpdb->get_var( $wpdb->prepare( "SELECT r.id FROM %i AS r INNER JOIN %i AS a ON a.id = r.automation_id WHERE r.status IN ('active', 'waiting') AND r.due_at < %s AND a.status = 'active' LIMIT 1", Schema::table( 'automation_runs' ), Schema::table( 'automations' ), gmdate( 'Y-m-d H:i:s', time() - $seconds ) ) );
 	}
 
 	/**

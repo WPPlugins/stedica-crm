@@ -67,7 +67,7 @@ final class Triggers {
 		add_action( 'stedica_crm_score_qualified', array( self::class, 'on_score_qualified' ), 20, 2 );
 		add_action( 'stedica_crm_deal_created', array( self::class, 'on_deal_created' ), 20 );
 		add_action( 'stedica_crm_deal_updated', array( self::class, 'on_deal_updated' ), 20, 3 );
-		add_action( 'stedica_crm_form_submitted', array( self::class, 'on_form_submitted' ), 20, 3 );
+		add_action( 'stedica_crm_form_submitted', array( self::class, 'on_form_submitted' ), 20, 4 );
 		add_action( 'stedica_crm_optin_confirmed', array( self::class, 'on_optin_confirmed' ), 20, 2 );
 		add_action( 'stedica_crm_email_sent', array( self::class, 'on_email_sent' ), 20 );
 		add_action( 'stedica_crm_email_clicked', array( self::class, 'on_email_clicked' ), 20, 3 );
@@ -993,17 +993,22 @@ final class Triggers {
 	 * @param int                  $contact_id Contact.
 	 * @param array<string, mixed> $form       Form.
 	 * @param bool                 $created    Whether the contact is new.
+	 * @param mixed                $context    What came with it (an array); its `values` (since
+	 *                                         1.18.0) go into the run, where steps read them.
 	 */
-	public static function on_form_submitted( $contact_id, $form, $created ): void {
-		self::fire(
-			'form_submitted',
-			(int) $contact_id,
-			array(
-				'form_id' => (int) ( $form['id'] ?? 0 ),
-				'created' => (bool) $created,
-			),
-			'form:' . (int) ( $form['id'] ?? 0 ) . ':' . microtime( true )
+	public static function on_form_submitted( $contact_id, $form, $created, $context = array() ): void {
+		$run    = array(
+			'form_id' => (int) ( $form['id'] ?? 0 ),
+			'created' => (bool) $created,
 		);
+		$values = is_array( $context ) && is_array( $context['values'] ?? null ) ? $context['values'] : array();
+		if ( $values ) {
+			$run['values'] = $values;
+		}
+		$started = self::fire( 'form_submitted', (int) $contact_id, $run, 'form:' . (int) ( $form['id'] ?? 0 ) . ':' . microtime( true ) );
+		if ( $started > 0 ) {
+			Runner::soon();
+		}
 	}
 
 	/**

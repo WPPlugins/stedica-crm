@@ -160,8 +160,11 @@ abstract class Provider {
 	 * @param string                                                $form_name The form's name.
 	 * @param array<string, mixed>                                  $values    Field key => value.
 	 * @param list<array{key: string, label: string, type: string}> $fields    Fields seen.
+	 * @param array<string, mixed>                                  $context   Since 1.18.0: more for Capture::submit(), such as
+	 *                                                                         answers (list of [label, answer] for the timeline)
+	 *                                                                         and entry (id, url, plugin).
 	 */
-	protected static function handle( string $form_id, string $form_name, array $values, array $fields ): void {
+	protected static function handle( string $form_id, string $form_name, array $values, array $fields, array $context = array() ): void {
 		$form = Repo_Forms::find_connected( static::key(), $form_id );
 		if ( null === $form ) {
 			self::remember( $form_id, $form_name, $fields );
@@ -179,12 +182,15 @@ abstract class Provider {
 		Capture::submit(
 			$form,
 			$values,
-			array(
-				'page_url'    => $page,
-				'attribution' => array(
-					'utm'      => $query,
-					'referrer' => '',
+			array_merge(
+				array(
+					'page_url'    => $page,
+					'attribution' => array(
+						'utm'      => $query,
+						'referrer' => '',
+					),
 				),
+				$context
 			)
 		);
 	}

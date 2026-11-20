@@ -12,6 +12,7 @@ import { create, get, list, normalizeError, post, remove, request, update } from
 import { TagPicker } from '../components/pickers';
 import Kpis from '../components/kpi';
 import { consentPurposes } from '../consent';
+import { ExtensionBoundary, formFieldTypes, formTemplates } from '../extensions';
 import { can } from '../data';
 import { notify } from '../notices';
 import { listsResource, useOwnerOptions, useStages } from '../resources';
@@ -27,6 +28,22 @@ const FIELD_TYPES = () => [
 	{ value: 'select', label: __( 'Choice', 'stedica-crm' ) },
 	{ value: 'checkbox', label: __( 'Checkbox', 'stedica-crm' ) },
 ];
+
+/**
+ * The type choices for one field: the form's own, the ones extensions add, and the field's
+ * current type when no extension provides it any more.
+ *
+ * @param {string} current The field's type.
+ * @return {Array} Options.
+ */
+const typeOptions = ( current ) => {
+	const options = [ ...FIELD_TYPES(), ...formFieldTypes.all().map( ( type ) => ( { value: type.id, label: type.label } ) ) ];
+	if ( current && ! options.some( ( option ) => option.value === current ) ) {
+		/* translators: %s: a field type's internal name. */
+		options.push( { value: current, label: sprintf( __( '%s (not available)', 'stedica-crm' ), current ) } );
+	}
+	return options;
+};
 
 const newForm = () => ( {
 	id: 0,
@@ -113,6 +130,8 @@ function FormsOverview() {
 	const [ error, setError ] = useState( null );
 	const [ connecting, setConnecting ] = useState( '' );
 	const [ find, setFind ] = useState( '' );
+	formTemplates.useRevision();
+	const templates = formTemplates.all();
 
 	const load = useCallback(
 		() =>
@@ -180,9 +199,16 @@ function FormsOverview() {
 			<section className="scrm-card">
 				<div className="scrm-card__head">
 					<h2 className="scrm-card__title">{ __( 'Your forms', 'stedica-crm' ) }</h2>
-					<Button variant="primary" icon={ plus } href="#/forms/new" __next40pxDefaultSize>
-						{ __( 'New form', 'stedica-crm' ) }
-					</Button>
+					<div className="scrm-card__actions">
+						{ templates.map( ( template ) => (
+							<Button key={ template.id } variant="secondary" href={ template.href } __next40pxDefaultSize>
+								{ template.label }
+							</Button>
+						) ) }
+						<Button variant="primary" icon={ plus } href="#/forms/new" __next40pxDefaultSize>
+							{ __( 'New form', 'stedica-crm' ) }
+						</Button>
+					</div>
 				</div>
 				{ builtin.length > 8 && (
 					<TextControl
@@ -248,6 +274,7 @@ function FormsOverview() {
 }
 
 function FieldsEditor( { form, targets, onChange } ) {
+	formFieldTypes.useRevision();
 	const builtin = form.provider === 'builtin';
 	const fields = form.fields;
 	const set = ( index, changes ) => onChange( fields.map( ( field, i ) => ( i === index ? { ...field, ...changes } : field ) ) );
@@ -273,10 +300,21 @@ function FieldsEditor( { form, targets, onChange } ) {
 							<>
 								<div className="scrm-form__grid">
 									<TextControl label={ __( 'Label', 'stedica-crm' ) } value={ field.label } onChange={ ( label ) => set( index, { label } ) } __next40pxDefaultSize __nextHasNoMarginBottom />
-									<SelectControl label={ __( 'Type', 'stedica-crm' ) } value={ field.type } options={ FIELD_TYPES() } onChange={ ( type ) => set( index, { type } ) } __next40pxDefaultSize __nextHasNoMarginBottom />
+									<SelectControl
+										label={ __( 'Type', 'stedica-crm' ) }
+										value={ field.type }
+										options={ typeOptions( field.type ) }
+										onChange={ ( type ) => {
+											const extra = formFieldTypes.all().find( ( item ) => item.id === type );
+											set( index, extra ? { type, config: { ...( extra.defaults || {} ) }, ...( extra.target ? { target: extra.target } : {} ) } : { type, config: undefined } );
+										} }
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
 									<SelectControl label={ __( 'Save to', 'stedica-crm' ) } value={ field.target } options={ targetOptions( field.target ) } onChange={ ( target ) => set( index, { target } ) } __next40pxDefaultSize __nextHasNoMarginBottom />
 									<CheckboxControl label={ __( 'Required', 'stedica-crm' ) } checked={ field.required } onChange={ ( required ) => set( index, { required } ) } __nextHasNoMarginBottom />
 								</div>
+								<FieldTypeSettings field={ field } onChange={ ( config ) => set( index, { config } ) } />
 								{ field.type === 'select' && (
 									<TextareaControl
 										label={ __( 'Options, one per line', 'stedica-crm' ) }
@@ -521,6 +559,28 @@ function Entries( { form } ) {
 				</ul>
 			) }
 		</section>
+	);
+}
+
+/**
+ * The settings component an extension gives its field type, if any.
+ *
+ * @param {Object}   props          Props.
+ * @param {Object}   props.field    Field.
+ * @param {Function} props.onChange Receives the new config.
+ * @return {Element|null} The settings.
+ */
+function FieldTypeSettings( { field, onChange } ) {
+	formFieldTypes.useRevision();
+	const type = formFieldTypes.all().find( ( item ) => item.id === field.type );
+	if ( ! type?.settings ) {
+		return null;
+	}
+	const Settings = type.settings;
+	return (
+		<ExtensionBoundary name={ type.id }>
+			<Settings field={ field } onChange={ onChange } />
+		</ExtensionBoundary>
 	);
 }
 

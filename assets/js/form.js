@@ -28,6 +28,13 @@
 			}
 			if ( element.type === 'checkbox' ) {
 				data[ element.name ] = element.checked ? '1' : '';
+			} else if ( element.type === 'radio' ) {
+				// One value per group: the chosen one, or empty when none is.
+				if ( element.checked ) {
+					data[ element.name ] = element.value;
+				} else if ( ! ( element.name in data ) ) {
+					data[ element.name ] = '';
+				}
 			} else {
 				data[ element.name ] = element.value;
 			}

@@ -645,6 +645,7 @@ final class Runs {
 			'invalid'               => __( 'The change was refused.', 'stedica-crm' ),
 			'no_deal'               => __( 'There is no deal to move.', 'stedica-crm' ),
 			'no_owner'              => __( 'Nobody to notify: the contact has no owner, or the users cannot use the CRM.', 'stedica-crm' ),
+			'no_recipient'          => __( 'Nobody to notify: none of the email addresses is valid.', 'stedica-crm' ),
 			'not_sent'              => __( 'The email could not be sent.', 'stedica-crm' ),
 			'not_active'            => __( 'That automation is not turned on.', 'stedica-crm' ),
 			'itself'                => __( 'An automation cannot start or end itself.', 'stedica-crm' ),

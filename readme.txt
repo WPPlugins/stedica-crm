@@ -4,7 +4,7 @@ Tags: crm, contacts, sales pipeline, lead scoring, customer management
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.17.0
+Stable tag: 1.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -237,6 +237,15 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 
 == Changelog ==
 
+= 1.18.0 =
+* Automations started by a form submission now run as soon as the visitor's request ends, so confirmation emails and other first steps no longer wait for the next WP-Cron visit.
+* Site Health has a new check, "Stedica CRM background tasks", that warns when automations are running late and says how to fix it.
+* The "Notify the team" step can send to up to 10 email addresses, as well as to the owner or a user.
+* Elementor forms are found on your pages even before anyone has sent them, so you can connect a new form at once.
+* Fix: a CRM form's choice field saved to a contact choice field now saves the answer. Before, the option's words were sent where the field expects its stored value, and the answer was dropped.
+* For add-ons: new form field types, form templates and submitted values in the automation run. Stedica CRM Premium uses them for its Zoom registration wizard.
+* Fix: Fluent Forms fields inside columns are now listed when you connect a form, so the suggested mapping includes the email, name and phone. Before, forms laid out in columns could turn submissions away for having no email or name. The contact's timeline also shows each Fluent Forms submission's answers, with a link to the entry.
+
 = 1.17.0 =
 * For add-ons: automation recipes, custom inputs in the automation builder (with their own words on the step cards) and extra engagement rules for the scoring templates. Stedica CRM Premium uses them for its Zoom connector.
 * No change for sites without add-ons.
@@ -454,6 +463,9 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 * First release: contacts, companies, roles, activity log, settings, the wp-admin app and the installable mobile app, in English and Spanish (Mexico).
 
 == Upgrade Notice ==
+
+= 1.18.0 =
+Form automations run right after each submission, a Site Health check for late tasks, team notices to email addresses, and fixes for choice fields and Fluent Forms in columns. Needed for the Zoom registration wizard in Stedica CRM Premium 1.18.0.
 
 = 1.17.0 =
 New ways for add-ons to add automation recipes, builder inputs and scoring rules. Needed for the Zoom connector in Stedica CRM Premium 1.17.0.

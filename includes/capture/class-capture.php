@@ -12,6 +12,7 @@ use Stedica\CRM\Core\Settings;
 use Stedica\CRM\DB\Field_Values;
 use Stedica\CRM\DB\Repo_Activities;
 use Stedica\CRM\DB\Repo_Companies;
+use Stedica\CRM\DB\Repo_Fields;
 use Stedica\CRM\DB\Repo_Contacts;
 use Stedica\CRM\DB\Repo_Forms;
 use Stedica\CRM\DB\Repo_Lists;
@@ -56,7 +57,14 @@ final class Capture {
 		$custom   = array();
 		$notes    = array();
 		$consent  = false;
+		$builtin  = 'builtin' === ( $form['provider'] ?? '' );
 		foreach ( (array) $form['fields'] as $field ) {
+			$extra = $builtin && ! Field_Types::core( (string) $field['type'] );
+			$type  = $extra ? Field_Types::get( (string) $field['type'] ) : null;
+			if ( $extra && null === $type ) {
+				// Its extension is off: the field is not on the page, so nothing is asked of it.
+				continue;
+			}
 			$raw   = $values[ $field['key'] ] ?? null;
 			$empty = null === $raw || '' === $raw || array() === $raw;
 			if ( $validate && $field['required'] && $empty ) {
@@ -67,6 +75,12 @@ final class Capture {
 			}
 			if ( $empty ) {
 				continue;
+			}
+			if ( $validate && null !== $type && null !== $type['validate'] ) {
+				$valid = call_user_func( $type['validate'], $raw, $field, $form );
+				if ( is_wp_error( $valid ) ) {
+					return self::invalid( $valid->get_error_message() );
+				}
 			}
 			$target = (string) $field['target'];
 			if ( 'consent' === $target ) {
@@ -110,6 +124,7 @@ final class Capture {
 				default:
 					if ( str_starts_with( $target, 'cf:' ) ) {
 						$key      = substr( $target, 3 );
+						$raw      = self::choice_value( $key, $raw );
 						$prepared = Field_Values::prepare( 'contact', array( $key => $raw ) );
 						if ( is_wp_error( $prepared ) ) {
 							$notes[] = $key;
@@ -275,6 +290,7 @@ final class Capture {
 		}
 		self::log( $form, $contact_id, 'accepted', $values, $context, $detail );
 		Repo_Forms::count_submission( (int) $form['id'] );
+		$context['values'] = self::run_values( $form, $values, $context );
 
 		/**
 		 * Fires after a form submission becomes (or updates) a contact.
@@ -284,7 +300,8 @@ final class Capture {
 		 * @param bool                 $created    Whether the contact is new.
 		 * @param array<string, mixed> $context    Since 1.13.0: what came with the submission, such as
 		 *                                         entry (id, url, plugin) for an entry stored by the
-		 *                                         form plugin.
+		 *                                         form plugin. Since 1.18.0, `values`: the submitted
+		 *                                         values that go into automation runs (run_values()).
 		 */
 		do_action( 'stedica_crm_form_submitted', $contact_id, $form, $created, $context );
 
@@ -293,6 +310,50 @@ final class Capture {
 			'created'      => $created,
 			'confirmation' => $confirmation,
 		);
+	}
+
+	/**
+	 * The submitted values that go into the runs this submission starts: fields of an
+	 * extension type marked `context`, and whatever the `stedica_crm_form_run_values` filter
+	 * adds (a connected form's adapter, for example). Short text only, at most 20.
+	 *
+	 * @param array<string, mixed> $form    Form.
+	 * @param array<string, mixed> $values  Field key => submitted value.
+	 * @param array<string, mixed> $context What came with the submission.
+	 * @return array<string, string>
+	 */
+	private static function run_values( array $form, array $values, array $context ): array {
+		$out = array();
+		if ( 'builtin' === ( $form['provider'] ?? '' ) ) {
+			foreach ( (array) $form['fields'] as $field ) {
+				$type = Field_Types::core( (string) $field['type'] ) ? null : Field_Types::get( (string) $field['type'] );
+				$raw  = $values[ $field['key'] ] ?? null;
+				if ( null !== $type && $type['context'] && is_scalar( $raw ) && '' !== (string) $raw ) {
+					$out[ (string) $field['key'] ] = (string) $raw;
+				}
+			}
+		}
+		/**
+		 * Filters the submitted values that go into automation runs, as `values.<key>`.
+		 *
+		 * @since 1.18.0
+		 *
+		 * @param array<string, mixed>  $out     Key => value; only short text is kept.
+		 * @param array<string, mixed>  $form    Form.
+		 * @param array<string, mixed>  $values  Field key => submitted value.
+		 * @param array<string, mixed>  $context What came with the submission.
+		 */
+		$out   = apply_filters( 'stedica_crm_form_run_values', $out, $form, $values, $context );
+		$clean = array();
+		foreach ( (array) $out as $key => $value ) {
+			if ( count( $clean ) >= 20 ) {
+				break;
+			}
+			if ( is_scalar( $value ) && 1 === preg_match( '/^[A-Za-z0-9_.\-]{1,60}$/', (string) $key ) ) {
+				$clean[ (string) $key ] = mb_substr( sanitize_text_field( (string) $value ), 0, 200 );
+			}
+		}
+		return $clean;
 	}
 
 	/**
@@ -441,6 +502,29 @@ final class Capture {
 			'message'    => (string) $row['message'],
 			'created_at' => (string) $row['created_at'],
 		);
+	}
+
+	/**
+	 * A form's answer for a contact choice field, as the option's stored value: a form's options
+	 * are the words visitors see ("11-50", "Pro"), and the field keeps a value for each ("11_50",
+	 * "pro"). An answer that is neither stays as it was, for Field_Values to refuse.
+	 *
+	 * @param string $key Contact field key.
+	 * @param mixed  $raw Submitted answer.
+	 * @return mixed
+	 */
+	private static function choice_value( string $key, $raw ) {
+		$field = Repo_Fields::by_key( 'contact' )[ $key ] ?? null;
+		if ( null === $field || ! in_array( $field['type'], array( 'select', 'multiselect' ), true ) ) {
+			return $raw;
+		}
+		$by = array();
+		foreach ( (array) $field['options'] as $option ) {
+			$by[ mb_strtolower( (string) $option['label'] ) ] = (string) $option['value'];
+			$by[ mb_strtolower( (string) $option['value'] ) ] = (string) $option['value'];
+		}
+		$one = static fn( $part ) => is_scalar( $part ) ? ( $by[ mb_strtolower( trim( (string) $part ) ) ] ?? $part ) : $part;
+		return is_array( $raw ) ? array_map( $one, $raw ) : $one( $raw );
 	}
 
 	/**

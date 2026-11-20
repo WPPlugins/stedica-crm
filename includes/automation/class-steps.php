@@ -240,7 +240,7 @@ final class Steps {
 			'notify_team'      => array(
 				'group'       => 'work',
 				'label'       => __( 'Notify the team', 'stedica-crm' ),
-				'description' => __( 'An email to the contact’s owner or to chosen users, with a link to the contact.', 'stedica-crm' ),
+				'description' => __( 'An email to the contact’s owner, to chosen users or to email addresses, with a link to the contact.', 'stedica-crm' ),
 				'fields'      => array(
 					array(
 						'key'     => 'to',
@@ -255,10 +255,23 @@ final class Steps {
 								'value' => 'users',
 								'label' => __( 'Chosen users', 'stedica-crm' ),
 							),
+							array(
+								'value' => 'emails',
+								'label' => __( 'Email addresses', 'stedica-crm' ),
+							),
 						),
 						'default' => 'owner',
 					),
 					self::field( 'user_ids', 'users', __( 'Users', 'stedica-crm' ), true ) + array( 'show' => array( 'to' => array( 'users' ) ) ),
+					array(
+						'key'      => 'emails',
+						'kind'     => 'textarea',
+						'label'    => __( 'Email addresses', 'stedica-crm' ),
+						'help'     => __( 'Up to 10, separated by commas or one per line, such as a shared team inbox. The message links to the contact, which only CRM users can open.', 'stedica-crm' ),
+						'required' => true,
+						'max'      => 2000,
+						'show'     => array( 'to' => array( 'emails' ) ),
+					),
 					array(
 						'key'      => 'subject',
 						'kind'     => 'text',
@@ -272,6 +285,7 @@ final class Steps {
 						'help'  => __( 'You can use merge tags such as {{first_name}}.', 'stedica-crm' ),
 					),
 				),
+				'check'       => array( self::class, 'check_addresses' ),
 				'run'         => array( self::class, 'run_notify_team' ),
 			),
 			'webhook'          => array(
@@ -1034,22 +1048,36 @@ final class Steps {
 	 */
 	public static function run_notify_team( array $s, array $run, array $contact ): array {
 		unset( $run );
-		$ids = 'owner' === $s['to'] ? array( (int) ( $contact['owner_id'] ?? 0 ) ) : (array) $s['user_ids'];
-		$to  = array();
-		foreach ( $ids as $id ) {
-			$user = get_userdata( (int) $id );
-			if ( false !== $user && '' !== $user->user_email && user_can( $user, Capabilities::ACCESS ) ) {
-				$to[] = $user;
+		$to = array();
+		if ( 'emails' === ( $s['to'] ?? '' ) ) {
+			// Addresses, not users: written in the site's language, with no name.
+			foreach ( self::addresses( (string) ( $s['emails'] ?? '' ) ) as $address ) {
+				$to[] = (object) array(
+					'ID'           => 0,
+					'user_email'   => $address,
+					'display_name' => '',
+				);
 			}
-		}
-		if ( ! $to ) {
-			return self::skipped( 'no_owner' );
+			if ( ! $to ) {
+				return self::skipped( 'no_recipient' );
+			}
+		} else {
+			$ids = 'owner' === $s['to'] ? array( (int) ( $contact['owner_id'] ?? 0 ) ) : (array) $s['user_ids'];
+			foreach ( $ids as $id ) {
+				$user = get_userdata( (int) $id );
+				if ( false !== $user && '' !== $user->user_email && user_can( $user, Capabilities::ACCESS ) ) {
+					$to[] = $user;
+				}
+			}
+			if ( ! $to ) {
+				return self::skipped( 'no_owner' );
+			}
 		}
 		$values = Merge_Tags::values( $contact );
 		$link   = admin_url( 'admin.php?page=' . \Stedica\CRM\Admin\Admin_Menu::SLUG . '#/contacts/' . (int) $contact['id'] );
 		$names  = array();
 		foreach ( $to as $user ) {
-			$switched            = switch_to_user_locale( (int) $user->ID );
+			$switched            = $user->ID > 0 && switch_to_user_locale( (int) $user->ID );
 			$text                = Merge_Tags::apply_text( (string) $s['message'], $values );
 			$message             = new Message();
 			$sender              = Mailer::sender();
@@ -1068,9 +1096,48 @@ final class Steps {
 			if ( ! $result->ok ) {
 				return self::failed( 'not_sent', $result->error );
 			}
-			$names[] = $user->display_name;
+			$names[] = '' !== $user->display_name ? $user->display_name : $user->user_email;
 		}
 		return self::done( implode( wp_get_list_item_separator(), $names ) );
+	}
+
+	/**
+	 * Every address typed for a team notice must be one.
+	 *
+	 * @param array<string, mixed> $s Settings.
+	 * @return list<string>
+	 */
+	public static function check_addresses( array $s ): array {
+		if ( 'emails' !== ( $s['to'] ?? '' ) ) {
+			return array();
+		}
+		$parts = preg_split( '/[\s,;]+/', (string) ( $s['emails'] ?? '' ) );
+		$typed = array_filter( false === $parts ? array() : $parts, static fn( string $part ): bool => '' !== $part );
+		foreach ( $typed as $part ) {
+			if ( ! is_email( $part ) ) {
+				/* translators: %s: what was typed as an email address. */
+				return array( sprintf( __( '“%s” is not an email address.', 'stedica-crm' ), mb_substr( sanitize_text_field( $part ), 0, 100 ) ) );
+			}
+		}
+		return count( array_unique( array_map( 'strtolower', $typed ) ) ) > 10 ? array( __( 'Notify at most 10 email addresses.', 'stedica-crm' ) ) : array();
+	}
+
+	/**
+	 * The valid addresses in a list typed by hand, without repeats, at most 10.
+	 *
+	 * @param string $text Addresses separated by commas, semicolons or new lines.
+	 * @return list<string>
+	 */
+	public static function addresses( string $text ): array {
+		$out   = array();
+		$parts = preg_split( '/[\s,;]+/', $text );
+		foreach ( false === $parts ? array() : $parts as $part ) {
+			$email = strtolower( sanitize_email( $part ) );
+			if ( '' !== $email && is_email( $email ) && ! in_array( $email, $out, true ) ) {
+				$out[] = $email;
+			}
+		}
+		return array_slice( $out, 0, 10 );
 	}
 
 	/**

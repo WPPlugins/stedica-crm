@@ -7,6 +7,7 @@
 
 namespace Stedica\CRM\DB;
 
+use Stedica\CRM\Capture\Field_Types;
 use Stedica\CRM\Capture\Providers;
 use Stedica\CRM\Core\Lifecycle;
 use Stedica\CRM\Privacy\Consent;
@@ -274,7 +275,9 @@ final class Repo_Forms extends Repository {
 				return self::invalid( 'stedica_crm_form_target', __( 'Two fields go to the same contact field. Map each one once.', 'stedica-crm' ) );
 			}
 			$type = (string) ( $field['type'] ?? 'text' );
-			if ( $builtin && ! in_array( $type, self::FIELD_TYPES, true ) ) {
+			// An extension's type (Field_Types) is kept even while its extension is off.
+			$extra = $builtin && ! in_array( $type, self::FIELD_TYPES, true );
+			if ( $extra && 1 !== preg_match( '/^[a-z0-9_]{1,30}$/', $type ) ) {
 				return self::invalid( 'stedica_crm_form_type', __( 'Choose a field type from the list.', 'stedica-crm' ) );
 			}
 			$label = mb_substr( sanitize_text_field( (string) ( $field['label'] ?? '' ) ), 0, 190 );
@@ -295,7 +298,7 @@ final class Repo_Forms extends Repository {
 			if ( 'none' !== $target ) {
 				$used[ $target ] = true;
 			}
-			$fields[] = array(
+			$clean = array(
 				'key'      => $key,
 				'label'    => $label,
 				'type'     => $builtin ? $type : mb_substr( sanitize_key( $type ), 0, 30 ),
@@ -303,6 +306,10 @@ final class Repo_Forms extends Repository {
 				'target'   => $target,
 				'options'  => array_slice( $options, 0, 50 ),
 			);
+			if ( $extra ) {
+				$clean['config'] = Field_Types::clean_config( $type, $field['config'] ?? array() );
+			}
+			$fields[] = $clean;
 		}
 		if ( $builtin && $fields && ! array_intersect( array( 'email', 'first_name', 'last_name', 'full_name' ), array_column( $fields, 'target' ) ) ) {
 			return self::invalid( 'stedica_crm_form_identity', __( 'Send at least one field to Email, First name, Last name or Full name.', 'stedica-crm' ) );

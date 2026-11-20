@@ -171,6 +171,41 @@ export const automationInputs = registry( 'automation input', ( input ) => {
 } );
 
 /**
+ * Field types an extension adds to the built-in form, beside the form's own six. The server
+ * side comes from the `stedica_crm_form_field_types` filter; this gives the form editor the
+ * type's name and, optionally, a component for the field's own settings (`config`).
+ *
+ * Shape: { id, label, settings?, defaults?, target?, order?, cap? }. `settings` receives
+ * { field, onChange( config ) }; `defaults` is the config a field starts with; `target` is where
+ * the field saves when someone picks the type (such as 'none'), instead of keeping the old one.
+ */
+export const formFieldTypes = registry( 'form field type', ( type ) => {
+	if ( ! type?.id || ! /^[a-z0-9_]{1,30}$/.test( type.id ) || ! type.label ) {
+		return 'a field type needs an id (a–z, 0–9, underscores) and a label';
+	}
+	if ( [ 'text', 'email', 'phone', 'textarea', 'select', 'checkbox' ].includes( type.id ) ) {
+		return 'that type is one of the form’s own';
+	}
+	if ( type.settings !== undefined && typeof type.settings !== 'function' ) {
+		return 'settings must be a component';
+	}
+	if ( type.target !== undefined && typeof type.target !== 'string' ) {
+		return 'target must be a string';
+	}
+	return '';
+} );
+
+/**
+ * Ways to start a form besides a blank one, shown beside "New form".
+ *
+ * Shape: { id, label, href, order?, cap? }. `label` is translated; `href` is an app address
+ * such as "#/zoom-wizard".
+ */
+export const formTemplates = registry( 'form template', ( template ) =>
+	template?.id && template.label && typeof template.href === 'string' && template.href.startsWith( '#/' ) ? '' : 'a form template needs an id, a label and an app address (#/…)'
+);
+
+/**
  * The automation input registered for an id, or null.
  *
  * @param {string} id Input id.

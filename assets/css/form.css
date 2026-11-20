@@ -22,7 +22,7 @@
 	font-weight: 600;
 }
 
-.stedica-crm-form__field input:not([type="checkbox"]),
+.stedica-crm-form__field input:not([type="checkbox"]):not([type="radio"]),
 .stedica-crm-form__field select,
 .stedica-crm-form__field textarea {
 	box-sizing: border-box;
@@ -41,6 +41,7 @@
 }
 
 .stedica-crm-form__field input[type="checkbox"],
+.stedica-crm-form__field input[type="radio"],
 .stedica-crm-form__consent input[type="checkbox"] {
 	width: 1.25em;
 	height: 1.25em;

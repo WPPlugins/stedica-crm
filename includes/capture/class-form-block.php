@@ -116,7 +116,7 @@ final class Form_Block {
 		$html  = '<form class="stedica-crm-form__form" novalidate>';
 		$html .= '<h2 class="stedica-crm-form__title screen-reader-text">' . esc_html( (string) $form['name'] ) . '</h2>';
 		foreach ( (array) $form['fields'] as $field ) {
-			$html .= self::field( $field, $uid );
+			$html .= self::field( $field, $uid, $form );
 		}
 		if ( '' !== $settings['consent']['purpose'] ) {
 			$html .= '<p class="stedica-crm-form__consent"><label><input type="checkbox" name="_consent" value="1"' . ( $settings['consent']['required'] ? ' required' : '' ) . '> ' . esc_html( (string) $settings['consent']['wording'] ) . '</label></p>';
@@ -149,13 +149,28 @@ final class Form_Block {
 	 *
 	 * @param array<string, mixed> $field Field.
 	 * @param string               $uid   Unique prefix for ids.
+	 * @param array<string, mixed> $form  Form.
 	 */
-	private static function field( array $field, string $uid ): string {
+	private static function field( array $field, string $uid, array $form ): string {
 		$id       = $uid . '-' . sanitize_html_class( (string) $field['key'] );
 		$name     = esc_attr( (string) $field['key'] );
 		$required = $field['required'] ? ' required' : '';
 		$label    = esc_html( (string) $field['label'] ) . ( $field['required'] ? ' <span class="stedica-crm-form__required" aria-hidden="true">*</span>' : '' );
-		$auto     = array(
+		if ( ! Field_Types::core( (string) $field['type'] ) ) {
+			// An extension's type: its own HTML, or nothing while its extension is off.
+			$type = Field_Types::get( (string) $field['type'] );
+			return null === $type ? '' : (string) call_user_func(
+				$type['render'],
+				$field,
+				array(
+					'id'         => $id,
+					'label_html' => $label,
+					'required'   => (bool) $field['required'],
+					'form'       => $form,
+				)
+			);
+		}
+		$auto = array(
 			'email'      => 'email',
 			'first_name' => 'given-name',
 			'last_name'  => 'family-name',
