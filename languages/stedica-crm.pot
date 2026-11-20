@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stedica CRM 1.18.1\n"
+"Project-Id-Version: Stedica CRM 1.18.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stedica-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T12:39:16+00:00\n"
+"POT-Creation-Date: 2026-11-20T18:13:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stedica-crm\n"
@@ -3218,7 +3218,7 @@ msgstr ""
 #: includes/core/class-pipelines.php:230
 #: includes/db/class-repo-fields.php:123
 #: includes/db/class-repo-segments.php:80
-#: includes/db/class-repository.php:584
+#: includes/db/class-repository.php:613
 #: includes/documents/class-documents.php:450
 msgid "The record could not be saved. Please try again."
 msgstr ""
@@ -3240,7 +3240,7 @@ msgstr ""
 #: includes/db/class-repo-tags.php:106
 #: includes/db/class-repo-tags.php:139
 #: includes/db/class-repo-tasks.php:137
-#: includes/db/class-repository.php:561
+#: includes/db/class-repository.php:590
 #: includes/documents/class-documents.php:951
 #: includes/email/class-direct.php:44
 #: includes/email/class-direct.php:132
@@ -3327,7 +3327,7 @@ msgstr ""
 
 #: includes/db/class-repo-activities.php:153
 #: includes/db/class-repo-segments.php:128
-#: includes/db/class-repository.php:572
+#: includes/db/class-repository.php:601
 msgid "Someone else changed this record while you were editing it. Review their changes and try again."
 msgstr ""
 

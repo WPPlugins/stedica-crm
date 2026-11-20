@@ -406,14 +406,13 @@ final class Rest_Scoring extends Rest_Controller {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- A live count; $scope_sql holds placeholders only.
 		$contacts = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status = 'active'{$scope_sql}", array_merge( array( Schema::table( 'contacts' ) ), $scope_params ) ) );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
-		$forms = Repo_Forms::list(
+		$forms = Repo_Forms::every(
 			array(
-				'per_page' => 100,
-				'orderby'  => 'name',
-				'order'    => 'asc',
+				'orderby' => 'name',
+				'order'   => 'asc',
 			),
 			Scope::everything()
-		)['items'];
+		);
 		return array(
 			'fit'            => $fit,
 			'engagement'     => Rules::get( 'engagement' ),

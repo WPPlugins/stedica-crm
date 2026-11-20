@@ -241,6 +241,35 @@ abstract class Repository {
 	}
 
 	/**
+	 * Every record that matches, page by page: list() returns at most 100 at a time. For pickers
+	 * and lookups that must see the whole set (a site may have more than 100 forms).
+	 *
+	 * @param array{search?: string, filters?: array<string, int|string|null>, where?: array{0: string, 1: list<mixed>}, orderby?: string, order?: string} $args  Query, without paging.
+	 * @param Scope                                                                                                                                         $scope Visibility.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function every( array $args, Scope $scope ): array {
+		$all = array();
+		for ( $page = 1; ; $page++ ) {
+			$items = static::list(
+				array_merge(
+					$args,
+					array(
+						'page'       => $page,
+						'per_page'   => 100,
+						'skip_count' => true,
+					)
+				),
+				$scope
+			)['items'];
+			$all   = array_merge( $all, $items );
+			if ( count( $items ) < 100 ) {
+				return $all;
+			}
+		}
+	}
+
+	/**
 	 * The subset of ids that exist and are inside the scope. Bulk actions use it so a
 	 * request can never touch a record the user may not see.
 	 *

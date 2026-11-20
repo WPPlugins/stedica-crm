@@ -342,7 +342,7 @@ final class Rest_Forms extends Rest_Records {
 	 */
 	public function providers( $request ) {
 		$connected = array();
-		foreach ( Repo_Forms::list( array( 'per_page' => 100 ), Scope::everything() )['items'] as $form ) {
+		foreach ( Repo_Forms::every( array(), Scope::everything() ) as $form ) {
 			$connected[ $form['provider'] . ':' . $form['provider_form'] ] = $form;
 		}
 		$data = array();
@@ -450,15 +450,14 @@ final class Rest_Forms extends Rest_Records {
 	 * @return WP_REST_Response
 	 */
 	public function options( $request ) {
-		$forms      = Repo_Forms::list(
+		$forms      = Repo_Forms::every(
 			array(
-				'filters'  => array( 'provider' => 'builtin' ),
-				'orderby'  => 'name',
-				'order'    => 'asc',
-				'per_page' => 100,
+				'filters' => array( 'provider' => 'builtin' ),
+				'orderby' => 'name',
+				'order'   => 'asc',
 			),
 			Scope::everything()
-		)['items'];
+		);
 		$can_target = current_user_can( Capabilities::ACCESS );
 		return rest_ensure_response(
 			array(
