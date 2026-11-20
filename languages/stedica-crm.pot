@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stedica CRM 1.18.0\n"
+"Project-Id-Version: Stedica CRM 1.18.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/stedica-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T11:59:18+00:00\n"
+"POT-Creation-Date: 2026-11-20T12:39:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stedica-crm\n"
@@ -91,7 +91,7 @@ msgid "Adds a contact. Fails if another contact already uses the email address."
 msgstr ""
 
 #: includes/abilities/class-abilities.php:234
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Log a call, meeting, email or note"
 msgstr ""
 
@@ -100,7 +100,7 @@ msgid "Adds a call, meeting, email or note to a contact’s timeline."
 msgstr ""
 
 #: includes/abilities/class-abilities.php:261
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Add a task"
 msgstr ""
 
@@ -192,7 +192,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:10
 #: build/email.71049d55.js:7
 #: build/import.be1fb652.js:6
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:7
 #: build/scoring.077e7e4f.js:7
 #: build/settings.a34c5876.js:7
@@ -217,7 +217,7 @@ msgstr ""
 #: build/email.71049d55.js:4
 #: build/email.71049d55.js:11
 #: build/import.be1fb652.js:3
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:4
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:4
@@ -1346,7 +1346,7 @@ msgstr ""
 #: build/email.71049d55.js:14
 #: build/forms.68492c3e.js:1
 #: build/forms.68492c3e.js:7
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:12
 #: build/scoring.077e7e4f.js:21
@@ -1696,7 +1696,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:11
 #: build/email.71049d55.js:14
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:12
 #: build/store.9964f541.js:2
@@ -2276,7 +2276,7 @@ msgstr ""
 #: includes/automation/class-triggers.php:348
 #: includes/automation/class-triggers.php:1424
 #: build/app.js:7
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Forms"
 msgstr ""
 
@@ -2616,7 +2616,7 @@ msgstr ""
 #: includes/automation/class-triggers.php:1421
 #: build/app.js:7
 #: build/audit.71238eff.js:1
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/today.bd15c0c0.js:15
 msgid "Scoring"
 msgstr ""
@@ -2632,7 +2632,7 @@ msgstr ""
 #: build/deals.5dd9d5d5.js:1
 #: build/documents.b379e670.js:1
 #: build/email.71049d55.js:11
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:12
 #: build/settings.a34c5876.js:1
@@ -2649,7 +2649,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:5
 #: build/deal.63cfc06e.js:1
 #: build/documents.b379e670.js:2
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/settings.a34c5876.js:2
 #: build/settings.a34c5876.js:16
@@ -2662,7 +2662,7 @@ msgstr ""
 #: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:12
 #: build/settings.a34c5876.js:16
@@ -2818,10 +2818,20 @@ msgstr ""
 msgid "Choose…"
 msgstr ""
 
+#: includes/capture/class-provider.php:283
+#: includes/export/class-exporter.php:234
+#: includes/privacy/class-privacy.php:155
+#: build/automations.cadc8f90.js:41
+#: build/companies.3117ec87.js:96
+#: build/contacts.ee712a83.js:109
+#: build/deal.63cfc06e.js:95
+msgid "Yes"
+msgstr ""
+
 #. translators: 1: the form's name in Elementor, 2: the page it is on.
 #. translators: 1: an option, such as a role, 2: how many contacts it has.
 #. translators: 1: email name, 2: what kind of email it is (campaign, automation, cart recovery).
-#: includes/capture/providers/class-elementor-forms.php:178
+#: includes/capture/providers/class-elementor-forms.php:181
 #: build/automations.cadc8f90.js:6
 #: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:7
@@ -2836,16 +2846,6 @@ msgstr ""
 #: build/settings.a34c5876.js:4
 #, php-format,js-format
 msgid "%1$s (%2$s)"
-msgstr ""
-
-#: includes/capture/providers/class-fluent-forms.php:159
-#: includes/export/class-exporter.php:234
-#: includes/privacy/class-privacy.php:155
-#: build/automations.cadc8f90.js:41
-#: build/companies.3117ec87.js:96
-#: build/contacts.ee712a83.js:109
-#: build/deal.63cfc06e.js:95
-msgid "Yes"
 msgstr ""
 
 #: includes/capture/providers/class-stedica-surveys-forms.php:41
@@ -3906,7 +3906,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:11
 #: build/email.71049d55.js:14
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:12
 #: build/store.9964f541.js:2
@@ -7088,7 +7088,7 @@ msgstr ""
 
 #: includes/rest/class-rest-reports.php:345
 #: build/app.js:7
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/tasks.692ffb43.js:1
 msgid "Today"
 msgstr ""
@@ -7129,7 +7129,7 @@ msgstr ""
 #: build/automations.cadc8f90.js:44
 #: build/contacts.ee712a83.js:123
 #: build/email.71049d55.js:14
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:12
 #: build/store.9964f541.js:3
@@ -8400,7 +8400,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:7
 #: build/email.71049d55.js:4
 #: build/import.be1fb652.js:3
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:4
 #: build/scoring.077e7e4f.js:4
 #: build/settings.a34c5876.js:4
@@ -8419,7 +8419,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:123
 #: build/deal.63cfc06e.js:96
 #: build/email.71049d55.js:11
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/scoring.077e7e4f.js:12
 #: build/today.bd15c0c0.js:15
 msgid "Tasks"
@@ -8440,7 +8440,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:4
 #: build/contacts.ee712a83.js:109
 #: build/email.71049d55.js:11
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:11
 #: build/scoring.077e7e4f.js:12
 msgid "Automations"
@@ -8451,7 +8451,7 @@ msgid "Workflows that act on their own when something happens."
 msgstr ""
 
 #: build/app.js:7
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/today.bd15c0c0.js:15
 msgid "Reports"
 msgstr ""
@@ -8477,7 +8477,7 @@ msgid "Bring contacts in from a CSV file or from another CRM."
 msgstr ""
 
 #: build/app.js:7
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Activity log"
 msgstr ""
 
@@ -8488,7 +8488,7 @@ msgstr ""
 #: build/app.js:7
 #: build/audit.71238eff.js:1
 #: build/email-editor.js:3
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/store.9964f541.js:3
 #: build/today.bd15c0c0.js:15
 msgid "Settings"
@@ -8500,7 +8500,7 @@ msgstr ""
 
 #: build/app.js:7
 #: build/forms.68492c3e.js:7
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Setup"
 msgstr ""
 
@@ -9241,7 +9241,7 @@ msgstr ""
 #: build/contacts.ee712a83.js:5
 #: build/email.71049d55.js:2
 #: build/import.be1fb652.js:1
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/reports.e10fb7f6.js:2
 #: build/scoring.077e7e4f.js:2
 #: build/settings.a34c5876.js:2
@@ -14541,7 +14541,7 @@ msgid "The email ends with a button to the quote online, where the client can pr
 msgstr ""
 
 #: build/document.86e4f688.js:1
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Record a payment"
 msgstr ""
 
@@ -15362,7 +15362,7 @@ msgid "Edit content"
 msgstr ""
 
 #: build/email.71049d55.js:14
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Save your changes before you edit the content or send a test."
 msgstr ""
 
@@ -15615,7 +15615,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/forms.68492c3e.js:5
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Entries"
 msgstr ""
 
@@ -15989,1809 +15989,1813 @@ msgstr ""
 msgid "Stop the import"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Today is the CRM’s home page: what needs you now, in one place. It opens first in the WordPress admin and in the phone app."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "What is on this page"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "While setup is under way and you manage settings, a card with how far along you are and <b>Continue setup</b>. <b>Hide</b> puts it away; the checklist stays under <b>Settings</b>, in the <b>General</b> section."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "At the top, the day and a greeting, pills for what is due (overdue tasks, tasks due today, deals that need you) and buttons to add a contact, deal, task or company, or to import contacts. Click a pill to open its list."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Key figures</b>: your open pipeline, what was won in the last 30 days with the win rate, your contacts and companies, your open tasks and newly qualified leads. Click a figure to open its page. The deal and lead figures need access to reports."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Your tasks</b>, with how many are due: the ones assigned to you that are overdue or due today. Tick a task to mark it done."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Newly qualified leads</b>, when there are any: contacts who reached a scoring threshold in the last 14 days."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Deals that need you</b>: your open deals with nothing logged lately, past their close date or with an overdue task."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Beside them on wide screens, or below them on narrow ones: <b>Pipeline by stage</b>, the contacts <b>Recently added</b> and, in the WordPress admin, a link to the mobile app."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Work through your day"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Start with the overdue tasks. Click a task to open it, or tick it when it is done."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Get in touch with the newly qualified leads: they are the people most ready to talk."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open each deal that needs you. Log what happened on its timeline, or move it to the next stage."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Use the buttons at the top to add anything new as it comes up."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Good to know"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Tasks and deals here are yours. The <b>Tasks</b> and <b>Deals</b> pages show everyone’s."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Due dates use your site’s time zone. A task due earlier today already counts as overdue."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On a phone, Today is the first tab at the bottom of the screen."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "In the phone app, <b>This device</b> at the top keeps a copy for working without a connection and turns on task reminders for this phone or computer."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Everyone in your CRM: customers, leads, subscribers and partners. Find people, group them, act on many at once, and bring contacts in or take them out as CSV files."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The contact list, with search and quick filters by stage, owner, tags and lists."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Add contact</b>, to enter one person by hand."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The segment menu (<b>All contacts</b> by default) and <b>Advanced filter</b>, for detailed searches you can save."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Import</b> and <b>Export</b>, for CSV files."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Possible duplicates</b>: contacts that may be the same person."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Bulk actions, once you tick contacts in the list."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The view options (the cog), to show or hide columns such as Grade, Engagement, Source, Last seen, your custom fields and, with a store, Lifetime value, Orders and RFM segment."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Find people with the advanced filter"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Advanced filter</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose whether contacts must match <b>All of these</b> or <b>Any of these</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Add condition</b>, then pick a field, a comparison and a value. You can use contact and company details, tags, lists, tasks, deals, email campaigns, automations, consent, website activity, scores, store purchases and custom fields."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To leave people out, add conditions under <b>But leave out contacts that match</b>. The count updates as you go."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Apply</b>. To keep the filter, enter a name under <b>Save as a segment named</b> and click <b>Save segment</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Change a saved segment"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose the segment in the segment menu."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open the ⋮ menu beside it and choose <b>Rename</b>, <b>Change the filter</b> or <b>Delete</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "After changing the filter, click <b>Update</b> to save it in the segment, or <b>Apply</b> to try it without saving."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Clean up possible duplicates"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Possible duplicates</b>. Each pair shares a name (whatever the accents, capitals or word order) or a phone number."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If they are the same person, click <b>Merge…</b>, choose which contact to <b>Keep</b> and click <b>Merge</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If they are two people, click <b>Not the same person</b>. The pair is not shown again."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Change many contacts at once"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Tick the contacts you want, or tick the box at the top to select the whole page."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose an action: <b>Add tag</b>, <b>Remove tag</b>, <b>Add to list</b>, <b>Take off list</b>, <b>Change stage</b>, <b>Change owner</b>, <b>Add to an automation</b>, <b>Delete</b> or <b>Export selected</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose the tag, list, stage, owner or automation, then click <b>Apply</b>. The message afterwards says how many changed and how many were skipped."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Each email address belongs to one contact only, so nobody is entered twice."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A segment stays up to date: people move in and out as their details change."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Whoever saved a segment can rename, change or delete it, and so can CRM Admins and Managers. Deleting a segment keeps its contacts."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Each contact is checked for data-quality issues, such as a throwaway email or a phone that is not a number. Find them with the <b>Data quality</b> condition in the advanced filter, or on the <b>Data quality</b> report."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Add to list</b> asks you to confirm these people agreed to receive messages. Anyone who unsubscribed, withdrew email consent or objected is left off."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Exports leave out fields marked sensitive, and every export is recorded in the activity log."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Deleting contacts also deletes their notes, tasks and history, and cannot be undone. Only CRM Admins and Managers can delete."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Add to an automation</b> offers automations that are on and start with <b>Added by hand</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Contact page"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Everything about one person: their details, score, consent, deals, tasks, website visits and the full history of what happened with them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "At the top: name, grade, job title, company, tags and a <b>Stage</b> picker. Change the stage right there."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Data-quality chips beside the tags, such as <b>No name</b> or <b>Shared mailbox</b>. Point at one to see what it means."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A note when this person may be the same as another contact, with <b>Open contact</b>, <b>Merge…</b> and <b>Not the same person</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Quick actions: <b>Call</b>, <b>Email</b> and <b>WhatsApp</b> (store phone numbers with the country code), <b>Edit</b>, and the ⋮ menu with <b>Merge a duplicate…</b> and <b>Delete contact</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Email</b>: the campaigns and emails this person received and clicked, sign-ups waiting for confirmation, and whether the address is on the do-not-email list."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Score</b>: fit, engagement and grade. <b>Why this score?</b> lists every rule and point behind it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Details</b>, <b>Automations</b> (which automations this person is in, with <b>Add to an automation</b>), <b>Consent</b>, <b>Deals</b>, <b>Tasks</b> and <b>Website</b> (pages visited, searches, source and last seen)."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Quotes and invoices</b> for this person. <b>Quote</b> and <b>Invoice</b> start a new one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Client portal</b>: whether this person can sign in to your client area, and the files you shared with them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Timeline</b>: notes, calls, meetings and emails you log, emails from connected mailboxes, and changes the CRM records on its own."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Summary</b>: click <b>Summarise</b> for a short AI summary of this person and their recent history. Check it before you rely on it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Give a client access to the portal"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Once, before the first client: add the <b>Stedica CRM client portal</b> block to a published page, such as “Client area”. Clients sign in there."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On the <b>Client portal</b> card, click <b>Give access…</b>. The contact needs an email address."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If no account uses that address, click <b>Make the account and email them</b>: WordPress emails them a link to set their password."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If an account already uses it, check that it is really this person’s, then click <b>Yes, give access</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Copy portal link</b> gives you the address to send them. <b>Remove access</b> takes it away and keeps their account."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Share a file with a client"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On the <b>Client portal</b> card, click <b>Share a file</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose the file, add a note if you like, and click <b>Share</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The card shows when they downloaded it. The trash button stops sharing it and deletes it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "In <b>Timeline</b>, choose <b>Note</b>, <b>Call</b>, <b>Meeting</b> or <b>Email</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Write what happened."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Log it</b>. You can edit or delete entries you logged yourself."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To start from a draft, say what the email should say and click <b>Draft with AI</b>. Read and correct it before you send it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Email this person"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Email</b> at the top. Write a subject and a message, then click <b>Send</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "It goes from your site’s address through the transactional connection, replies come to you, and the message is kept on the timeline."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Prefer your own mail app? Click <b>Use my own email app instead</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Record a consent change by hand"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On the <b>Consent</b> card, click <b>Record change</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose the purpose and what they said: gave consent, withdrew it, or objected (which stops every purpose)."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Explain how you obtained it, for example “Signed paper form at the trade show, 12 May”, then click <b>Record</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Merge a duplicate"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open the contact you want to keep, then choose <b>Merge a duplicate…</b> in the ⋮ menu."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Pick the duplicate and click <b>Merge</b>. This contact keeps its values; empty ones, tags, lists, history, tasks, deals, consent, visits and orders come over, and the duplicate is deleted."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Buyers also get an <b>Orders</b> card: lifetime value, paid orders, average order, RFM segment, recent orders and saved carts."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On a phone, the sections are grouped in tabs: Timeline, Details, Deals, Tasks and Website."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On a phone, <b>Quotes and invoices</b> and <b>Client portal</b> are in the Deals tab."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "In the client portal, clients see their quotes and invoices (not drafts), download the files you shared, correct their name and phone, choose which emails they get, and ask for a copy of their data or for it to be deleted."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If someone else saves this contact while you edit it, the form shows their version with your changes on top. Check it and save again."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Emails from or to this person in a mailbox connected under <b>Settings → Mailboxes</b> appear on the timeline by themselves, with replies marked <b>Reply</b>. <b>Show more</b> opens a long email in full."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Your sales opportunities, stage by stage. See what is open, what it is worth, what to expect and which deals need attention."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Add deal</b>, <b>Board</b> or <b>List</b>, a pipeline menu when you have more than one and, on the board, <b>Search deals</b> and <b>Everyone</b> or <b>Mine</b> (for people who see all records)."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Deals that need attention</b>: open deals with nothing logged lately, past their close date or with an overdue task."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The open value, the <b>weighted forecast</b> (each deal’s value times its stage’s win probability) and the number of open deals."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The board: one column per stage, with its deals, count, value and weighted value."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The list: every deal in a table, with filters for outcome, stage and owner."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Add a deal"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Add deal</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Enter the deal name, then choose the pipeline, stage, value, expected close date and owner."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Pick the contact and company, or create them right here: a new contact whose email is already in the CRM is matched to that person."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Create deal</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Move a deal"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Drag its card to another column."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Or open the card’s ⋮ menu and choose a stage under <b>Move to</b>, <b>Mark won</b> or <b>Mark lost…</b>. This menu works with the keyboard."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On a phone, tap <b>Move</b> on a deal and choose a stage, <b>Won</b> or <b>Lost…</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Won and lost deals leave the board. Find them in the list, or reopen them from the deal page."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To keep a deal off the attention list, log calls, meetings and notes on the deal’s own timeline."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Each column shows its first 50 deals; <b>Show … more</b> loads the rest."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Pipelines, stages, win probabilities, currency and lost reasons are set in <b>Settings → Pipelines</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Deal page"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Everything about one deal: where it stands, who is involved, what you are selling, and its tasks and history."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "At the top: change the stage, mark the deal <b>Won</b> or <b>Lost…</b>, or <b>Reopen</b> a closed one. <b>Edit</b> changes its name, pipeline, value, expected close, owner, company and custom fields."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Details</b>: pipeline, stage and its probability, value, weighted value, dates, owner and company."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Contacts</b>: everyone involved, each with a role such as Decision maker or Champion."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Line items</b>, <b>Tasks</b> and <b>Timeline</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Quotes and invoices</b> for this deal. <b>Create quote</b> starts a quote with the deal’s line items, contact and company."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Summary</b>: click <b>Summarise</b> for a short AI summary of this deal and its recent history. Check it before you rely on it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Price a deal with line items"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "In <b>Line items</b>, use <b>Add a product</b> to pick from your catalogue (or your WooCommerce products), or <b>Custom line</b> for anything else."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Set the quantity, price and discount of each line."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Save line items</b>. From then on, the deal’s value is their total."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Close a deal"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Won</b> closes it at once."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Lost…</b> asks why. Pick a reason, or choose <b>Something else</b> and type one, then click <b>Mark as lost</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Reopen</b> puts a closed deal back on the board."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "In <b>Contacts</b>, use <b>Add a contact</b>, <b>Make primary</b> and <b>Take off this deal</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Moving a deal to another pipeline puts it in that pipeline’s first stage."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Deleting a deal removes its line items and history. Its tasks stay, without the link."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The organisations your contacts work for. Link contacts and deals to a company to see everything about that account in one place."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The company list, with search, filters and the columns you choose."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Add company</b>, to create one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click a company’s name to open its page."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Add a company"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Add company</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Fill in the name, website (such as example.com), phone, industry, country (a two-letter code such as MX or US), owner and any custom fields."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Create</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To link a contact to a company, edit the contact and choose the company under <b>Company</b>. Imports and new deals can create companies too."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Company details work in the contacts’ advanced filter and in lead scoring."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Company page"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Everything about one company: its details, the people who work there, its deals, tasks and history."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Details</b>: website, phone, industry, country, owner and custom fields. <b>Edit</b> changes them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The company’s logo beside its name, taken from its own website, when logos are on."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Registry</b>: the company’s legal name, number, status and registered address from a public registry, with the date they were checked."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Contacts</b> at this company. <b>Open in Contacts</b> shows them in the full contact list, where you can filter, tag or export them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Deals</b>, <b>Tasks</b> (with <b>Add task</b>) and the <b>Timeline</b>, where you log notes, calls, meetings and emails."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Quotes and invoices</b> for this company. <b>Quote</b> and <b>Invoice</b> start a new one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Summary</b>: click <b>Summarise</b> for a short AI summary of this company and its recent history. Check it before you rely on it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Look a company up in a registry"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On the <b>Registry</b> card, click <b>Look up in a registry</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose the registry, type the company’s name or registered number and click <b>Search</b>. Only what you type is sent to the registry."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Use this</b> beside the right company. Its details are kept with today’s date; the name you gave the company stays as it is."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Refresh</b> fetches the details again, and <b>Remove</b> forgets them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Logos and each registry are off until a CRM Admin turns them on in <b>Settings → Company data</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Deleting a company keeps its contacts; they just no longer have a company."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Only CRM Admins and Managers can delete companies."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The quotes you send and the invoices you bill. Each one has its own page for the client, where they can print it, accept or decline a quote, and see how to pay an invoice."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Quotes</b> or <b>Invoices</b>, with search, filters and the columns you choose."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>New quote</b> or <b>New invoice</b>, to start one for a contact or company."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click a quote or invoice to open it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Send a quote"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>New quote</b>, choose the contact or company, and click <b>Create draft</b>. On a deal page, <b>Create quote</b> starts one from the deal’s line items."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Add the line items, dates, notes and terms, then click <b>Save</b>. <b>Preview</b> shows it as your client will see it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Send…</b>. Leave <b>Email it to the client</b> ticked to email them a link, or untick it to share the link or print it yourself."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The client accepts by typing their name, or declines with an optional reason. The answer shows on the quote, the contact and the deal."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Bill a client"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open a sent or accepted quote and click <b>Create invoice</b>, or click <b>New invoice</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Check the lines and the due date, then click <b>Issue…</b>. Issuing gives the invoice its number and freezes it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "When the money comes in, click <b>Record payment…</b>. The invoice becomes <b>Partly paid</b> or <b>Paid</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A quote gets its number when it is first sent, and an invoice when it is issued. Numbers never repeat. Set the prefixes, your business details, taxes and payment instructions in <b>Settings → Quotes and invoices</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Changing a sent quote takes it back to draft until you send it again. An accepted quote and an issued invoice cannot be changed: duplicate the quote, or void the invoice and issue a new one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Clients print the page or save it as a PDF with their browser. The paper size is set in Settings."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Invoices past their due date become <b>Overdue</b>. To be emailed when a client accepts, declines or pays, make an automation with that trigger and a <b>Notify the team</b> step."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "With WooCommerce, clients can pay invoices online with your shop’s payment methods. Turn it on in Settings; payments are recorded on the invoice."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Clients with portal access also find their quotes and invoices in the client portal."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Quote or invoice page"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "One quote or invoice: who it is for, its lines and totals, and everything that happened to it. Change it, send it, and record what the client answered or paid."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "At the top, depending on where it stands: <b>Send…</b>, <b>Issue…</b> or <b>Email…</b>, <b>Record payment…</b>, <b>Create invoice</b>, <b>Preview</b>, <b>Copy link</b>, <b>Duplicate</b>, <b>Void</b> and <b>Delete</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Details</b>: who it is for, the title, contact, dates, owner, whether prices include tax, and the deal."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Line items</b> with the totals, <b>Notes and terms</b>, <b>Payments</b> on invoices, and <b>History</b>, which shows when it was sent, first opened by the client, and answered or paid."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Record payment…</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Enter the amount, the date, the method and a reference if you have one, then click <b>Record payment</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To undo a mistake, remove the payment under <b>Payments</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The name and address are copied from the contact and company. <b>Fill in again from the contact and company</b> brings in their latest details."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A sent quote or issued invoice keeps the business details it went out with, even if you change them in Settings later."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "You can delete a quote unless it was accepted, and an invoice only while it is a draft. An issued invoice with no payments can be voided: it keeps its number and stays on record."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If someone else saves this document while you edit it, you are told before anything is overwritten."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Every follow-up in one list: calls to make, quotes to send, people to check on. Tasks keep anything from slipping."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Tasks grouped by when they are due: <b>Overdue</b>, <b>Today</b>, <b>Upcoming</b>, <b>No date</b> and <b>Done</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Mine</b> or <b>Everyone</b>, to see your tasks or the whole team’s."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Add task</b>, and a link to the contact, company or deal of each task."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Add task</b> here, on Today, or on a contact, company or deal page."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Enter what to do, when it is due, its priority (Low, Normal or High), who it is assigned to and any notes."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Add task</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Tick a task to mark it done, and untick it to reopen it. Click a task to edit it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Completed tasks appear on the timeline of their contact, company or deal."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "An overdue task on a deal puts that deal on the attention list."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To be reminded on your phone or computer, open the phone app, click <b>This device</b> and tick <b>Remind me of my tasks on this device</b>. An admin turns push reminders on first."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Send newsletters and announcements to your lists and segments, see who clicked, and keep the people who opted out off every send."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Campaigns</b>: drafts, scheduled, sending and sent campaigns, with <b>New campaign</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Templates</b>: designs you reuse. A new campaign can start from one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Send log</b>: every email the CRM sent or tried to send, with its status and why one did not go."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Do-not-email list</b>: addresses that never get marketing email. Bounces, spam complaints and unsubscribes are added on their own; you can also add an address by hand or remove one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A warning at the top when something stops campaigns from going, such as a missing postal address or connection key."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Send your first campaign"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "In <b>Settings → Email</b>, fill in the sender and the postal address, choose how email is sent and click <b>Send test</b>. Fix anything the DNS records check flags under the sender."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>New campaign</b>, give it a name, pick a starting design and click <b>Create campaign</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Write the subject, choose the lists and segments it goes to, and click <b>Save</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Edit content</b> to write the email in the block editor, then save and come back."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Send yourself a test, then click <b>Send or schedule…</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Campaigns go only to contacts who gave consent to email or are subscribed to a list. Anyone who unsubscribed, withdrew consent, objected or bounced is left out, and checked again just before each email goes."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Every campaign has an unsubscribe link and your postal address in its footer, and a one-click unsubscribe header for Gmail and Yahoo."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Emails go out in batches every few minutes, up to the number per hour in <b>Settings → Email</b>. A site with little traffic sends more evenly with a real cron job."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Opens are only an estimate: mail apps load images on their own. Clicks are the figure to trust."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Email settings"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/store.9964f541.js:3
 msgid "Segments"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "One campaign: what it says, whom it goes to and, once sent, how it did."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Before you send"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Details</b>: the subject, the preview text shown after it in most inboxes, and the sender. Turn on <b>Test a second subject on half the audience</b> to compare two subjects."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Audience</b>: lists and segments to send to and to leave out, with how many contacts it reaches right now."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Content</b>: a preview on a computer or a phone. <b>Edit content</b> opens the block editor; type {{first_name}} or use the people button in the toolbar to personalise."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Send or schedule"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Send or schedule…</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Choose <b>Now</b>, or <b>Later</b> and a date and time in your site’s time zone."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A scheduled campaign can go back to draft with <b>Unschedule</b>. While it sends you can <b>Pause</b>, <b>Resume</b> or <b>Cancel campaign</b>. An email already sent cannot be taken back."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "After it is sent"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "How many were sent and delivered, the share who clicked, unsubscribes and emails that did not go and, with open tracking on, an estimate of opens."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Clicks per link</b> and, for a subject test, how each subject did."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Recipients</b>: everyone it went to, with their status. Use the audience filter <b>Campaign</b> in a segment to follow up on who clicked or did not."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Duplicate</b> starts a new draft with the same content and audience. <b>Delete</b> removes a draft, sent or cancelled campaign with its report and send log."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "How sales, your team, your marketing and your store are doing over a period, one tab per report. Every tab downloads as CSV."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The tabs"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Pipeline</b>: how much is open, what you won and lost, how fast deals close and why they are lost."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Activity</b>: calls, meetings, notes and emails logged and tasks done, by person and over time."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Sources</b>: new contacts and won deals by where people first came from, by campaign and by the first form they sent."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Email</b>: campaigns, automation emails and cart reminders sent, delivered, opened, clicked, unsubscribed, bounced and marked as spam, over time and by email."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Automations</b>: how many people started, finished, stopped or failed each automation."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Store</b> (with WooCommerce or Easy Digital Downloads): revenue, orders and customers by RFM segment and by your saved segments."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Quotes and invoices</b>: quotes sent and accepted, the acceptance rate, what you invoiced and collected, and what is outstanding and overdue today."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Data quality</b>: how many contacts have each data-quality issue, such as a throwaway email or a name in capitals. Click an issue to see those contacts."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Lead scoring calibration</b> opens the Scoring screen’s check of how well your grades predict sales."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The pipeline report"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Pipeline</b> (one, or <b>All pipelines</b>) and <b>Closed and created in</b>: the last 30 or 90 days, the last 12 months, this year or custom dates."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Open pipeline</b> with its weighted value, <b>Won</b> and <b>Lost</b> in the period, <b>Win rate</b>, <b>Average won deal</b>, <b>Time to win</b> and <b>New deals</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Forecast by expected close</b>: open and weighted value by month, with Past due, Later and No close date."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Open deals by stage</b> and <b>Why deals were lost</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Read the reports"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Pick the period: it stays the same as you switch tabs."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Check <b>Past due</b> in the forecast: those deals should have closed already. Update their close dates or close them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Compare the win rate and time to win with earlier periods to see whether your process is improving."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Look at the lost reasons: the top reason is often the most useful thing to fix."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On <b>Sources</b>, compare new contacts with won deals: a source that brings many contacts but few sales may not be worth what it costs."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Download CSV</b> to open a tab’s figures in a spreadsheet."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The weighted value multiplies each deal by its stage’s win probability, set in <b>Settings → Pipelines</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Periods are in the site’s time zone. Over time, rows are days for a month or less, weeks up to six months, then months, then years."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Emails count by the day they were sent. Opens are an estimate: mail apps open some emails on their own."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Data quality</b> shows how things stand now, so it has no period."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If sales users see only their own records, every report counts only what they can see: their own and unassigned records, and the activity, emails, runs and orders of those."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Your store’s customers, seen as people: who buys, how often, how much and, with WooCommerce, the carts left at the checkout."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Totals: customers, paid orders, revenue less refunds and average order."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Customers by recency and frequency</b>: a heatmap where 5 is the most recent and the most frequent. Select a number to see those customers."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Top right are your champions. Top left bought often but not lately: win them back. Bottom right are new customers worth a second order."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Segments</b>: eleven groups from Champions to Lost, with their customers and revenue. Click a segment to see its contacts."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 #: build/store.9964f541.js:3
 msgid "Abandoned carts"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Abandoned and recovered carts, their value, the <b>Recovery rate</b> and carts <b>Waiting to be recovered</b>, for the last 7, 30 or 90 days."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The list of saved carts by status: shopping, abandoned, recovered, bought or lost."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Recovery emails</b>: up to three reminders after a cart is abandoned. Set how many hours after each one goes, turn each on or off, and click <b>Edit email</b> to change its words and design."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Only people who see all records get this tab."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Settings (CRM Admins)"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Turn on <b>Sync orders from WooCommerce</b> and click <b>Save settings</b>. Every order then adds or updates the buyer’s contact."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Import past orders</b> to bring in your history. Keeping this page open speeds it up."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Optionally turn on <b>Save carts at checkout</b> and choose when shoppers are asked first."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To remind shoppers, also turn on <b>Send recovery emails</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Optionally move buyers to the Customer stage after their first paid order, and add a won deal for each new paid order so store sales count in the deal reports."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Orders stay in WooCommerce; the CRM keeps a copy of the figures it needs."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Selling with Easy Digital Downloads? Turn it on in Settings, under Integrations, and its orders count here too."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "RFM scores compare each customer with your others and update every night, and straight away after a new order."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A recovery email goes only while the cart is still abandoned, and never to shoppers who unsubscribed, withdrew consent, objected, bounced or chose not to have their cart saved."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Abandoned carts and their settings need WooCommerce."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Lead scoring tells you whom to follow up first. Every contact gets a fit score (who they are) and an engagement score (what they did lately), which together make a grade from A1 to D4."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Overview</b>: the grade matrix (select a number to see those contacts) and the leads newly qualified in the last 14 days."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Fit rules</b>: points for who a contact is, such as job title, email type, company details or tags. Fit runs from A (75 points or more) to D."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Engagement rules</b>: points for what contacts do, such as page views, forms, email clicks, calls or orders. Engagement runs from 1 (75 points or more) to 4, and fades over time."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Thresholds</b>: when a contact counts as qualified, which stage they move to, and the scoring options."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Templates</b>: ready-made rules for six kinds of business, for CRM Admins."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Calibration</b>: how often each grade turns into a customer, to check that your rules predict sales."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Set up scoring"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open <b>Templates</b>, pick the one closest to your business and click <b>Preview the impact</b>, then <b>Use this template</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Adjust the rules on <b>Fit rules</b> and <b>Engagement rules</b>. Use limits so an open browser tab cannot make a lead look hot."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Preview the impact</b> to see how grades would change, then <b>Save and re-score</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On <b>Thresholds</b>, decide when a contact is qualified and which stage they move to."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Read the grade matrix"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Call the top-left corner first: A1 and A2 are the right people and very engaged."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A3 and A4 are the right people but not ready yet: nurture them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "D1 and D2 are very engaged but a poor fit, often students, job seekers or competitors."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On a contact’s page, <b>Why this score?</b> lists every rule and point behind their grade."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Grades appear once both fit and engagement have rules."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Only CRM Admins can change rules, thresholds and templates; everyone who sees reports can view this page."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Use scores only to decide whom to follow up first, never for prices, eligibility, credit, insurance or hiring."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Forms bring new contacts into the CRM from your website: your own Stedica CRM forms, and forms you already have in other form plugins."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Your Stedica CRM forms, each <b>On</b> or <b>Off</b>, and <b>New form</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Forms from other plugins</b>: forms in WPForms, Gravity Forms, Fluent Forms, Contact Form 7, Formidable Forms, Ninja Forms and Elementor Forms, forms built in Stedica Surveys, and the lead forms of Stedica Surveys, each with <b>Connect</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Capture leads from your site"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>New form</b>, set it up and click <b>Create form</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "In the block editor, add the <b>Stedica CRM form</b> block to a page and choose your form. It can show in the page, in a pop-up opened by a button, or slide in after a delay."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Or connect a form from another plugin: click <b>Connect</b>, check where each field goes, turn it <b>On</b> and save."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Nothing is saved from another plugin’s form until you connect it and turn it on."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A new email address creates a contact. For someone already in the CRM, only empty fields are filled in."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Spam is filtered without a captcha."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Forms from other plugins appear as soon as they exist. Elementor forms are found on the pages and templates they are on, so they can be connected before anyone sends them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
-msgid "A form built in Stedica Surveys can also be connected from its Entries screen there. Its answers appear on the contact’s timeline, with a link to the entry."
+#: build/manual.b5ba9fa6.js:1
+msgid "A form built in Stedica Surveys can also be connected from its Entries screen there."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
+msgid "Each submission from a connected form goes on the contact’s timeline with its answers. Where the form plugin keeps the entry, the timeline links to it. Password fields are never kept."
+msgstr ""
+
+#: build/manual.b5ba9fa6.js:1
 msgid "The Stedica CRM form block is for short lead forms. For longer forms, with steps, file uploads, calculations or payments, build the form in Stedica Surveys & Forms and connect it here. With that plugin active, the block links to it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Form setup"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Here you decide what a form asks, what consent it records, and what happens to the people who send it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Set up the form"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Fields</b>: click <b>Add field</b>, give each a label and type, and choose under <b>Save to</b> which contact field or custom field it fills. Tick <b>Required</b> where needed."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Consent</b>: choose what to ask consent for, such as email marketing, and write the consent statement. Its exact wording is stored with every consent."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>When someone sends it</b>: tags to add, a list to join, and the stage and owner for new contacts."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Button and confirmation</b>: the button label, and a thank-you message or a page to send people to."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Save, then add the form to a page with the Stedica CRM form block or the shortcode shown at the bottom."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A form from another plugin"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Under <b>Where each field goes</b>, check each suggestion; fields set to <b>Do not save</b> are left out of the CRM. To record consent, set the form’s checkbox to <b>Consent checkbox</b> and use the same statement here as on the form."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The <b>Entries</b> tab shows the latest submissions, whether each was saved, and what people sent. A submission needs an email address or a name to be saved."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Only people who tick the consent box join the list, and anyone who unsubscribed stays unsubscribed."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Make the consent box required only when consent is the point of the form, such as a newsletter. Getting in touch should not depend on agreeing to marketing."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A form turned <b>Off</b> saves nothing and disappears from your pages."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "An automation does the follow-up for you. When something happens to a contact, such as joining a list, placing an order or reaching a score, it waits, sends emails, tags, creates tasks and tells your team, one contact at a time."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Your automations, with what starts each one, when it was last changed, whether it is <b>On</b>, <b>Paused</b> or a <b>Draft</b>, and how many contacts started and finished it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>New automation</b>: start from a recipe, from scratch or from a file exported from Stedica CRM."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Use the status menu to show only the drafts, or only the automations that are on or paused."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Make your first automation"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>New automation</b> and pick a recipe, such as <b>Welcome series</b>. It comes in as a draft with its emails written."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Check what starts it and each step. Steps with something to finish are marked; click one to fill it in on the right."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On each <b>Send an email</b> step, click <b>Write this email</b> and change the email to sound like you."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Save</b>, then <b>Turn on</b>. From then on, contacts who meet the trigger start it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Automation emails go only to contacts who gave consent to email or are subscribed to a list. Anyone who unsubscribed, withdrew consent, objected or bounced is skipped, and the automation carries on with the next step."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Steps run every few minutes with WordPress’s scheduled tasks, and straight after a form is sent when that form starts an automation. Dates and segments are checked every hour."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "WordPress’s scheduled tasks need visits to the site, and a page cache makes those rare. When automations fall more than 15 minutes behind, <b>Tools → Site Health</b> says so and shows the cron job to ask your host for."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "When a contact is deleted or erased, they leave every automation and its record of what was done for them goes too."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Changes to automations are recorded in the <b>Activity log</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "One automation: what starts it, the steps it takes, who is in it and how it did."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Build the flow"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Starts when</b>, at the top, is the trigger. Click it to choose what starts the automation and, under <b>A contact can go through it</b>, whether a contact may start it <b>Only once</b>, <b>Again after finishing</b> or <b>Every time</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>+</b> between two steps to add one there. Click a step to change it on the right; its menu moves it up or down or deletes it, and duplicates it unless it splits the flow."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>If/else</b> and <b>Wait for something to happen</b> split the flow in two. Each branch carries on to its own end, and the steps that came after move into the first branch."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A <b>Goal</b> is where contacts jump to as soon as it happens, from any step before it on their own branch; for example, skip the rest of the reminders once they buy. Contacts down another branch never jump to it, so give each branch its own goal if they all need one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Notify the team</b> emails the contact’s owner, users you choose, or up to 10 email addresses, such as a shared team inbox. The email links to the contact, which only CRM users can open."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Notes for your team</b> is for what the automation is for. Contacts never see it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Turn it on and change it"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Save</b>. A step with something left to finish is marked in the flow; click it to see what."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Turn on</b>. While it is on, the trigger cannot change. <b>Pause</b> stops new contacts from starting it and holds everyone in it where they are, and emails waiting to go are not sent."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Saving a change to an automation that is on makes a new version. People already in it finish the version they started; new people get the latest."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The <b>⋮</b> menu duplicates the automation, exports it to a file for another site, or deletes it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "People and figures"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>People</b>: who is in the automation now, who finished, stopped or failed, and <b>What did the automation do?</b> for each one. <b>Take out</b> stops it for one contact."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "An automation that starts with <b>Added by hand</b> takes people from <b>Add a contact</b> here, from <b>Add to an automation</b> on a contact’s page, or from the same bulk action on the contact list."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Totals and versions</b>: how many are in it, finished, stopped and failed, and each version with how many contacts are on it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On a phone you can see the flow, turn the automation on and pause it. Edit it on a larger screen."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Bring contacts in from a CSV file exported from Excel, Google Sheets or another CRM. People already in the CRM are matched by email address."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Under <b>Move from another system</b>, choose where your contacts are now: another CRM or email plugin on this site, HubSpot, Mailchimp, or the site’s own WordPress users."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "For HubSpot, paste a private app access token; for Mailchimp, an API key. The key is used only while the import runs and is never saved. For WordPress users, choose the roles to import."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Check what will come over: how many contacts, companies, tags and notes, each list with its members, and where each value goes. Choose <b>Create a new field</b>, an existing field or <b>Do not import</b> for each one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If these people agreed to receive email from you, tick the consent box so subscribed members join their lists. Without it, nobody is added to a list."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Import contacts</b> and keep the page open until it finishes. The report shows what came over, including unsubscribes, bounces and notes."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "What a move brings over"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Contacts with their names, phone, job title, company and stage; tags; lists with each member’s status; custom fields; and notes."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Other plugins on this site are read straight from their tables, so they can be deactivated first. Nothing is changed in them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Unsubscribes come over as unsubscribes, and people who unsubscribed from all email get their email consent recorded as withdrawn. Bounced and complained addresses are suppressed. Nobody who said no is subscribed again."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Running the same import again adds nothing twice: tags, lists and companies are matched by name, and each note is added once."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "WordPress users become contacts linked to their accounts, with the billing phone, company and country from WooCommerce. Only people who may list the site’s users can import them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Import a file"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Choose a CSV file</b>. The first row must hold the column names; files can have up to 200,000 rows."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Match each column to a contact field. The CRM suggests matches from English or Spanish column names. Set columns you do not need to <b>Do not import</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Under <b>When an email address is already in the CRM</b>, choose to update the existing contact (empty cells never erase data) or skip the row."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Optionally tag every imported contact, and choose an owner and a stage for new contacts."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To add everyone to a list, choose it and confirm they agreed to receive messages from you."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Import contacts</b> and keep the page open until it finishes."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "You need at least one column for Email, First name, Last name or Full name. A full name column can be split into first and last names."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A company column links contacts to companies, creating any that are new. A tags column adds tags, separated by commas."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "When it finishes you see how many contacts were created, updated and skipped. <b>Download all problems as CSV</b> gives you the rows to fix and import again."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "People who unsubscribed from the list, withdrew email consent or objected are never added to it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The uploaded file is deleted when the import finishes."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Who did what in the CRM, and when: a record for accountability and for answering “who changed this?”."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "One line per event: <b>When</b>, <b>Who</b>, <b>What</b> they did, and the record or setting involved."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Events include records created, changed, imported, exported, merged and deleted, consent recorded by hand, changes to settings, stages, fields and scoring, automations turned on or paused, quotes and invoices sent, answered, voided and paid, and client portal access and files."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "For changes, the names of the fields that changed."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "It stores field names, never their values, so it keeps no personal data that you later erase."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Entries are kept for 90 days by default. Change it in <b>Settings → General</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Only CRM Admins and Managers can see the activity log."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A checklist of what to do after installing, so you start working soon and nothing important is missed. Nothing in the CRM waits for it: every page works whether you finish it or not."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "How many steps are done, and the next one, already open."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Start here</b>: what most sites need first."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>When you are ready</b>: what you can add later. These never keep the card on <b>Today</b> open."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Work through a step"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click a step to open it and read what it is for."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Fill it in here, or click its button to go to the right page. <b>Back to setup</b> at the top of that page brings you back."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Most steps tick themselves when the site shows they are finished. For the rest, click <b>Mark as done</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "If a step does not apply to you, click <b>Skip for now</b>. <b>Undo</b> brings it back."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Only people who manage settings see this page and the card on <b>Today</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Hide from Today</b> puts the card away. To come back here, open <b>Settings</b>, stay in the <b>General</b> section and click <b>Open the setup checklist</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A site that already had contacts when this list arrived starts with the card hidden."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Shape the CRM to your business: how it works for your team, the information you keep, and how deals and tracking behave. Only CRM Admins can change settings."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "The sections"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>General</b>: the phone app’s address, whether sales users see only their own and unassigned records, how long the activity log is kept, task reminders on phones and computers, and whether deleting the plugin deletes all CRM data."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Custom fields</b>: the extra information you keep on contacts, companies and deals, such as plan, budget or birthday. Tick <b>Sensitive information</b> for health, beliefs, finances and similar details."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Lifecycle stages</b>: the steps of your sales process, from Subscriber to Customer. Rename, reorder, add or remove them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Pipelines</b>: your deal pipelines, their stages and win probabilities, the currency, when a deal needs attention, and lost reasons."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Products</b>: the catalogue for deal line items."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Quotes and invoices</b>: your business details and logo, numbering, taxes, validity and due dates, the notes and terms new ones start with, how to pay, the paper size and paying online."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Tags & lists</b>: rename, add or delete tags, and manage lists with their subscribed, unsubscribed and waiting counts. Tick <b>On the preferences page</b> for lists anyone who gets your emails may join."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Email</b>: the sender, the postal address for the footer, a check of your sending domain’s DNS records, the connections that send your email, click and open tracking, double opt-in and how many emails go per hour."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Mailboxes</b>: shared mailboxes the CRM reads, so emails with your contacts appear on their timelines."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Integrations</b>: the plugins the CRM listens to, such as course, membership, booking and support plugins, the abilities AI assistants may use, and AI assist. Each is off until you turn it on."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Company data</b>: company logos, the public registries you can look companies up in, the Companies House key, and the check that email domains take mail."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "<b>Tracking & privacy</b>: website activity (off until you turn it on), visitor rules by region, how long visits are kept, and page groups."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Connect the plugins you use"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open <b>Integrations</b>. Plugins active on your site can be ticked; the others say <b>Not active on this site</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Tick the plugins to listen to and click <b>Save settings</b>. From then on, what people do in them appears on their contact’s timeline."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "With Easy Digital Downloads, click <b>Import past orders</b> to bring in your history."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Start automations from the new triggers under Courses, Memberships, Subscriptions, Bookings, Support and Surveys, and give them points on the Scoring screen."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Connect a mailbox"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open <b>Mailboxes</b> and click <b>Add a mailbox</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Enter its name and email address, the <b>IMAP server</b>, <b>Port</b> and <b>Security</b> your provider gives, the <b>User name</b> and the <b>Password</b>. Use an app password if your provider offers one."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Under <b>Folders</b>, list the folders to read, one per line. Up to five. Add your Sent folder to log the mail you send, or put a listed mailbox’s address in Bcc."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Test connection</b>, then <b>Save mailbox</b>. The CRM reads it every five minutes; <b>Check now</b> reads it at once."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Check your sending domain"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Open <b>Email</b>. Under the sender, the CRM checks SPF, DKIM and DMARC for the domain of your <b>From address</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "For a record that is missing or wrong, it says what to change, and gives the values to copy when it knows them; otherwise it sends you to your email provider for them. Make the change where your domain’s DNS is managed."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "To check DKIM, enter your provider’s selector under <b>DKIM selector (optional)</b> and save."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Click <b>Check again</b>. Changes can take from a few minutes to a day to show."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Set up the CRM for the first time"
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On <b>Lifecycle stages</b> and <b>Pipelines</b>, name the steps the way your team talks about them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On <b>Custom fields</b>, add the information you need beyond name, email and phone."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On <b>Tags & lists</b>, create the lists people can join, such as a newsletter."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "On <b>General</b>, decide whether sales users see only their own records, then give your team CRM roles in WordPress <b>Users</b>."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Removing a stage that holds contacts or deals asks where to move them."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A custom field’s type cannot change once it holds values. Sensitive fields stay out of exports and lead scoring."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Nobody is tracked until they allow statistics in a cookie banner that supports the WP Consent API, so install one before you turn this on."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Integrations add people they do not know as contacts, matched by WordPress account or email address. They never subscribe anyone to a list or record consent."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Abilities act as the WordPress user the AI assistant signed in as, and can do only what that user’s CRM role allows."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "AI assist sends a record to the AI service connected to WordPress only when someone clicks <b>Summarise</b> or <b>Draft with AI</b>. Email addresses, phone numbers and custom fields are never sent."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "A mailbox logs only email from or to people already in the CRM, and never marks mail as read, moves it or deletes it. Everyone who can see a contact can read the email logged on it."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Push reminders go through each browser’s own push service, encrypted so it cannot read them. Each person turns them on for their own devices under <b>This device</b> in the phone app."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "Logos come only from each company’s own website. A registry receives only what someone types in the lookup; the SEC also receives your site’s name and admin email, as it asks."
 msgstr ""
 
-#: build/manual.757efd4d.js:1
+#: build/manual.b5ba9fa6.js:1
 msgid "There is no manual for this page yet."
 msgstr ""
 

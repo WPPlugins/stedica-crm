@@ -128,25 +128,21 @@ final class Fluent_Forms extends Provider {
 	 * @return array{answers: list<array{0: string, 1: string}>, entry?: array{id: int, url: string, plugin: string}}
 	 */
 	private static function context( $entry_id, string $form_id, array $inputs, array $values ): array {
-		$context = array( 'answers' => self::answers( $inputs, $values ) );
-		$entry   = is_numeric( $entry_id ) ? (int) $entry_id : 0;
-		if ( $entry > 0 ) {
-			$context['entry'] = array(
-				'id'     => $entry,
-				'url'    => admin_url( 'admin.php?page=fluent_forms&route=entries&form_id=' . (int) $form_id . '#/entries/' . $entry ),
-				'plugin' => self::key(),
-			);
-		}
-		return $context;
+		$entry = is_numeric( $entry_id ) ? (int) $entry_id : 0;
+		return self::timeline(
+			self::answers( $inputs, $values ),
+			$entry,
+			admin_url( 'admin.php?page=fluent_forms&route=entries&form_id=' . (int) $form_id . '#/entries/' . $entry )
+		);
 	}
 
 	/**
 	 * Submitted values as label and answer: an option's label for its value, "Yes" for a ticked
-	 * agreement box. Passwords and empty answers are left out.
+	 * agreement box. Passwords are left out.
 	 *
 	 * @param list<array{key: string, label: string, type: string, element: string, options: array<string, string>}> $inputs Inputs.
 	 * @param array<string, mixed>                                                                                    $values Values by key.
-	 * @return list<array{0: string, 1: string}>
+	 * @return list<array{0: string, 1: string|list<string>}>
 	 */
 	private static function answers( array $inputs, array $values ): array {
 		$answers = array();
@@ -154,26 +150,11 @@ final class Fluent_Forms extends Provider {
 			if ( 'input_password' === $input['element'] || ! isset( $values[ $input['key'] ] ) ) {
 				continue;
 			}
-			$value = $values[ $input['key'] ];
-			if ( in_array( $input['element'], self::AGREEMENT, true ) ) {
-				$shown = is_scalar( $value ) && '' !== (string) $value && '0' !== (string) $value ? __( 'Yes', 'stedica-crm' ) : '';
-			} else {
-				$items = array();
-				foreach ( is_array( $value ) ? $value : array( $value ) as $item ) {
-					foreach ( is_array( $item ) ? $item : array( $item ) as $part ) {
-						if ( is_scalar( $part ) && '' !== trim( (string) $part ) ) {
-							$items[] = $input['options'][ (string) $part ] ?? (string) $part;
-						}
-					}
-				}
-				$shown = implode( wp_get_list_item_separator(), $items );
-			}
-			if ( '' !== trim( $shown ) ) {
-				$answers[] = array( mb_substr( $input['label'], 0, 190 ), mb_substr( $shown, 0, 1000 ) );
-			}
-			if ( count( $answers ) >= 50 ) {
-				break;
-			}
+			$value     = $values[ $input['key'] ];
+			$answers[] = array(
+				$input['label'],
+				in_array( $input['element'], self::AGREEMENT, true ) ? self::ticked( $value ) : self::option_labels( $value, $input['options'] ),
+			);
 		}
 		return $answers;
 	}

@@ -4,7 +4,7 @@ Tags: crm, contacts, sales pipeline, lead scoring, customer management
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.18.0
+Stable tag: 1.18.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -237,6 +237,11 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 
 == Changelog ==
 
+= 1.18.1 =
+* The contact's timeline now shows the answers of each submission from WPForms, Gravity Forms, Formidable Forms, Ninja Forms, Elementor forms and Contact Form 7, with choices by their labels and passwords left out. Where the form plugin keeps the entry (Gravity Forms, Formidable, Ninja Forms, and WPForms with entries), it links to it.
+* Fix: password fields in a connected form plugin's form are no longer kept anywhere in the CRM, including its log of form entries. Before, their values were saved in that log; updating removes them from it.
+* Fix: Gravity Forms entries that Gravity Forms marks as spam no longer create contacts, and Formidable repeater rows no longer show up as forms to connect.
+
 = 1.18.0 =
 * Automations started by a form submission now run as soon as the visitor's request ends, so confirmation emails and other first steps no longer wait for the next WP-Cron visit.
 * Site Health has a new check, "Stedica CRM background tasks", that warns when automations are running late and says how to fix it.
@@ -463,6 +468,9 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 * First release: contacts, companies, roles, activity log, settings, the wp-admin app and the installable mobile app, in English and Spanish (Mexico).
 
 == Upgrade Notice ==
+
+= 1.18.1 =
+The contact's timeline shows the answers from WPForms, Gravity Forms, Formidable, Ninja Forms, Elementor and Contact Form 7 submissions, with a link to the entry where there is one. Passwords are removed from the form entries log, and Gravity Forms spam no longer creates contacts.
 
 = 1.18.0 =
 Form automations run right after each submission, a Site Health check for late tasks, team notices to email addresses, and fixes for choice fields and Fluent Forms in columns. Needed for the Zoom registration wizard in Stedica CRM Premium 1.18.0.

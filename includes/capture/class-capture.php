@@ -401,6 +401,49 @@ final class Capture {
 	}
 
 	/**
+	 * Takes the values of password fields out of entries already logged. Before 1.18.1 the
+	 * entries of connected forms kept them. A password field is known by its type in the
+	 * form's fields; log() keyed each value by the field's label, or its key without one.
+	 *
+	 * @since 1.18.1
+	 */
+	public static function forget_logged_passwords(): void {
+		global $wpdb;
+		$entries = Schema::table( 'form_entries' );
+		$forms   = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, fields FROM %i WHERE provider <> %s', Schema::table( 'forms' ), 'builtin' ), ARRAY_A );
+		foreach ( $forms as $form ) {
+			$secret = array();
+			$fields = json_decode( (string) $form['fields'], true );
+			foreach ( is_array( $fields ) ? $fields : array() as $field ) {
+				if ( is_array( $field ) && in_array( strtolower( (string) ( $field['type'] ?? '' ) ), Provider::SECRET_TYPES, true ) ) {
+					$secret[ (string) ( $field['key'] ?? '' ) ]   = true;
+					$secret[ (string) ( $field['label'] ?? '' ) ] = true;
+				}
+			}
+			unset( $secret[''] );
+			if ( ! $secret ) {
+				continue;
+			}
+			$after = 0;
+			do {
+				$rows  = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, data FROM %i WHERE form_id = %d AND id > %d ORDER BY id LIMIT 500', $entries, (int) $form['id'], $after ), ARRAY_A );
+				$batch = count( $rows );
+				foreach ( $rows as $row ) {
+					$after = (int) $row['id'];
+					$data  = json_decode( (string) $row['data'], true );
+					if ( ! is_array( $data ) ) {
+						continue;
+					}
+					$kept = array_diff_key( $data, $secret );
+					if ( count( $kept ) < count( $data ) ) {
+						$wpdb->update( $entries, array( 'data' => (string) wp_json_encode( (object) $kept ) ), array( 'id' => $after ), array( '%s' ), array( '%d' ) );
+					}
+				}
+			} while ( 500 === $batch );
+		}
+	}
+
+	/**
 	 * Moves a merged contact's entries to the surviving contact.
 	 *
 	 * @param int $from Merged contact.

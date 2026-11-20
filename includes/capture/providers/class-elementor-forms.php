@@ -16,6 +16,9 @@ defined( 'ABSPATH' ) || exit;
  * forms inside page layouts; since 1.18.0 they are found by reading those layouts
  * (`_elementor_data` of pages, posts and Elementor templates), so a form can be connected
  * before its first submission. A form's id is its widget id, as in a submission.
+ *
+ * The contact's timeline gets the answers. Elementor gives no entry id at this point, so there
+ * is no link to the submission.
  */
 final class Elementor_Forms extends Provider {
 
@@ -219,13 +222,69 @@ final class Elementor_Forms extends Provider {
 				'type'  => (string) ( $field['type'] ?? '' ),
 			);
 		}
-		$settings = method_exists( $record, 'get_form_settings' ) ? array(
+		$settings    = method_exists( $record, 'get_form_settings' ) ? array(
 			'id'   => (string) $record->get_form_settings( 'id' ),
 			'name' => (string) $record->get_form_settings( 'form_name' ),
 		) : array(
 			'id'   => '',
 			'name' => '',
 		);
-		self::handle( $settings['id'], $settings['name'], $values, $fields );
+		$definitions = method_exists( $record, 'get_form_settings' ) ? $record->get_form_settings( 'form_fields' ) : array();
+		self::handle( $settings['id'], $settings['name'], $values, $fields, self::context( (array) $record->get( 'fields' ), is_array( $definitions ) ? $definitions : array() ) );
+	}
+
+	/**
+	 * What the contact's timeline shows: each field's label and readable value, "Yes" for a
+	 * ticked acceptance box, and for choices set up as "Label|value" the label picked.
+	 *
+	 * @param array<mixed> $sent        The record's fields: id, type, title, value, raw_value.
+	 * @param array<mixed> $definitions The form's field settings: custom_id, field_options.
+	 * @return array{answers: list<array{0: string, 1: string}>}
+	 */
+	private static function context( array $sent, array $definitions ): array {
+		$choices = array();
+		foreach ( $definitions as $definition ) {
+			if ( is_array( $definition ) && is_scalar( $definition['custom_id'] ?? null ) && is_string( $definition['field_options'] ?? null ) ) {
+				$choices[ (string) $definition['custom_id'] ] = self::choices( $definition['field_options'] );
+			}
+		}
+		$answers = array();
+		foreach ( $sent as $id => $field ) {
+			$type = is_array( $field ) ? (string) ( $field['type'] ?? '' ) : '';
+			if ( ! is_array( $field ) || 'password' === $type || in_array( $type, self::SKIP, true ) ) {
+				continue;
+			}
+			$key     = (string) ( $field['id'] ?? $id );
+			$options = $choices[ $key ] ?? array();
+			if ( 'acceptance' === $type ) {
+				$value = self::ticked( $field['raw_value'] ?? $field['value'] ?? '' );
+			} elseif ( $options ) {
+				$value = self::option_labels( $field['raw_value'] ?? $field['value'] ?? '', $options );
+			} else {
+				$value = $field['value'] ?? $field['raw_value'] ?? '';
+			}
+			$title     = trim( (string) ( $field['title'] ?? '' ) );
+			$answers[] = array( '' !== $title ? $title : $key, $value );
+		}
+		return self::timeline( $answers );
+	}
+
+	/**
+	 * Choices whose value differs from their label, from Elementor's one-per-line
+	 * "Label|value" list: value => label.
+	 *
+	 * @param string $typed Field options as typed in Elementor.
+	 * @return array<string, string>
+	 */
+	private static function choices( string $typed ): array {
+		$choices = array();
+		$lines   = preg_split( '/\r\n|\r|\n/', $typed );
+		foreach ( is_array( $lines ) ? $lines : array() as $line ) {
+			$parts = explode( '|', $line, 2 );
+			if ( isset( $parts[1] ) && '' !== trim( $parts[0] ) && '' !== trim( $parts[1] ) ) {
+				$choices[ trim( $parts[1] ) ] = trim( $parts[0] );
+			}
+		}
+		return $choices;
 	}
 }

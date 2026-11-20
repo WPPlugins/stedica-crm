@@ -26,6 +26,12 @@ abstract class Provider {
 	public const DETECTED_OPTION = 'stedica_crm_detected_forms';
 
 	/**
+	 * Field types whose values are never kept: not on the contact, in the entries log or in
+	 * automation runs, whatever the mapping.
+	 */
+	public const SECRET_TYPES = array( 'password', 'passwordconfirm' );
+
+	/**
 	 * Provider key, such as wpforms.
 	 */
 	abstract public static function key(): string;
@@ -165,7 +171,8 @@ abstract class Provider {
 	 *                                                                         and entry (id, url, plugin).
 	 */
 	protected static function handle( string $form_id, string $form_name, array $values, array $fields, array $context = array() ): void {
-		$form = Repo_Forms::find_connected( static::key(), $form_id );
+		$values = self::without_secrets( $values, $fields );
+		$form   = Repo_Forms::find_connected( static::key(), $form_id );
 		if ( null === $form ) {
 			self::remember( $form_id, $form_name, $fields );
 			return;
@@ -193,6 +200,103 @@ abstract class Provider {
 				$context
 			)
 		);
+	}
+
+	/**
+	 * What the contact's timeline gets from a submission, as handle()'s context: the answers,
+	 * and the entry in the form plugin when it keeps one. Labels lose their markup; empty
+	 * answers are left out; labels are cut to 190 characters and answers to 1000; 50 at most.
+	 *
+	 * @since 1.18.1
+	 * @param iterable<array{0: mixed, 1: mixed}> $pairs    Each answer as [label, value], the value as people read
+	 *                                                      it (an option's label, not its stored value). A list is
+	 *                                                      shown joined.
+	 * @param mixed                               $entry_id The plugin's entry id; 0 when it keeps none.
+	 * @param string                              $url      The entry's address in wp-admin.
+	 * @return array{answers: list<array{0: string, 1: string}>, entry?: array{id: int, url: string, plugin: string}}
+	 */
+	protected static function timeline( iterable $pairs, $entry_id = 0, string $url = '' ): array {
+		$answers = array();
+		foreach ( $pairs as $pair ) {
+			$shown = self::answer_text( $pair[1] ?? '' );
+			if ( '' === $shown ) {
+				continue;
+			}
+			$label     = is_scalar( $pair[0] ?? null ) ? trim( wp_strip_all_tags( (string) $pair[0] ) ) : '';
+			$answers[] = array( mb_substr( $label, 0, 190 ), mb_substr( $shown, 0, 1000 ) );
+			if ( count( $answers ) >= 50 ) {
+				break;
+			}
+		}
+		$context = array( 'answers' => $answers );
+		$entry   = is_numeric( $entry_id ) ? (int) $entry_id : 0;
+		if ( $entry > 0 && '' !== $url ) {
+			$context['entry'] = array(
+				'id'     => $entry,
+				'url'    => $url,
+				'plugin' => static::key(),
+			);
+		}
+		return $context;
+	}
+
+	/**
+	 * A submitted value as one line: a list's items joined with the list separator, blank
+	 * items left out.
+	 *
+	 * @since 1.18.1
+	 * @param mixed $value Value, or a list of values.
+	 */
+	protected static function answer_text( $value ): string {
+		return implode( wp_get_list_item_separator(), array_map( 'trim', self::option_labels( $value, array() ) ) );
+	}
+
+	/**
+	 * A value, or each value in a list, with stored option values swapped for their labels.
+	 * Values that are no option stay as sent; blank ones are left out.
+	 *
+	 * @since 1.18.1
+	 * @param mixed                 $value   Value, or a list of values (nested one level at most).
+	 * @param array<string, string> $options Option value => label.
+	 * @return list<string>
+	 */
+	protected static function option_labels( $value, array $options ): array {
+		$labels = array();
+		foreach ( is_array( $value ) ? $value : array( $value ) as $item ) {
+			foreach ( is_array( $item ) ? $item : array( $item ) as $part ) {
+				if ( is_scalar( $part ) && '' !== trim( (string) $part ) ) {
+					$labels[] = $options[ (string) $part ] ?? (string) $part;
+				}
+			}
+		}
+		return $labels;
+	}
+
+	/**
+	 * "Yes" for a ticked box (any value but empty or 0), nothing for one left empty.
+	 *
+	 * @since 1.18.1
+	 * @param mixed $value What the box sent.
+	 */
+	protected static function ticked( $value ): string {
+		$sent = array_diff( array_map( 'trim', self::option_labels( $value, array() ) ), array( '0' ) );
+		return $sent ? __( 'Yes', 'stedica-crm' ) : '';
+	}
+
+	/**
+	 * Values without those of password fields, known by the fields' types.
+	 *
+	 * @param array<string, mixed>                                  $values Field key => value.
+	 * @param list<array{key: string, label: string, type: string}> $fields Fields seen.
+	 * @return array<string, mixed>
+	 */
+	private static function without_secrets( array $values, array $fields ): array {
+		foreach ( $fields as $field ) {
+			if ( in_array( strtolower( (string) $field['type'] ), self::SECRET_TYPES, true ) ) {
+				unset( $values[ (string) $field['key'] ] );
+			}
+		}
+		return $values;
 	}
 
 	/**

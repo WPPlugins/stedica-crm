@@ -8,6 +8,7 @@
 namespace Stedica\CRM\DB;
 
 use Stedica\CRM\Audit\Audit;
+use Stedica\CRM\Capture\Capture;
 use Stedica\CRM\Core\Lifecycle;
 use Stedica\CRM\Core\Pipelines;
 use Stedica\CRM\Commerce\Rfm;
@@ -33,7 +34,7 @@ final class Migrations {
 	/**
 	 * The database version this release expects. Bump it with every schema change.
 	 */
-	public const DB_VERSION = 13;
+	public const DB_VERSION = 14;
 
 	public const OPTION = 'stedica_crm_db_version';
 
@@ -114,6 +115,8 @@ final class Migrations {
 			11 => array( self::class, 'drop_order_id_key' ),
 			// 13: the setup checklist stays out of the way of sites already in use.
 			13 => array( \Stedica\CRM\Setup\Setup::class, 'hide_for_existing_sites' ),
+			// 14: connected forms' entries logged before 1.18.1 lose the passwords they kept.
+			14 => array( Capture::class, 'forget_logged_passwords' ),
 		);
 	}
 
