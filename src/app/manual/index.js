@@ -196,7 +196,7 @@ const MANUALS = {
 			{
 				title: __( 'Good to know', 'stedica-crm' ),
 				items: [
-					...( data.woocommerce || data.edd ? [ __( 'Buyers also get an <b>Orders</b> card: lifetime value, paid orders, average order, RFM segment, recent orders and saved carts.', 'stedica-crm' ) ] : [] ),
+					...( data.orders ? [ __( 'Buyers also get an <b>Orders</b> card: lifetime value, paid orders, average order, RFM segment, recent orders and saved carts.', 'stedica-crm' ) ] : [] ),
 					__( 'On a phone, the sections are grouped in tabs: Timeline, Details, Deals, Tasks and Website.', 'stedica-crm' ),
 					__( 'On a phone, <b>Quotes and invoices</b> and <b>Client portal</b> are in the Deals tab.', 'stedica-crm' ),
 					__( 'In the client portal, clients see their quotes and invoices (not drafts), download the files you shared, correct their name and phone, choose which emails they get, and ask for a copy of their data or for it to be deleted.', 'stedica-crm' ),

@@ -16,6 +16,7 @@ use Stedica\CRM\DB\Repo_Contacts;
 use Stedica\CRM\DB\Repo_Deals;
 use Stedica\CRM\DB\Schema;
 use Stedica\CRM\DB\Timeline;
+use Stedica\CRM\Integrations\Integrations;
 use Stedica\CRM\Security\Scope;
 
 defined( 'ABSPATH' ) || exit;
@@ -123,7 +124,7 @@ final class Orders {
 			);
 			self::make_customer( $contact_id, $source );
 			// An invoice paid online is money for work already sold, never a new won deal.
-			if ( $live && Settings::get( 'woo_deals' ) && empty( $order['invoice'] ) && ! ( is_array( $existing ) && $existing['deal_id'] ) ) {
+			if ( $live && self::is_local( $source ) && Settings::get( 'woo_deals' ) && empty( $order['invoice'] ) && ! ( is_array( $existing ) && $existing['deal_id'] ) ) {
 				self::create_deal( $source, $order_id, $contact_id, $row );
 			}
 			// Saved carts are WooCommerce's only.
@@ -206,12 +207,59 @@ final class Orders {
 	}
 
 	/**
-	 * The stores an order can come from.
+	 * The stores an order can come from: this site's WooCommerce and Easy Digital Downloads,
+	 * and the outside stores an extension adds with `stedica_crm_order_sources` (such as
+	 * another site connected to this CRM).
 	 *
 	 * @return list<string>
 	 */
 	public static function sources(): array {
+		$sources = self::local_sources();
+		/**
+		 * Filters the outside stores orders can come from. Keys are 1 to 20 characters of
+		 * a-z, 0-9, `:`, `_` and `-`. Their orders count for lifetime value, RFM and the order
+		 * triggers, but never make deals, saved carts or category matches, which belong to this
+		 * site's own store.
+		 *
+		 * @since 1.19.0
+		 * @param array<mixed> $extra Store keys (strings; anything else is ignored).
+		 */
+		foreach ( (array) apply_filters( 'stedica_crm_order_sources', array() ) as $key ) {
+			if ( is_string( $key ) && 1 === preg_match( '/^[a-z0-9:_-]{1,20}$/', $key ) && ! in_array( $key, $sources, true ) ) {
+				$sources[] = $key;
+			}
+		}
+		return $sources;
+	}
+
+	/**
+	 * The stores on this site itself.
+	 *
+	 * @since 1.19.0
+	 * @return list<string>
+	 */
+	public static function local_sources(): array {
 		return array( 'woocommerce', 'edd' );
+	}
+
+	/**
+	 * Whether orders reach this CRM at all: from this site's WooCommerce or Easy Digital
+	 * Downloads, or from an outside store.
+	 *
+	 * @since 1.19.0
+	 */
+	public static function expected(): bool {
+		return Woo::active() || Integrations::enabled( 'edd' ) || count( self::sources() ) > count( self::local_sources() );
+	}
+
+	/**
+	 * Whether a store key is one on this site itself.
+	 *
+	 * @since 1.19.0
+	 * @param string $source Store key.
+	 */
+	public static function is_local( string $source ): bool {
+		return in_array( $source, self::local_sources(), true );
 	}
 
 	/**

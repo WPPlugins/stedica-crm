@@ -264,7 +264,11 @@ final class Rest_Store extends Rest_Controller {
 		$orders['last_order_at']  = $this->rfc3339( $orders['last_order_at'] );
 		foreach ( $orders['orders'] as &$order ) {
 			$order['ordered_at'] = $this->rfc3339( $order['ordered_at'] );
-			$order['edit_url']   = current_user_can( 'edd' === $order['source'] ? 'edit_shop_payments' : self::ORDER_CAP ) ? self::edit_url( (int) $order['order_id'], (string) $order['source'] ) : '';
+			$order['edit_url']   = '';
+			// An order from an outside store has no edit screen here.
+			if ( Orders::is_local( (string) $order['source'] ) && current_user_can( 'edd' === $order['source'] ? 'edit_shop_payments' : self::ORDER_CAP ) ) {
+				$order['edit_url'] = self::edit_url( (int) $order['order_id'], (string) $order['source'] );
+			}
 		}
 		unset( $order );
 		$carts = Carts::for_contact( (int) $contact['id'], (string) $contact['email'] );

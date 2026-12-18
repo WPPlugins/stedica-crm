@@ -456,6 +456,33 @@ final class Repo_Contacts extends Repository {
 	}
 
 	/**
+	 * Sets where a contact came from, such as a connected site's name, shown in the Lead
+	 * sources report and usable in segments. With $only_if_empty, a source already set (by
+	 * website activity or an earlier site) stays.
+	 *
+	 * @since 1.19.0
+	 * @param int    $id            Contact.
+	 * @param string $source        Source, cut to 100 characters.
+	 * @param bool   $only_if_empty Keep a source already set.
+	 */
+	public static function set_source( int $id, string $source, bool $only_if_empty = true ): bool {
+		global $wpdb;
+		$source = mb_substr( sanitize_text_field( $source ), 0, 100 );
+		if ( '' === $source ) {
+			return false;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One column write; the cache group is invalidated below.
+		$changed = $only_if_empty
+			? (int) $wpdb->query( $wpdb->prepare( "UPDATE %i SET source = %s WHERE id = %d AND source = ''", self::table(), $source, $id ) )
+			: (int) $wpdb->query( $wpdb->prepare( 'UPDATE %i SET source = %s WHERE id = %d', self::table(), $source, $id ) );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( $changed > 0 ) {
+			wp_cache_set_last_changed( self::cache_group() );
+		}
+		return $changed > 0;
+	}
+
+	/**
 	 * The contact linked to an account, if any.
 	 *
 	 * @param int $user_id Account.

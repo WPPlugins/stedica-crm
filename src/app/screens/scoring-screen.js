@@ -21,7 +21,7 @@ import { listSeparator, timeAgo } from '../i18n';
 // Offered only while a store is connected (carts: WooCommerce only); rules that already use
 // them keep working.
 const STORE_SIGNALS = [ 'order_placed', 'cart_abandoned' ];
-const storeSignal = ( key ) => appData.woocommerce || ( appData.edd && key === 'order_placed' ) || ! STORE_SIGNALS.includes( key );
+const storeSignal = ( key ) => appData.woocommerce || ( appData.orders && key === 'order_placed' ) || ! STORE_SIGNALS.includes( key );
 const LETTERS = [ 'A', 'B', 'C', 'D' ];
 const LEVELS = [ 1, 2, 3, 4 ];
 const signed = ( n ) => ( n > 0 ? `+${ n }` : String( n ) );
@@ -510,7 +510,7 @@ function EngagementRuleEditor( { rule, signals, lookup, onSave, onClose } ) {
 					<TextControl label={ __( 'Containing (leave empty for any search)', 'stedica-crm' ) } value={ value } onChange={ setValue } __next40pxDefaultSize __nextHasNoMarginBottom />
 				) }
 				{ definition?.param === 'name' && (
-					<TextControl label={ __( 'Name containing (leave empty for any)', 'stedica-crm' ) } help={ __( 'Part of the course, plan, service, ticket or survey name.', 'stedica-crm' ) } value={ value } onChange={ setValue } __next40pxDefaultSize __nextHasNoMarginBottom />
+					<TextControl label={ __( 'Name containing (leave empty for any)', 'stedica-crm' ) } help={ __( 'Part of the course, plan, service, ticket, survey or event name.', 'stedica-crm' ) } value={ value } onChange={ setValue } __next40pxDefaultSize __nextHasNoMarginBottom />
 				) }
 				<TextControl label={ __( 'Points each time', 'stedica-crm' ) } type="number" min={ -100 } max={ 100 } value={ points } onChange={ setPoints } help={ __( 'Negative points for signs of low interest, such as unsubscribing.', 'stedica-crm' ) } __next40pxDefaultSize __nextHasNoMarginBottom />
 				<CheckboxControl label={ __( 'Limit the points', 'stedica-crm' ) } help={ __( 'So an open tab or a bot cannot make a lead look hot.', 'stedica-crm' ) } checked={ limited } onChange={ setLimited } __nextHasNoMarginBottom />

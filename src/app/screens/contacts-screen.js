@@ -227,7 +227,7 @@ function ContactsList( { query } ) {
 				filterBy: false,
 				render: ( { item } ) => ( item.last_seen_at ? timeAgo( item.last_seen_at ) : '—' ),
 			},
-			...( data.woocommerce || data.edd
+			...( data.orders
 				? [
 						{
 							id: 'total_spent',
@@ -392,7 +392,7 @@ function ContactsList( { query } ) {
 					perPage: 25,
 					sort: { field: 'updated_at', direction: 'desc' },
 					titleField: 'name',
-					fields: [ 'email', 'company_id', 'lifecycle_stage', 'grade', ...( data.woocommerce || data.edd ? [ 'total_spent' ] : [] ), 'tag_ids', ...shown ],
+					fields: [ 'email', 'company_id', 'lifecycle_stage', 'grade', ...( data.orders ? [ 'total_spent' ] : [] ), 'tag_ids', ...shown ],
 				} }
 				empty={ <p className="scrm-empty">{ __( 'No contacts match. Add one, import a file, or change the filters.', 'stedica-crm' ) }</p> }
 			/>

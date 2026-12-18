@@ -41,6 +41,7 @@ final class Features {
 		'payments',
 		'external_sync',
 		'zoom',
+		'connected_sites',
 	);
 
 	/**

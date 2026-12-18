@@ -333,7 +333,7 @@ export default function ContactDetail( { id } ) {
 	const website = <WebsiteCard contactId={ contact.id } />;
 	const email = <EmailCard contactId={ contact.id } email={ emailData } onChanged={ refresh } />;
 	const automations = <ContactAutomationsCard contactId={ contact.id } reloadKey={ reloadKey } />;
-	const orders = data.woocommerce || data.edd || contact.orders_count > 0 ? <OrdersCard contactId={ contact.id } reloadKey={ reloadKey } /> : null;
+	const orders = data.orders || contact.orders_count > 0 ? <OrdersCard contactId={ contact.id } reloadKey={ reloadKey } /> : null;
 	const deals = <DealsCard query={ { contact_id: contact.id } } defaults={ { contact_id: contact.id, contact_name: contact.name, company_id: contact.company_id ?? 0 } } />;
 	const documents = <DocumentsCard query={ { contact_id: contact.id } } defaults={ { contact_id: contact.id, company_id: contact.company_id || null } } />;
 	const portal = <PortalCard contact={ contact } onChanged={ refresh } />;

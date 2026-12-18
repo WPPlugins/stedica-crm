@@ -2,9 +2,9 @@
 Contributors: stedica
 Tags: crm, contacts, sales pipeline, lead scoring, customer management
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.18.2
+Stable tag: 1.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -236,6 +236,11 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 14. The manual for the Deals page, opened from the Manual button beside the title.
 
 == Changelog ==
+
+= 1.19.0 =
+* Tested with WordPress 7.2.
+* For add-ons: orders can come from a store on another site. They count for lifetime value, customer segments, the store report and order automations, but never make deals or saved carts here. An add-on can also send in a form filled in on another site with the visitor's own consent record, set a contact's source, and bring in old records without starting automations. Stedica CRM Premium uses these for its new Connected sites.
+* No change for sites without add-ons.
 
 = 1.18.2 =
 * Fix: on sites with more than 100 forms, every form now shows in the form block, in the scoring rules and as connected on the Forms screen. Before, only the first 100 were read.
@@ -471,6 +476,9 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 * First release: contacts, companies, roles, activity log, settings, the wp-admin app and the installable mobile app, in English and Spanish (Mexico).
 
 == Upgrade Notice ==
+
+= 1.19.0 =
+Tested with WordPress 7.2. Adds what Stedica CRM Premium needs for Connected sites: one CRM for the leads of all your company's websites.
 
 = 1.18.2 =
 Sites with more than 100 forms see all of them in the form block, the scoring rules and the Forms screen.

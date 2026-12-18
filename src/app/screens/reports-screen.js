@@ -244,7 +244,7 @@ export default function ReportsScreen( { rest = [] } ) {
 			{ name: 'sources', title: __( 'Sources', 'stedica-crm' ), intro: __( 'Where new contacts and won deals came from: sources, campaigns and forms.', 'stedica-crm' ) },
 			{ name: 'email', title: __( 'Email', 'stedica-crm' ), intro: __( 'The emails sent in the period and how people responded, over time and email by email.', 'stedica-crm' ) },
 			{ name: 'automations', title: __( 'Automations', 'stedica-crm' ), intro: __( 'What each automation did in the period.', 'stedica-crm' ) },
-			...( data.woocommerce || data.edd ? [ { name: 'store', title: __( 'Store', 'stedica-crm' ), intro: __( 'Revenue, orders and customers from your store, and customers by RFM segment.', 'stedica-crm' ) } ] : [] ),
+			...( data.orders ? [ { name: 'store', title: __( 'Store', 'stedica-crm' ), intro: __( 'Revenue, orders and customers from your store, and customers by RFM segment.', 'stedica-crm' ) } ] : [] ),
 			{ name: 'documents', title: __( 'Quotes and invoices', 'stedica-crm' ), intro: __( 'Quotes sent and accepted, what you invoiced and what was collected.', 'stedica-crm' ) },
 			{ name: 'quality', title: __( 'Data quality', 'stedica-crm' ), intro: __( 'How many contacts have each kind of data problem.', 'stedica-crm' ) },
 		],

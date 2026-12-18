@@ -48,11 +48,23 @@ final class Capture {
 	 * @param array<string, mixed> $context page_url, gpc, attribution, validate (built-in forms),
 	 *                                      answers (list of [label, answer] for the timeline) and
 	 *                                      entry (id, url, plugin: the entry in the form plugin).
+	 *                                      Since 1.19.0, remote (ip, user_agent, source) for a
+	 *                                      submission sent from another site: consent records the
+	 *                                      visitor's address and browser as that site saw them, the
+	 *                                      request's own visitor, account and privacy signal are
+	 *                                      ignored, and the contact's source is set when empty.
+	 *                                      Its `wording`, when given, is what the visitor saw next
+	 *                                      to the consent box on that site, recorded in place of
+	 *                                      the form's own wording.
 	 * @return array{contact_id: int|null, created: bool, confirmation: string}|WP_Error
 	 */
 	public static function submit( array $form, array $values, array $context = array() ) {
 		$validate = ! empty( $context['validate'] );
+		$remote   = is_array( $context['remote'] ?? null ) ? $context['remote'] : null;
+		$ip       = null === $remote ? Consent::client_ip() : mb_substr( (string) ( $remote['ip'] ?? '' ), 0, 45 );
+		$agent    = null === $remote ? Consent::user_agent() : mb_substr( sanitize_text_field( (string) ( $remote['user_agent'] ?? '' ) ), 0, 255 );
 		$settings = Repo_Forms::settings_with_defaults( (array) $form['settings'] );
+		$wording  = null !== $remote && '' !== trim( (string) ( $remote['wording'] ?? '' ) ) ? (string) $remote['wording'] : (string) $settings['consent']['wording'];
 		$data     = array();
 		$custom   = array();
 		$notes    = array();
@@ -187,7 +199,7 @@ final class Capture {
 			self::fill_empty( $contact_id, $data, $custom );
 		}
 
-		if ( is_user_logged_in() && ! empty( $data['email'] ) ) {
+		if ( null === $remote && is_user_logged_in() && ! empty( $data['email'] ) ) {
 			// The account holder sent their own address: their account and contact are the same person.
 			Repo_Contacts::link_account( get_current_user_id(), (string) $data['email'] );
 		}
@@ -209,7 +221,7 @@ final class Capture {
 			$notes[] = 'consent kept withdrawn';
 		}
 		if ( $double ) {
-			$confirmation = Optin::start( $contact_id, $list_id, (int) $form['id'], (string) $settings['consent']['wording'] );
+			$confirmation = Optin::start( $contact_id, $list_id, (int) $form['id'], $wording );
 		} elseif ( $consent && '' !== $purpose ) {
 			Consent::record(
 				$contact_id,
@@ -218,16 +230,17 @@ final class Capture {
 				array(
 					'source'     => 'form',
 					'form_id'    => (int) $form['id'],
-					'wording'    => (string) $settings['consent']['wording'],
-					'ip'         => Consent::client_ip(),
-					'user_agent' => Consent::user_agent(),
+					'wording'    => $wording,
+					'note'       => (string) ( $remote['note'] ?? '' ),
+					'ip'         => $ip,
+					'user_agent' => $agent,
 				)
 			);
 			if ( $list_id > 0 && 'email' === $purpose ) {
 				Repo_Lists::subscribe( array( $contact_id ), $list_id );
 			}
 		}
-		if ( ! empty( $context['gpc'] ) || Consent::gpc_header() ) {
+		if ( ! empty( $context['gpc'] ) || ( null === $remote && Consent::gpc_header() ) ) {
 			$state = Consent::state( $contact_id )['ad_sharing']['status'] ?? '';
 			if ( 'withdrawn' !== $state && 'objected' !== $state ) {
 				Consent::record(
@@ -237,20 +250,25 @@ final class Capture {
 					array(
 						'source'     => 'gpc',
 						'note'       => __( 'Global Privacy Control signal sent with a form.', 'stedica-crm' ),
-						'ip'         => Consent::client_ip(),
-						'user_agent' => Consent::user_agent(),
+						'ip'         => $ip,
+						'user_agent' => $agent,
 					)
 				);
 			}
 		}
 
-		$linked = Tracking::link_current_visitor( $contact_id );
+		// A request from another site carries that site's server or a stranger's browser, never this visitor.
+		$linked = null === $remote && Tracking::link_current_visitor( $contact_id );
 		if ( ! $linked && ! empty( $context['attribution'] ) && is_array( $context['attribution'] ) ) {
 			$path  = (string) wp_parse_url( (string) ( $context['page_url'] ?? '' ), PHP_URL_PATH );
 			$touch = Tracking::touch( $context['attribution'], '' === $path ? '/' : $path );
 			if ( $touch ) {
 				Tracking::apply_touch( $contact_id, $touch );
 			}
+		}
+		if ( null !== $remote && '' !== (string) ( $remote['source'] ?? '' ) ) {
+			// A contact the other site created is that site's lead, whatever its campaign.
+			Repo_Contacts::set_source( $contact_id, (string) $remote['source'], ! $created );
 		}
 
 		$meta  = array(

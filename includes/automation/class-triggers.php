@@ -748,6 +748,19 @@ final class Triggers {
 		if ( $contact_id <= 0 || ! isset( self::all()[ $key ] ) ) {
 			return 0;
 		}
+		/**
+		 * Filters whether automations are held: nothing starts and no running automation hears
+		 * the event. Used while bringing in old records, such as a connected site's backfill.
+		 *
+		 * @since 1.19.0
+		 * @param bool                 $held       Whether to hold. Default false.
+		 * @param string               $key        Trigger key.
+		 * @param int                  $contact_id Contact.
+		 * @param array<string, mixed> $context    What the trigger carries.
+		 */
+		if ( true === apply_filters( 'stedica_crm_triggers_held', false, $key, $contact_id, $context ) ) {
+			return 0;
+		}
 		$context = array( 'trigger' => $key ) + $context + array( 'contact_id' => $contact_id );
 		if ( 0 === $only ) {
 			Runs::on_event( $key, $contact_id, $context );
@@ -1153,6 +1166,10 @@ final class Triggers {
 		$products   = array_values( array_filter( array_unique( $products ) ) );
 		$categories = array();
 		$taxonomy   = 'edd' === $source ? 'download_category' : 'product_cat';
+		// Product ids from an outside store mean nothing on this site.
+		if ( ! Orders::is_local( $source ) ) {
+			$products = array();
+		}
 		foreach ( $products as $product_id ) {
 			$terms = wp_get_post_terms( $product_id, $taxonomy, array( 'fields' => 'ids' ) );
 			if ( is_array( $terms ) ) {

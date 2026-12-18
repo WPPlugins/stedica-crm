@@ -61,6 +61,8 @@ final class App_Data {
 			'features'        => Features::provided(),
 			'woocommerce'     => \Stedica\CRM\Commerce\Woo::active(),
 			'edd'             => \Stedica\CRM\Integrations\Integrations::enabled( 'edd' ),
+			// Orders from any store, also an outside one: the store report, filters and scoring.
+			'orders'          => \Stedica\CRM\Commerce\Orders::expected(),
 			'integrations'    => \Stedica\CRM\Integrations\Integrations::labels(),
 			'ai'              => \Stedica\CRM\AI\Assist::enabled(),
 			'registries'      => \Stedica\CRM\Companies\Registries::enabled(),

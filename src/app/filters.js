@@ -202,7 +202,7 @@ export function filterCatalog( { stages, owners, tags, lists, fields, pageGroups
 			  ] ),
 		...emailFilters( campaigns ),
 		...( forScoring ? [] : automationFilters( automations ) ),
-		...( data.woocommerce || data.edd ? storeFilters( store, scoreOps ) : [] ),
+		...( data.orders ? storeFilters( store, scoreOps ) : [] ),
 		text( 'company_name', __( 'Company name', 'stedica-crm' ), company ),
 		text( 'company_country', __( 'Company country', 'stedica-crm' ), company ),
 		text( 'company_industry', __( 'Company industry', 'stedica-crm' ), company ),
@@ -291,6 +291,24 @@ export function filterCatalog( { stages, owners, tags, lists, fields, pageGroups
 }
 
 /**
+ * Filters on products and categories bought: only this site's own store has a list to choose from.
+ *
+ * @param {string} group Group label.
+ * @param {Object} store Products and categories.
+ * @return {Array<Object>} Fields.
+ */
+function boughtFilters( group, store ) {
+	const ops = () => [
+		{ value: 'has_any', label: __( 'has bought any of', 'stedica-crm' ) },
+		{ value: 'has_none', label: __( 'has bought none of', 'stedica-crm' ) },
+	];
+	return [
+		{ id: 'bought', label: __( 'Products', 'stedica-crm' ), group, ops: ops(), input: 'multi', options: store.products },
+		{ id: 'bought_category', label: __( 'Product categories', 'stedica-crm' ), group, ops: ops(), input: 'multi', options: store.categories },
+	];
+}
+
+/**
  * What customers bought and how they buy, from the WooCommerce sync.
  *
  * @param {Object}   store    Products and categories from /store/products.
@@ -299,17 +317,12 @@ export function filterCatalog( { stages, owners, tags, lists, fields, pageGroups
  */
 function storeFilters( store, scoreOps ) {
 	const group = __( 'Store', 'stedica-crm' );
-	const boughtOps = () => [
-		{ value: 'has_any', label: __( 'has bought any of', 'stedica-crm' ) },
-		{ value: 'has_none', label: __( 'has bought none of', 'stedica-crm' ) },
-	];
 	return [
 		{ id: 'total_spent', label: __( 'Lifetime value', 'stedica-crm' ), group, ops: scoreOps(), input: 'number' },
 		{ id: 'orders_count', label: __( 'Paid orders', 'stedica-crm' ), group, ops: scoreOps(), input: 'number' },
 		{ id: 'first_order_at', label: __( 'First order', 'stedica-crm' ), group, ops: DATE_OPS(), input: 'date' },
 		{ id: 'last_order_at', label: __( 'Last order', 'stedica-crm' ), group, ops: DATE_OPS(), input: 'date' },
-		{ id: 'bought', label: __( 'Products', 'stedica-crm' ), group, ops: boughtOps(), input: 'multi', options: store.products },
-		{ id: 'bought_category', label: __( 'Product categories', 'stedica-crm' ), group, ops: boughtOps(), input: 'multi', options: store.categories },
+		...( data.woocommerce || data.edd ? boughtFilters( group, store ) : [] ),
 		{ id: 'rfm_segment', label: __( 'RFM segment', 'stedica-crm' ), group, ops: CHOICE_OPS(), input: 'multi', options: rfmSegments().map( ( { value, label } ) => ( { value, label } ) ) },
 		{ id: 'rfm_r', label: __( 'Recency score (1–5)', 'stedica-crm' ), group, ops: scoreOps(), input: 'number' },
 		{ id: 'rfm_f', label: __( 'Frequency score (1–5)', 'stedica-crm' ), group, ops: scoreOps(), input: 'number' },
