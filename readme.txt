@@ -4,7 +4,7 @@ Tags: crm, contacts, sales pipeline, lead scoring, customer management
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.19.0
+Stable tag: 1.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -236,6 +236,9 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 14. The manual for the Deals page, opened from the Manual button beside the title.
 
 == Changelog ==
+
+= 1.20.0 =
+* No changes to the free plugin. The number matches Stedica CRM Premium 1.20.0, which schedules Zoom meetings from a contact.
 
 = 1.19.0 =
 * Tested with WordPress 7.2.
@@ -476,6 +479,9 @@ Site Health's SPF, DMARC and DKIM checks use your server's own DNS lookups.
 * First release: contacts, companies, roles, activity log, settings, the wp-admin app and the installable mobile app, in English and Spanish (Mexico).
 
 == Upgrade Notice ==
+
+= 1.20.0 =
+No changes to the free plugin. The number matches Stedica CRM Premium 1.20.0.
 
 = 1.19.0 =
 Tested with WordPress 7.2. Adds what Stedica CRM Premium needs for Connected sites: one CRM for the leads of all your company's websites.
